@@ -72,10 +72,17 @@ Two separate seasonal experiences — Year wrap (what you logged) and Year audit
 
 27. **This initiative ships as one package: More (Settings moves into the flyout) + Year home + Year wrap + Year audit + the two seasonal mascot nudges.** The reason: Year needs a nav door; More without Year is an empty pattern; wrap and audit are the product reason for Year. An option that was rejected: ship Year behind a temporary Settings row and add More later.
 
+### Keep this record
+
+28. **Keep this means: save this Year audit so you can open it again later.** It is optional. Leaving the flow without Keep this stores no audit record (live habit / baseline / plan edits still stick). The reason: helper, not a forced commitment.
+29. **One Year audit record per calendar year.** Keep this again for that year overwrites the previous record. The reason: one view of "how I thought that year"; no stack of drafts. An option that was rejected: many saved audits per year.
+30. **A saved Year audit record is user data:** it goes in file backup (JSON) and QR backup, and restore brings it back. The reason: years of reflection should survive a new phone. An option that was rejected: device-only audit history like the daily welcome key.
+31. **The saved record is a structured snapshot of the three audit steps** (habits, baselines, workout goal — what you noted for each), plus when you kept it. Not a free-form life essay. The reason: enough to reread last year; stays tied to what the app tracks.
+
 ## Choices that are not confirmed
 
 _None._
 
 ## Grill status
 
-Owner confirmed the decision list and scope (decision 27) on 2026-12-05. Next step: `to-spec`. Do not write stories or code in this phase.
+Owner confirmed the decision list and scope (decision 27) on 2026-12-05. Holes H1–H3 closed 2026-12-05 (decisions 28–31). Spec agreed 2026-12-05 — this log is append-only from here. Next step: `to-stories`.
