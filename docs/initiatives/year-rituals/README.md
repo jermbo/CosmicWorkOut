@@ -7,5 +7,6 @@ Two separate seasonal experiences: **Year wrap** (slideshow of what you logged) 
 | Page | Role |
 | ---- | ---- |
 | [Decision log](./decision-log.md) | Grill complete |
-| [Spec](./spec.md) | Agreed — next: to-stories |
+| [Spec](./spec.md) | Agreed |
+| Stories | [v1.14.0](../../features/v1.14.0/README.md) — US-069 – US-073, ready |
 | [Glossary](./glossary.md) | Year wrap, Year audit, Keep this, More, Year home |

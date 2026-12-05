@@ -85,4 +85,4 @@ _None._
 
 ## Grill status
 
-Owner confirmed the decision list and scope (decision 27) on 2026-12-05. Holes H1–H3 closed 2026-12-05 (decisions 28–31). Spec agreed 2026-12-05 — this log is append-only from here. Next step: `to-stories`.
+Owner confirmed the decision list and scope (decision 27) on 2026-12-05. Holes H1–H3 closed 2026-12-05 (decisions 28–31). Spec agreed 2026-12-05 — this log is append-only from here. Stories cut approved and written 2026-12-05: US-069 – US-073 in v1.14.0. Next step: `implement` (one story at a time).
