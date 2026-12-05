@@ -8,6 +8,7 @@
 		clearHealthData,
 		clearGoalPlansData,
 		clearBaselinesData,
+		clearYearAudits,
 		clearEverything,
 		loadDebugSeedData,
 	} from '#lib/db/database';
@@ -42,6 +43,7 @@
 		| 'health'
 		| 'goalPlans'
 		| 'baselines'
+		| 'yearAudits'
 		| 'everything';
 
 	const clearFns: Record<ClearAction, () => Promise<void>> = {
@@ -53,6 +55,7 @@
 		health: clearHealthData,
 		goalPlans: clearGoalPlansData,
 		baselines: clearBaselinesData,
+		yearAudits: clearYearAudits,
 		everything: clearEverything,
 	};
 
@@ -196,8 +199,9 @@
 		<h2 class="settings-section__title">Backup</h2>
 		<div class="data-action">
 			<p class="data-action__desc">
-				Export all your workout data — sessions, programs, exercises, habits, activities, and health
-				readings — as a JSON file. On a phone, Export opens the share sheet so you can
+				Export all your workout data — sessions, programs, exercises, habits, activities, health
+				readings, and kept Year audits — as a JSON file. On a phone, Export opens the share sheet so
+				you can
 				<strong>Save to Files</strong>, Mail, or AirDrop. On desktop it downloads the file. Keep the
 				file until you've confirmed the restore on the other device. A few months of history is
 				typically around 1&nbsp;MB — fine as an email attachment.
@@ -304,6 +308,11 @@
 				onclick={() => openClearDialog('baselines')}
 			/>
 		{/if}
+		<SettingsActionRow
+			label="Year audits"
+			description="Kept Year audits only. Habits, baselines, plans, and your logs stay in place."
+			onclick={() => openClearDialog('yearAudits')}
+		/>
 	</SettingsGroup>
 
 	<section class="settings-section">
@@ -311,7 +320,7 @@
 		<div class="data-action">
 			<p class="data-action__desc">
 				Remove everything above at once — exercises, programs, workout sessions, activities, habits,
-				and health data. Built-in content is restored.
+				health data, and kept Year audits. Built-in content is restored.
 			</p>
 			<button
 				class="data-action__btn data-action__btn--danger"
@@ -479,6 +488,20 @@
 		This removes every baseline and all of its logged entries, including past days. This cannot be
 		undone.
 	</ConfirmDialog>
+{:else if activeDialog === 'yearAudits'}
+	<ConfirmDialog
+		title="Clear Year audits?"
+		confirmLabel="Clear Year audits"
+		confirmBusyLabel="Clearing…"
+		danger
+		busy={clearingData}
+		error={clearError}
+		onconfirm={handleClearConfirm}
+		oncancel={() => (activeDialog = null)}
+	>
+		This removes every kept Year audit. Your habits, baselines, plans, and logs are unaffected. This
+		cannot be undone.
+	</ConfirmDialog>
 {:else if activeDialog === 'health'}
 	<ConfirmDialog
 		title="Clear health data?"
@@ -504,7 +527,8 @@
 		oncancel={() => (activeDialog = null)}
 	>
 		This removes session history, activities, custom programs and exercises, habits, health
-		readings, and any in-progress session. Built-in content will be restored. This cannot be undone.
+		readings, kept Year audits, and any in-progress session. Built-in content will be restored. This
+		cannot be undone.
 		{#if sessionStore.isActive}
 			<br /><br />You have a session in progress — it will be discarded.
 		{/if}

@@ -39,7 +39,7 @@ An advanced row loads about six months of realistic test data, so that you can s
 
 ### Example
 
-You get a new phone. On the old phone you tap Export and AirDrop the file to the new phone. On the new phone you open the app, tap Restore, and pick the file. Your plans, sessions, habits, and settings are all there.
+You get a new phone. On the old phone you tap Export and AirDrop the file to the new phone. On the new phone you open the app, tap Restore, and pick the file. Your plans, sessions, habits, kept Year audits, and settings are all there.
 
 ## Further reading
 

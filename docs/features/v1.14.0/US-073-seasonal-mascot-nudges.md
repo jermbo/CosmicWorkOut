@@ -2,7 +2,9 @@
 
 # US-073 — Seasonal Mascot Nudges
 
-> **Status:** Ready · **Persona:** Growth-minded user · **Depends on:** [US-070](./US-070-year-home-and-wrap.md) (Year wrap), [US-071](./US-071-year-audit-and-keep-this.md) (Year audit)
+> **Status:** Built — waiting on hands-on testing · **Persona:** Growth-minded user · **Depends on:** [US-070](./US-070-year-home-and-wrap.md) (Year wrap), [US-071](./US-071-year-audit-and-keep-this.md) (Year audit)
+>
+> **As built:** `wrapDance` / `auditMarch` sprites; nudge rules in `src/lib/mascot/season.ts` (tested); flags `cwout:wrapOpened` / `cwout:auditOpened`.
 >
 > **Scope:** [Year rituals spec](../../initiatives/year-rituals/spec.md), in scope 13 (nudge), 22–29.
 

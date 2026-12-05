@@ -67,6 +67,7 @@ export async function exportBackup(): Promise<BackupEnvelope> {
 		goalPlans,
 		baselines,
 		baselineLogs,
+		yearAudits,
 	] = await Promise.all([
 		db.items.getAll(),
 		db.programs.getAll(),
@@ -80,6 +81,7 @@ export async function exportBackup(): Promise<BackupEnvelope> {
 		db.goalPlans.getAll(),
 		db.baselines.getAll(),
 		db.baselineLogs.getAll(),
+		db.yearAudits.getAll(),
 	]);
 
 	const local: Record<string, unknown> = {};
@@ -105,6 +107,7 @@ export async function exportBackup(): Promise<BackupEnvelope> {
 			goalPlans,
 			baselines,
 			baselineLogs,
+			yearAudits,
 		},
 		localStorage: local,
 	};

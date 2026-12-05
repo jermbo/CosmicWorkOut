@@ -99,6 +99,7 @@ function backup(db: Partial<BackupDb> = {}, extra: Partial<BackupEnvelope> = {})
 			goalPlans: [],
 			baselines: [],
 			baselineLogs: [],
+			yearAudits: [],
 			...db,
 		} as unknown as BackupDb,
 		localStorage: {},
@@ -185,6 +186,39 @@ test('an old backup with no activity type list restores with one built for it', 
 	assert.deepEqual(device.liveIds('activities'), ['a1']);
 	// Stretching and Cardio starters, plus Mowing from the old entry.
 	assert.equal(device.liveIds('activityTypes').length, 3);
+});
+
+const kept2026 = { year: 2026, keptAt: '2026-12-20T09:00:00.000Z' };
+
+test('a restore brings kept Year audits back, replacing those on the device', async () => {
+	const device = fakeDevice({
+		...onDevice,
+		yearAudits: [{ year: 2024, keptAt: '2024-12-20T09:00:00.000Z' }],
+	} as unknown as Partial<BackupDb>);
+	await stageAndCommit(
+		prepare(backup({ yearAudits: [kept2026] } as unknown as Partial<BackupDb>)),
+		device.target,
+	);
+	assert.deepEqual(device.liveIds('yearAudits'), [2026]);
+});
+
+test('a v1.13.0 backup with no Year audit store restores with none kept, and no error', async () => {
+	const old = backup();
+	delete old.db.yearAudits;
+	const device = fakeDevice({
+		...onDevice,
+		yearAudits: [kept2026],
+	} as unknown as Partial<BackupDb>);
+	await stageAndCommit(prepare(old), device.target);
+	assert.deepEqual(device.liveIds('yearAudits'), []);
+	assert.deepEqual(device.liveIds('sessions'), ['s1', 's2']);
+});
+
+test('a window restore upserts kept Year audits and never deletes the ones on the device', () => {
+	const plan = prepareWindowRestore(
+		backup({ yearAudits: [kept2026] } as unknown as Partial<BackupDb>, { scope: window }),
+	);
+	assert.deepEqual(plan.upsert.yearAudits, [kept2026]);
 });
 
 test('a full restore refuses a QR window backup before anything is written', () => {

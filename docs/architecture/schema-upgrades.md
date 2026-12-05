@@ -22,7 +22,7 @@ IndexedDB has a version number. When the app opens the database with a higher nu
 
 The upgrade step makes each store and each index that does not exist yet, and it leaves the others as they are. It never deletes a store. So the same step works on a new device, on a device one version behind, and on a device many versions behind.
 
-When a record must change shape, the step can transform it, keyed on the old version number. One transform exists: an upgrade from version 10 clears the two baseline stores. Their old shape held only test data, so to drop it is safer than to convert it.
+When a record must change shape, the step can transform it, keyed on the old version number. Version 13 adds `yearAudits` and nothing else, so an upgrade from version 12 only adds the empty store. One transform exists: an upgrade from version 10 clears the two baseline stores. Their old shape held only test data, so to drop it is safer than to convert it.
 
 ## Activity types join the list on each start
 

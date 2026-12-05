@@ -2,9 +2,11 @@
 
 # US-072 — Year Audits in Backups and Clearing
 
-> **Status:** Ready · **Persona:** Fitness user · **Depends on:** [US-071](./US-071-year-audit-and-keep-this.md) (kept Year audit records)
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** [US-071](./US-071-year-audit-and-keep-this.md) (kept Year audit records)
 >
 > **Scope:** [Year rituals spec](../../initiatives/year-rituals/spec.md), in scope 18.
+
+> **As built:** `yearAudits` is in the file-backup lists and the QR upsert stores (done with US-071), so a file backup and a QR backup carry it, and a restore brings it back. A backup with no store restores with none kept; the confirm warns "has no kept Year audits". `clearYearAudits` in `database.ts` empties the store, and Settings › Data & backup has an always-visible **Year audits** row. Clear everything clears every store. Tested in `backupPayload.test.ts` and `restore.test.ts`.
 
 As a **fitness user**, I want kept Year audit records to travel in file and QR backups and to be clearable, so that a new phone still has last year's thinking and I can wipe test data.
 

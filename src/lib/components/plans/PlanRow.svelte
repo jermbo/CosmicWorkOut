@@ -33,7 +33,7 @@
 >
 	<a
 		class="plan-row__info"
-		href={resolve(`/workout/plan/${program.id}`)}
+		href={resolve('/workout/plan/[id]', { id: program.id })}
 	>
 		<span class="plan-row__name">{program.name}</span>
 		<span class="plan-row__meta">{metaLine}</span>

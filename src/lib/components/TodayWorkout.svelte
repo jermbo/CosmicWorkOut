@@ -75,7 +75,7 @@
 		{#if goalContext}
 			<a
 				class="packet-card__tab packet-card__tab--wave"
-				href={resolve(`/workout/plan/${goalContext.programId}`)}
+				href={resolve('/workout/plan/[id]', { id: goalContext.programId })}
 				aria-label="View plan goal"
 			>
 				B{goalContext.blockNumber} · {goalContext.phase}

@@ -2,7 +2,9 @@
 
 # US-069 — More Flyout
 
-> **Status:** Ready · **Persona:** Fitness user · **Depends on:** none
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** none
+>
+> **As built:** More tab opens `MoreFlyout.svelte` with Settings; bottom bar is Overview · Workout · Insights · More.
 >
 > **Scope:** [Year rituals spec](../../initiatives/year-rituals/spec.md), in scope 20, 20 a. Year joins the flyout in [US-070](./US-070-year-home-and-wrap.md) (spec 21).
 

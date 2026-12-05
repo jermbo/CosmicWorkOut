@@ -80,6 +80,7 @@ function everyStore(): BackupEnvelope {
 		goalPlans: [{ id: 'g' }],
 		baselines: [{ id: 'b', metrics: [] }],
 		baselineLogs: [{ id: 'bl', baselineId: 'b', date: '2026-10-01' }],
+		yearAudits: [{ year: 2026, keptAt: '2026-12-20T09:00:00.000Z' }],
 	} as unknown as BackupDb;
 	return {
 		format: BACKUP_FORMAT,

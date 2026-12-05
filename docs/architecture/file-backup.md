@@ -48,7 +48,7 @@ The staging step proves that every record can be stored — the right shape, not
 
 ## Old backups
 
-A backup from an older version restores, with three rules. A store that the backup does not have ends up empty, and step 2 warns of it. Baselines of the oldest shape are skipped. A backup with no list of activity types gets one built from its activities, by the rules of the [schema upgrade](schema-upgrades.md), with no warning, since nothing is lost.
+A backup from an older version restores, with three rules. A store that the backup does not have ends up empty, and step 2 warns of it. Baselines of the oldest shape are skipped. A backup with no list of activity types gets one built from its activities, by the rules of the [schema upgrade](schema-upgrades.md), with no warning, since nothing is lost. A file from before Year audit has no kept audits, so the restore leaves none on the device, and the warning names them. It does not fail.
 
 ### Example
 

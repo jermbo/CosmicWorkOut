@@ -15,7 +15,7 @@ Settings is the place where you decide what the app tracks and how it feels. It 
 
 ## One row for each feature
 
-The Settings tab opens a hub, like the Settings app of a phone. It has two groups.
+You reach Settings from the **More** tab at the bottom; it opens a flyout with a Settings row (see [navigation](navigation.md)). Settings is not a tab of its own. The row opens a hub, like the Settings app of a phone. It has two groups.
 
 **Features** has one row each for Habits, Baselines, Workout, Activity, and Health. Each row shows On or Off, and some show a count, such as "4 active". You tap a row, and the page of that feature opens. The page holds the switch of the feature and everything that you manage for it: the list of habits with their order and colours, the list of baselines with their metrics, your activity types with hide, show, and rename. A feature page is never hidden, because it holds the switch that turns the feature on. The [feature toggles](feature-toggles.md) page tells what a switch does.
 

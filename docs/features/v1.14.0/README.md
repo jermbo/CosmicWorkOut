@@ -2,23 +2,23 @@
 
 # v1.14.0 — Year rituals
 
-> **Status:** Ready to build. Stories US-069 to US-073.
+> **Status:** Built — waiting on hands-on testing. All five stories (US-069 to US-073) are checked with unit tests (186), type check, and docs:links.
 
 Seasonal Year wrap and Year audit, with a More flyout so Year and Settings have a home without crowding the bottom bar.
 
-Scope: [Year rituals spec](../../initiatives/year-rituals/spec.md). Reasons: [decision log](../../initiatives/year-rituals/decision-log.md). Words: [glossary](../../initiatives/year-rituals/glossary.md).
+Scope: [Year rituals spec](../../initiatives/year-rituals/spec.md) (initiative [home](../../initiatives/year-rituals/README.md)). Reasons: [decision log](../../initiatives/year-rituals/decision-log.md). Words: [glossary](../../initiatives/year-rituals/glossary.md).
 
 ---
 
 ## Stories
 
-| Story | Title | Persona | Depends on | Status |
-| ----- | ----- | ------- | ---------- | ------ |
-| [US-069](./US-069-more-flyout.md) | More Flyout | Fitness user | — | Ready |
-| [US-070](./US-070-year-home-and-wrap.md) | Year Home and Year Wrap | Fitness user | US-069 | Ready |
-| [US-071](./US-071-year-audit-and-keep-this.md) | Year Audit and Keep This | Growth-minded user | US-070 | Ready |
-| [US-072](./US-072-year-audits-backup.md) | Year Audits in Backups and Clearing | Fitness user | US-071 | Ready |
-| [US-073](./US-073-seasonal-mascot-nudges.md) | Seasonal Mascot Nudges | Growth-minded user | US-070, US-071 | Ready |
+| Story                                          | Title                               | Persona            | Depends on     | Status |
+| ---------------------------------------------- | ----------------------------------- | ------------------ | -------------- | ------ |
+| [US-069](./US-069-more-flyout.md)              | More Flyout                         | Fitness user       | —              | Built — waiting on hands-on testing |
+| [US-070](./US-070-year-home-and-wrap.md)       | Year Home and Year Wrap             | Fitness user       | US-069         | Built — waiting on hands-on testing |
+| [US-071](./US-071-year-audit-and-keep-this.md) | Year Audit and Keep This            | Growth-minded user | US-070         | Built — waiting on hands-on testing |
+| [US-072](./US-072-year-audits-backup.md)       | Year Audits in Backups and Clearing | Fitness user       | US-071         | Built — waiting on hands-on testing |
+| [US-073](./US-073-seasonal-mascot-nudges.md)   | Seasonal Mascot Nudges              | Growth-minded user | US-070, US-071 | Built — waiting on hands-on testing |
 
 ## Steps of the work
 

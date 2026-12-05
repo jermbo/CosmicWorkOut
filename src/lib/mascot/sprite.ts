@@ -154,6 +154,9 @@ const BODIES = {
 	side: SIDE,
 	waveHigh: withArms(null, RIGHT_HIGH),
 	waveMid: withArms(null, RIGHT_MID),
+	leftHigh: withArms(mirror(RIGHT_HIGH), null),
+	leftMid: withArms(mirror(RIGHT_MID), null),
+	bothHigh: withArms(mirror(RIGHT_HIGH), RIGHT_HIGH),
 	shrug: withArms(mirror(RIGHT_MID), RIGHT_MID),
 	cheerL: lean(CHEER, -1),
 	cheerR: lean(CHEER, 1),
@@ -296,6 +299,19 @@ const FACES = {
 		[7, 10, 'E'],
 		[8, 10, 'E'],
 	],
+	/** Eyes up, one pixel higher: looking at the year ahead. */
+	up: [
+		[5, 4, 'W'],
+		[6, 4, 'E'],
+		[5, 5, 'E'],
+		[6, 5, 'E'],
+		[9, 4, 'W'],
+		[10, 4, 'E'],
+		[9, 5, 'E'],
+		[10, 5, 'E'],
+		[7, 8, 'E'],
+		[8, 8, 'E'],
+	],
 	none: [],
 } satisfies Record<string, readonly Pixel[]>;
 
@@ -400,7 +416,8 @@ export const EXITS = ['jumpOff', 'runOff', 'runBack', 'rocketUp', 'waveBye'] as 
 
 export type EntranceName = (typeof ENTRANCES)[number];
 export type ExitName = (typeof EXITS)[number];
-export type ActionName = 'wave' | 'hop' | 'dance' | 'shrug' | EntranceName | ExitName;
+export type ActionName =
+	'wave' | 'hop' | 'dance' | 'wrapDance' | 'auditMarch' | 'shrug' | EntranceName | ExitName;
 
 /** How far away the star starts its run, in star pixels: out of sight past a screen edge. */
 export const RUN_FROM = -30;
@@ -624,6 +641,54 @@ export const ACTIONS: Record<ActionName, Frame[]> = {
 		{ b: 'reach', f: 'happy', y: -2, t: 70 },
 		{ b: 'crouch', f: 'happy', t: 90 },
 		{ b: 'cheer', f: 'happy', t: 900 },
+	],
+	/** December (US-073): not the session-done dance. Arms overhead in turn, side steps, a spin, a bow. */
+	wrapDance: [
+		{ b: 'stand', f: 'oh', t: 140 },
+		...rep(2, [
+			{ b: 'waveHigh', f: 'happy', x: 1, t: 130, spark: true },
+			{ b: 'stand', f: 'happy', t: 80 },
+			{ b: 'leftHigh', f: 'happy', x: -1, t: 130 },
+			{ b: 'stand', f: 'happy', t: 80 },
+		]),
+		{ b: 'bothHigh', f: 'happy', x: -2, t: 110 },
+		{ b: 'bothHigh', f: 'happy', x: -1, y: -1, t: 110 },
+		{ b: 'bothHigh', f: 'happy', x: 0, y: -2, t: 110, spark: true },
+		{ b: 'bothHigh', f: 'happy', x: 1, y: -1, t: 110 },
+		{ b: 'bothHigh', f: 'happy', x: 2, t: 110 },
+		{ b: 'stand', f: 'happy', t: 80 },
+		{ b: 'crouch', f: 'squint', t: 110 },
+		{ b: 'reach', f: 'happy', y: -4, t: 70 },
+		{ b: 'side', f: 'none', y: -6, t: 70 },
+		{ b: 'stand', back: true, y: -7, t: 90, spark: true },
+		{ b: 'side', f: 'none', y: -5, t: 70 },
+		{ b: 'stand', f: 'happy', y: -2, t: 70 },
+		{ b: 'crouch', f: 'happy', t: 100, dust: 'both' },
+		{ b: 'cheer', f: 'happy', t: 200 },
+		{ b: 'crouch', f: 'squint', t: 260 },
+		{ b: 'stand', f: 'happy', t: 700 },
+	],
+	/** January (US-073): a march in place, a look up, a salute, a leap. Shared with no other action. */
+	auditMarch: [
+		{ b: 'stand', f: 'lookR', t: 160 },
+		...rep(4, [
+			{ b: 'toeUp', f: 'lookR', y: -1, t: 120 },
+			{ b: 'waveMid', f: 'lookR', t: 120 },
+			{ b: 'stand', f: 'lookR', t: 60 },
+			{ b: 'leftMid', f: 'lookR', t: 120 },
+		]),
+		{ b: 'stand', f: 'up', t: 350 },
+		{ b: 'reach', f: 'up', t: 300 },
+		{ b: 'waveHigh', f: 'up', t: 400 },
+		{ b: 'waveMid', f: 'happy', t: 140 },
+		{ b: 'waveHigh', f: 'happy', t: 200 },
+		{ b: 'crouch', f: 'squint', t: 160 },
+		{ b: 'reach', f: 'happy', y: -4, t: 70 },
+		{ b: 'bothHigh', f: 'happy', y: -8, t: 120, spark: true },
+		{ b: 'bothHigh', f: 'happy', y: -9, t: 150 },
+		{ b: 'reach', f: 'happy', y: -4, t: 70 },
+		{ b: 'crouch', f: 'happy', t: 110, dust: 'both' },
+		{ b: 'stand', f: 'happy', t: 700 },
 	],
 	runIn: runIn(),
 	hopIn: hopIn(),

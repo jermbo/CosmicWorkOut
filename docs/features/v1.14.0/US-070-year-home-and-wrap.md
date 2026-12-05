@@ -2,7 +2,9 @@
 
 # US-070 — Year Home and Year Wrap
 
-> **Status:** Ready · **Persona:** Fitness user · **Depends on:** [US-069](./US-069-more-flyout.md) (More flyout)
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** [US-069](./US-069-more-flyout.md) (More flyout)
+>
+> **As built:** `/year` and `/year/[year]/wrap`; slide rules in `src/lib/year/wrap.ts` (tested). More flyout has Year + Settings.
 >
 > **Scope:** [Year rituals spec](../../initiatives/year-rituals/spec.md), in scope 1–10, 19, 21, 28 (Year home access after December).
 

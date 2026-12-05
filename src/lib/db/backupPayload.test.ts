@@ -103,6 +103,7 @@ function envelope(overrides: Partial<BackupEnvelope> = {}): BackupEnvelope {
 			goalPlans: [],
 			baselines: [],
 			baselineLogs: [],
+			yearAudits: [],
 		},
 		localStorage: { 'cwout:prefs': { theme: 'dark' }, 'cwout:activeProgramIds': ['p-1'] },
 		...overrides,
@@ -397,6 +398,39 @@ test('assertWindowRecords rejects a dated record with no date', () => {
 test('dated stores and upsert stores cover every backed-up store exactly once', () => {
 	const all = [...DATED_STORES, ...UPSERT_STORES].sort();
 	assert.deepEqual(all, [...DB_STORES].sort());
+});
+
+// ── Year audits (US-072) ──────────────────────────────────────────────
+
+const keptAudits = [
+	{ year: 2025, keptAt: '2025-12-30T09:00:00.000Z' },
+	{ year: 2026, keptAt: '2026-12-20T09:00:00.000Z' },
+] as unknown as NonNullable<BackupEnvelope['db']['yearAudits']>;
+
+test('kept Year audits round-trip through the file payload', () => {
+	const exported = envelope({ db: { ...envelope().db, yearAudits: keptAudits } });
+	const parsed = parseBackup(JSON.stringify(exported));
+	assertStoresAreArrays(parsed);
+	const plain = toPlainEnvelope(parsed);
+	assert.deepEqual(plain.db.yearAudits, keptAudits);
+	assert.equal(expectedCounts(plain).yearAudits, 2);
+	assert.deepEqual(restoreWarnings(plain), []);
+});
+
+test('a QR Everything backup carries kept Year audits; a window carries them too', () => {
+	const full = envelope({ db: { ...envelope().db, yearAudits: keptAudits } });
+	assert.deepEqual(scopeEnvelope(full, { kind: 'full' }).db.yearAudits, keptAudits);
+	const win = scopeEnvelope(full, { kind: 'window', from: '2026-01-01', to: '2026-01-02' });
+	assert.deepEqual(win.db.yearAudits, keptAudits);
+});
+
+test('a v1.13.0 backup with no Year audit store parses, counts none, and warns it removes any', () => {
+	const old = envelope();
+	delete old.db.yearAudits;
+	const parsed = parseBackup(JSON.stringify(old));
+	assert.doesNotThrow(() => assertStoresAreArrays(parsed));
+	assert.equal(expectedCounts(parsed).yearAudits, 0);
+	assert.match(restoreWarnings(parsed).join(' '), /kept Year audits/);
 });
 
 // ── Activity types (US-062) ───────────────────────────────────────────

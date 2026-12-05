@@ -23,6 +23,8 @@
 		{ id: 'shrug', name: 'Shrug', when: 'A badge at 0' },
 		{ id: 'hop', name: 'Happy hop', when: 'A habit reaches its daily goal' },
 		{ id: 'dance', name: 'Dance', when: 'A session is done' },
+		{ id: 'wrapDance', name: 'Wrap dance', when: 'December, until you open Year wrap' },
+		{ id: 'auditMarch', name: 'Audit march', when: 'January, until you open Year audit' },
 		{ id: 'runIn', name: 'Run in', when: 'A way in, from the left' },
 		{ id: 'hopIn', name: 'Hop in', when: 'A way in, from the left' },
 		{ id: 'peekIn', name: 'Peek in', when: 'A way in, from the right' },

@@ -29,9 +29,20 @@ This page is the contract for each address in the app. A screen that needs a tog
 | `/baselines`         | Baselines — entries and a chart for each baseline. Shows a message when off        | `baselinesEnabled`     |
 | `/insights`          | Insights — the charts of every tracker that is on                                  | —                      |
 
+## Year screens
+
+Year screens need no toggle: Year home is always on, and a wrap shows the trackers that are on. Year home, Year wrap, and Year audit are separate entries. The More tab shows as current on these addresses.
+
+| Address                   | Screen                                                                                                                                                           |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/year`                   | Year home — the years that have a Year wrap, newest first                                                                                                        |
+| `/year/[year]/wrap`       | Year wrap — the slideshow of one calendar year. A year that Year home does not offer shows a short message                                                       |
+| `/year/[year]/audit`      | Year audit — the guided steps (`?step=habits`, `baselines`, `goal`, `keep`). Runs for this year, and next year in December. Any other year shows a short message |
+| `/year/[year]/audit/kept` | The kept Year audit of that year, read-only. A year with none shows a short message                                                                              |
+
 ## Settings screens
 
-No Settings screen needs a toggle, because the feature pages hold the switches.
+No Settings screen needs a toggle, because the feature pages hold the switches. Settings is not a bottom tab: you reach the hub from the Settings row in the More flyout, and the addresses below do not change, so an old link to `/settings` still opens the hub.
 
 | Address                            | Screen                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------ |
@@ -59,3 +70,4 @@ No Settings screen needs a toggle, because the feature pages hold the switches.
 
 - [Feature toggles](feature-toggles.md): how a screen watches its toggle.
 - [Settings](settings.md): what the Settings pages do.
+- [Year rituals](year-rituals.md): what Year home and Year wrap do.

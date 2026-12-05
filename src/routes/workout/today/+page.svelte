@@ -144,7 +144,7 @@
 		{#snippet trailing()}
 			{#if viewingProgram}
 				<a
-					href={resolve(`/workout/plan/${viewingProgram.id}`)}
+					href={resolve('/workout/plan/[id]', { id: viewingProgram.id })}
 					class="workout-page__programs-link">Manage plan</a
 				>
 			{/if}
@@ -270,7 +270,7 @@
 			<p>No workout scheduled for this week.</p>
 			{#if viewingProgram}
 				<a
-					href={resolve(`/workout/plan/${viewingProgram.id}`)}
+					href={resolve('/workout/plan/[id]', { id: viewingProgram.id })}
 					class="workout-page__program-link">View plan</a
 				>
 			{/if}

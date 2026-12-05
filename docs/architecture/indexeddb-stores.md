@@ -16,7 +16,7 @@ This page is the contract for the database. Use it to read the data in the brows
 
 ## The database
 
-The database name is `cosmic-workout`. Its version is `12`. The version goes up only when a store or an index is added, or when a store changes shape. The [schema upgrades](schema-upgrades.md) page tells how an upgrade keeps your data.
+The database name is `cosmic-workout`. Its version is `13`. The version goes up only when a store or an index is added, or when a store changes shape. The [schema upgrades](schema-upgrades.md) page tells how an upgrade keeps your data.
 
 ## The stores
 
@@ -34,6 +34,7 @@ The database name is `cosmic-workout`. Its version is `12`. The version goes up 
 | `goalPlans`      | `id`     | `by_status`              | The goal of a plan, with its progression blocks |
 | `baselines`      | `id`     | —                        | Each baseline and its metrics                   |
 | `baselineLogs`   | `id`     | `by_date`, `by_baseline` | Each entry toward a baseline                    |
+| `yearAudits`     | `year`   | —                        | Each kept Year audit, one per calendar year     |
 
 ## Rules that each store follows
 
@@ -41,6 +42,7 @@ The database name is `cosmic-workout`. Its version is `12`. The version goes up 
 - The key of a habit log is the habit id and the date, joined by a colon: `habit-water:2026-11-03`. So one habit has one value for each date, and a tap overwrites it.
 - `itemLastUsed` changes each time that you log a set, not only when you finish. So the next session knows your weight, also after a crash.
 - The app writes the built-in rows of `items` and `programs` again on each start. It never writes a row whose `isBuiltIn` is false.
+- The key of a kept Year audit is the calendar year, a number such as `2027`. Keeping the same year again writes over its record, so there is one for each year. Deleting a habit or a baseline never changes a kept audit.
 - When you delete a baseline or a habit, its logs stay. A clear in Settings removes both.
 
 The fields of each record are in [workout records](workout-records.md) and [tracker records](tracker-records.md).
