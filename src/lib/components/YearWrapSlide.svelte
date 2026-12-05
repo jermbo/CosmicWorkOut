@@ -127,16 +127,24 @@
 <style>
 	.wrap-slide {
 		--slide-color: var(--color-paper);
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
+		justify-content: flex-end;
 		gap: var(--space-2);
 		flex: 1;
 		min-block-size: 0;
-		padding: var(--space-6) var(--space-5);
+		min-inline-size: 0;
+		box-sizing: border-box;
+		/* Leave room on the right/bottom for the hard shadow. */
+		margin-inline-end: 4px;
+		margin-block-end: 4px;
+		padding: var(--space-5) var(--space-4) var(--space-6);
 		background: var(--color-ink);
 		border: var(--rule) solid var(--color-paper);
-		box-shadow: 6px 6px 0 var(--slide-color);
+		box-shadow: 4px 4px 0 var(--slide-color);
+		overflow-x: hidden;
+		overflow-y: auto;
 		animation: slide-in 280ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 
 		&[data-field='train'] {
@@ -159,13 +167,13 @@
 	@keyframes slide-in {
 		from {
 			opacity: 0;
-			transform: translateY(16px);
+			transform: translateY(12px);
 		}
 	}
 
 	.wrap-slide__kicker {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.6875rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -174,39 +182,50 @@
 
 	.wrap-slide__big {
 		font-family: var(--font-display);
-		font-size: clamp(4rem, 28cqi, 7rem);
+		/* Unbounded is wide — keep stats under the slide width on a phone. */
+		font-size: clamp(2.25rem, 18cqi, 5rem);
 		font-weight: 900;
-		line-height: 0.9;
+		line-height: 0.95;
 		letter-spacing: -0.05em;
 		color: var(--slide-color);
-		overflow-wrap: anywhere;
+		max-inline-size: 100%;
+	}
+
+	.wrap-slide__big--year {
+		/* Four digits of Unbounded need ~20% of the slide each. */
+		font-size: min(3.5rem, 20cqi);
+		letter-spacing: -0.07em;
+		white-space: nowrap;
 	}
 
 	.wrap-slide__unit {
 		margin-inline-start: var(--space-2);
-		font-size: 1.5rem;
+		font-size: clamp(1rem, 4vw, 1.5rem);
 		letter-spacing: 0;
 		text-transform: uppercase;
+		white-space: normal;
 	}
 
 	.wrap-slide__line {
 		font-family: var(--font-display);
-		font-size: 1.25rem;
+		font-size: clamp(1rem, 4.2vw, 1.25rem);
 		font-weight: 800;
-		line-height: 1.15;
+		line-height: 1.2;
 		text-transform: uppercase;
 		color: var(--color-text-primary);
+		overflow-wrap: anywhere;
 	}
 
 	.wrap-slide__line--closing {
 		text-transform: none;
-		font-size: 1.5rem;
+		font-size: clamp(1.125rem, 4.5vw, 1.5rem);
 	}
 
 	.wrap-slide__sub {
-		font-size: 0.875rem;
-		line-height: 1.5;
+		font-size: 0.8125rem;
+		line-height: 1.45;
 		color: var(--color-text-secondary);
+		overflow-wrap: anywhere;
 	}
 
 	.wrap-slide__mix {
@@ -214,14 +233,17 @@
 		flex-direction: column;
 		gap: var(--space-1);
 		margin-block-start: var(--space-3);
+		max-block-size: 40%;
+		overflow: auto;
 		font-family: var(--font-mono);
-		font-size: 0.8125rem;
+		font-size: 0.75rem;
 		font-weight: 700;
 		text-transform: uppercase;
 
 		li {
 			display: flex;
 			justify-content: space-between;
+			gap: var(--space-3);
 			padding-block-end: var(--space-1);
 			border-block-end: 1px solid var(--color-text-muted);
 		}
@@ -230,6 +252,21 @@
 	.wrap-slide__star {
 		display: flex;
 		justify-content: center;
-		margin-block-end: var(--space-4);
+		margin-block-end: var(--space-3);
+	}
+
+	@media (min-width: 480px) {
+		.wrap-slide {
+			padding: var(--space-6) var(--space-5);
+			box-shadow: 6px 6px 0 var(--slide-color);
+		}
+
+		.wrap-slide__kicker {
+			font-size: 0.75rem;
+		}
+
+		.wrap-slide__sub {
+			font-size: 0.875rem;
+		}
 	}
 </style>

@@ -11,8 +11,8 @@
 
 	/*
 	 * Year wrap (US-070): a slideshow of one calendar year, built from the logs each time
-	 * this page opens. Nothing is stored and nothing can be shared. A year that Year home
-	 * does not offer (the current year before December, a future year) shows a message.
+	 * this page opens. Full-screen on the phone (bottom nav is hidden). Nothing is stored
+	 * and nothing can be shared. A year that Year home does not offer shows a message.
 	 */
 	let year = $derived(Number(page.params.year));
 	let open = $derived(/^\d{4}$/.test(page.params.year ?? '') && canOpenWrap(year, todayIso()));
@@ -122,34 +122,41 @@
 
 <style>
 	.wrap {
+		/* Full viewport: bottom nav is hidden on this route. */
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-4);
-		inline-size: min(100%, 560px);
-		min-block-size: calc(100dvh - var(--nav-height) - var(--safe-bottom));
+		gap: var(--space-3);
 		box-sizing: border-box;
-		padding-inline: var(--page-gutter);
-		padding-block: calc(var(--safe-top) + var(--space-4)) var(--space-4);
-		container-type: inline-size;
+		inline-size: 100%;
+		min-block-size: 100dvh;
+		max-block-size: 100dvh;
+		padding-inline: max(var(--page-gutter), env(safe-area-inset-left))
+			max(var(--page-gutter), env(safe-area-inset-right));
+		padding-block: max(var(--space-3), env(safe-area-inset-top))
+			max(var(--space-3), env(safe-area-inset-bottom));
+		overflow: hidden;
 	}
 
 	.wrap__top {
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
+		flex-shrink: 0;
 	}
 
 	.wrap__bars {
 		display: flex;
 		flex: 1;
-		gap: var(--space-1);
+		gap: 3px;
+		min-inline-size: 0;
 	}
 
 	.wrap__bar {
 		flex: 1;
-		block-size: 6px;
+		block-size: 4px;
+		border-radius: 2px;
 		background: var(--color-text-muted);
-		opacity: 0.4;
+		opacity: 0.35;
 	}
 
 	.wrap__bar--done {
@@ -158,12 +165,15 @@
 	}
 
 	.wrap__close {
+		flex-shrink: 0;
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--color-text-muted);
+		padding: var(--space-2);
+		margin: calc(var(--space-2) * -1);
 	}
 
 	.wrap__stage {
@@ -171,14 +181,15 @@
 		flex: 1;
 		flex-direction: column;
 		min-block-size: 0;
-		padding-inline-end: 6px;
-		padding-block-end: 6px;
+		min-inline-size: 0;
+		overflow: hidden;
 		cursor: pointer;
 	}
 
 	.wrap__actions {
 		display: flex;
 		gap: var(--space-3);
+		flex-shrink: 0;
 	}
 
 	.wrap-closed {

@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { todayIso } from '#lib/date';
+	import type { Baseline, Habit } from '#lib/db/types';
 	import { habitStore } from '#lib/stores/habits.svelte';
 	import { baselineStore } from '#lib/stores/baselines.svelte';
 	import { goalPlanStore } from '#lib/stores/goalPlans.svelte';
@@ -23,27 +24,27 @@
 		type HabitsChoice,
 	} from '#lib/year/audit';
 	import Button from '#lib/components/Button.svelte';
+	import HabitForm from '#lib/components/HabitForm.svelte';
+	import BaselineForm from '#lib/components/BaselineForm.svelte';
 	import { markSeasonOpened } from '#lib/mascot/seasonFlags';
 	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 	import SettingsRow from '#lib/components/SettingsRow.svelte';
 	import SettingsGroup from '#lib/components/SettingsGroup.svelte';
+	import SettingsToggleRow from '#lib/components/SettingsToggleRow.svelte';
 
 	/*
-	 * Year audit (US-071): a guided walk through habits, baselines, and the workout goal.
-	 * It is a helper — it enforces nothing. Changing something opens the real Settings or
-	 * plan screen, and those edits stick whether or not you Keep this. The choices live in
-	 * memory until Keep this; leaving stores no audit record.
+	 * Year audit: guided walk through habits, baselines, and workout goal.
+	 * Habits and baselines edit in place (HabitForm / BaselineForm). Workout goal
+	 * still opens the plan / new-plan screens — those flows are multi-step wizards.
 	 */
 	let year = $derived(Number(page.params.year));
 	let open = $derived(/^\d{4}$/.test(page.params.year ?? '') && canRunAudit(year, todayIso()));
 	let kept = $derived(open ? yearAuditStore.keptFor(year) : undefined);
 
-	// Opening the audit for the new year in January quiets the star's nudge (US-073 2c).
 	$effect(() => {
 		if (open) markSeasonOpened('audit', year, todayIso());
 	});
 
-	// A fresh audit starts from Year home; a trip to Settings and back keeps the choices.
 	$effect(() => {
 		if (open) yearAuditStore.resumeDraft(year);
 	});
@@ -72,7 +73,6 @@
 		else void goto(resolve('/year'));
 	}
 
-	// ── What each step shows ─────────────────────────────────
 	let habits = $derived(habitStore.trackableHabits);
 	let baselines = $derived(baselineStore.activeBaselines);
 	let plan = $derived(goalPlanStore.activePlan);
@@ -106,6 +106,34 @@
 	let goalLinkLabel = $derived(plan ? 'Open this plan' : 'Make a plan with a goal');
 
 	let keeping = $state(false);
+	let habitFormOpen = $state(false);
+	let editingHabit = $state<Habit | null>(null);
+	let baselineFormOpen = $state(false);
+	let editingBaseline = $state<Baseline | null>(null);
+
+	function openNewHabit(): void {
+		editingHabit = null;
+		habitFormOpen = true;
+		if (habitsChoice === 'keep') yearAuditStore.choose('habits', 'add');
+	}
+
+	function openEditHabit(habit: Habit): void {
+		editingHabit = habit;
+		habitFormOpen = true;
+		if (habitsChoice === 'keep') yearAuditStore.choose('habits', 'tweak');
+	}
+
+	function openNewBaseline(): void {
+		editingBaseline = null;
+		baselineFormOpen = true;
+		if (baselinesChoice === 'keep') yearAuditStore.choose('baselines', 'add');
+	}
+
+	function openEditBaseline(baseline: Baseline): void {
+		editingBaseline = baseline;
+		baselineFormOpen = true;
+		if (baselinesChoice === 'keep') yearAuditStore.choose('baselines', 'tweak');
+	}
 
 	async function keep(): Promise<void> {
 		if (keeping) return;
@@ -169,11 +197,13 @@
 					Habits
 				</h2>
 				{#if !prefsStore.habitsEnabled}
-					<p class="audit__msg">Habits are off. You can turn them on in Settings.</p>
-					<SettingsGroup title="Change">
-						<SettingsRow
-							href="/settings/habits"
-							label="Open Habits settings"
+					<p class="audit__msg">Habits are off. Turn them on here to review or add some.</p>
+					<SettingsGroup title="Habits">
+						<SettingsToggleRow
+							label="Habits"
+							description="Daily check-in for mood, water, and more."
+							checked={prefsStore.habitsEnabled}
+							onchange={(v) => prefsStore.setHabitsEnabled(v)}
 						/>
 					</SettingsGroup>
 				{:else}
@@ -181,29 +211,36 @@
 						<ul class="audit__list">
 							{#each habits as habit (habit.id)}
 								<li>
-									{habit.name}{habit.dailyGoal !== undefined
-										? ` · goal ${habit.dailyGoal}${habit.unit ? ` ${habit.unit}` : ''}`
-										: ''}
+									<button
+										type="button"
+										class="audit__item"
+										onclick={() => openEditHabit(habit)}
+									>
+										<span class="audit__item-main">
+											{habit.name}{habit.dailyGoal !== undefined
+												? ` · goal ${habit.dailyGoal}${habit.unit ? ` ${habit.unit}` : ''}`
+												: ''}
+										</span>
+										<span class="audit__item-action">Edit</span>
+									</button>
 								</li>
 							{/each}
 						</ul>
 					{:else}
-						<p class="audit__msg">You have no habits yet.</p>
+						<p class="audit__msg">You have no habits yet. Add one below.</p>
 					{/if}
+					<div class="audit__inline-actions">
+						<Button
+							variant="ghost"
+							onclick={openNewHabit}>Add habit</Button
+						>
+					</div>
 					<SegmentedControl
-						label="Habits"
+						label="For this year"
 						options={HABITS_OPTIONS}
 						value={habitsChoice}
 						onchange={(v) => yearAuditStore.choose('habits', v)}
 					/>
-					{#if habitsChoice !== 'keep'}
-						<SettingsGroup title={habitsChoice === 'add' ? 'Add' : 'Tweak'}>
-							<SettingsRow
-								href="/settings/habits"
-								label="Open Habits settings"
-							/>
-						</SettingsGroup>
-					{/if}
 				{/if}
 			</section>
 		{:else if step === 'baselines'}
@@ -215,11 +252,13 @@
 					Baselines
 				</h2>
 				{#if !prefsStore.baselinesEnabled}
-					<p class="audit__msg">Baselines are off. You can turn them on in Settings.</p>
-					<SettingsGroup title="Change">
-						<SettingsRow
-							href="/settings/baselines"
-							label="Open Baselines settings"
+					<p class="audit__msg">Baselines are off. Turn them on here to review or add some.</p>
+					<SettingsGroup title="Baselines">
+						<SettingsToggleRow
+							label="Baselines"
+							description="Daily floors you set for yourself."
+							checked={prefsStore.baselinesEnabled}
+							onchange={(v) => prefsStore.setBaselinesEnabled(v)}
 						/>
 					</SettingsGroup>
 				{:else}
@@ -227,33 +266,40 @@
 						<ul class="audit__list">
 							{#each baselines as baseline (baseline.id)}
 								<li>
-									{baseline.name}
-									<span class="audit__sub">
-										{baseline.metrics
-											.filter((m) => !m.removed)
-											.map(describeMetric)
-											.join(' · ')}
-									</span>
+									<button
+										type="button"
+										class="audit__item"
+										onclick={() => openEditBaseline(baseline)}
+									>
+										<span class="audit__item-main">
+											{baseline.name}
+											<span class="audit__sub">
+												{baseline.metrics
+													.filter((m) => !m.removed)
+													.map(describeMetric)
+													.join(' · ')}
+											</span>
+										</span>
+										<span class="audit__item-action">Edit</span>
+									</button>
 								</li>
 							{/each}
 						</ul>
 					{:else}
-						<p class="audit__msg">You have no baselines yet.</p>
+						<p class="audit__msg">You have no baselines yet. Add one below.</p>
 					{/if}
+					<div class="audit__inline-actions">
+						<Button
+							variant="ghost"
+							onclick={openNewBaseline}>Add baseline</Button
+						>
+					</div>
 					<SegmentedControl
-						label="Baselines"
+						label="For this year"
 						options={BASELINES_OPTIONS}
 						value={baselinesChoice}
 						onchange={(v) => yearAuditStore.choose('baselines', v)}
 					/>
-					{#if baselinesChoice !== 'keep'}
-						<SettingsGroup title={baselinesChoice === 'add' ? 'Add' : 'Tweak'}>
-							<SettingsRow
-								href="/settings/baselines"
-								label="Open Baselines settings"
-							/>
-						</SettingsGroup>
-					{/if}
 				{/if}
 			</section>
 		{:else if step === 'goal'}
@@ -265,31 +311,41 @@
 					Workout goal
 				</h2>
 				{#if !prefsStore.practiceEnabled}
-					<p class="audit__msg">Workout is off. You can turn it on in Settings.</p>
-					<SettingsGroup title="Change">
-						<SettingsRow
-							href="/settings/workout"
-							label="Open Workout settings"
+					<p class="audit__msg">Workout is off. Turn it on to set or check a plan goal.</p>
+					<SettingsGroup title="Workout">
+						<SettingsToggleRow
+							label="Workout"
+							description="Structured plans and sessions."
+							checked={prefsStore.practiceEnabled}
+							onchange={(v) => prefsStore.setPracticeEnabled(v)}
 						/>
 					</SettingsGroup>
 				{:else}
 					{#if plan}
 						<ul class="audit__list">
 							<li>
-								{focusName}
-								<span class="audit__sub">{weightLabel()} · {plan.name}</span>
+								<div class="audit__item audit__item--static">
+									<span class="audit__item-main">
+										{focusName}
+										<span class="audit__sub">{weightLabel()} · {plan.name}</span>
+									</span>
+								</div>
 							</li>
 						</ul>
 					{:else}
 						<p class="audit__msg">You have no workout goal yet.</p>
 					{/if}
 					<SegmentedControl
-						label="Workout goal"
+						label="For this year"
 						options={goalOptions}
 						value={goalChoice}
 						onchange={(v) => yearAuditStore.choose('goal', v)}
 					/>
 					{#if goalChoice === 'change' || goalChoice === 'set'}
+						<p class="audit__msg">
+							A plan with a goal is a short wizard. It opens here, and you can come back to Keep
+							this when you are done.
+						</p>
 						<SettingsGroup title={goalChoice === 'set' ? 'Set' : 'Change'}>
 							<SettingsRow
 								href={goalLink}
@@ -312,11 +368,29 @@
 					not a promise. {#if kept}Keeping it again replaces the {year} audit that you kept.{/if}
 				</p>
 				<ul class="audit__list">
-					<li>Habits <span class="audit__sub">{HABITS_CHOICE_LABEL[habitsChoice]}</span></li>
 					<li>
-						Baselines <span class="audit__sub">{BASELINES_CHOICE_LABEL[baselinesChoice]}</span>
+						<div class="audit__item audit__item--static">
+							<span class="audit__item-main"
+								>Habits <span class="audit__sub">{HABITS_CHOICE_LABEL[habitsChoice]}</span></span
+							>
+						</div>
 					</li>
-					<li>Workout goal <span class="audit__sub">{GOAL_CHOICE_LABEL[goalChoice]}</span></li>
+					<li>
+						<div class="audit__item audit__item--static">
+							<span class="audit__item-main"
+								>Baselines
+								<span class="audit__sub">{BASELINES_CHOICE_LABEL[baselinesChoice]}</span></span
+							>
+						</div>
+					</li>
+					<li>
+						<div class="audit__item audit__item--static">
+							<span class="audit__item-main"
+								>Workout goal <span class="audit__sub">{GOAL_CHOICE_LABEL[goalChoice]}</span
+								></span
+							>
+						</div>
+					</li>
 				</ul>
 				<div class="audit__actions">
 					<Button
@@ -349,6 +423,26 @@
 	</div>
 {/if}
 
+{#if habitFormOpen}
+	<HabitForm
+		editing={editingHabit}
+		onclose={() => {
+			habitFormOpen = false;
+			editingHabit = null;
+		}}
+	/>
+{/if}
+
+{#if baselineFormOpen}
+	<BaselineForm
+		editing={editingBaseline}
+		onclose={() => {
+			baselineFormOpen = false;
+			editingBaseline = null;
+		}}
+	/>
+{/if}
+
 <style>
 	.audit__header {
 		margin-block-end: var(--space-6);
@@ -368,7 +462,7 @@
 	.audit__title {
 		font-family: var(--font-display);
 		text-transform: uppercase;
-		font-size: 2.5rem;
+		font-size: clamp(1.75rem, 8vw, 2.5rem);
 		font-weight: 900;
 		letter-spacing: -0.04em;
 		line-height: 0.9;
@@ -397,31 +491,66 @@
 		font-size: 0.9375rem;
 		line-height: 1.5;
 		color: var(--color-text-secondary);
-		max-inline-size: 36ch;
+		max-inline-size: 40ch;
 		margin-block-end: var(--space-4);
 	}
 
 	.audit__list {
 		list-style: none;
 		padding: 0;
-		margin-block-end: var(--space-4);
+		margin-block-end: var(--space-3);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-2);
+	}
 
-		& li {
-			display: flex;
-			flex-direction: column;
-			padding: var(--space-3) var(--space-4);
-			border: var(--rule) solid var(--color-paper);
-			font-weight: 700;
-		}
+	.audit__item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		inline-size: 100%;
+		padding: var(--space-3) var(--space-4);
+		border: var(--rule) solid var(--color-paper);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-weight: 700;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.audit__item--static {
+		cursor: default;
+	}
+
+	.audit__item-main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		min-inline-size: 0;
+	}
+
+	.audit__item-action {
+		flex-shrink: 0;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-accent-text);
 	}
 
 	.audit__sub {
 		font-size: 0.8125rem;
 		font-weight: 400;
 		color: var(--color-text-secondary);
+	}
+
+	.audit__inline-actions {
+		display: flex;
+		gap: var(--space-3);
+		margin-block-end: var(--space-4);
 	}
 
 	.audit section :global(.segmented) {

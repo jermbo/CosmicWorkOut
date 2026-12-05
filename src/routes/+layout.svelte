@@ -103,12 +103,16 @@
 		<main
 			class="app__main"
 			id="main-content"
+			class:app__main--immersive={page.url.pathname.match(/^\/year\/\d{4}\/wrap\/?$/)}
 		>
 			{@render children()}
 		</main>
 
-		<BottomNav pathname={page.url.pathname} />
-		<MascotPeek />
+		<!-- Year wrap is full-screen on a phone; hide the bar and the peek star. -->
+		{#if !page.url.pathname.match(/^\/year\/\d{4}\/wrap\/?$/)}
+			<BottomNav pathname={page.url.pathname} />
+			<MascotPeek />
+		{/if}
 
 		{#if prefsStore.practiceEnabled}
 			{#if sessionStore.isActive}

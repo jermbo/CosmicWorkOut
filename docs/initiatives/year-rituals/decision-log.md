@@ -86,3 +86,8 @@ _None._
 ## Grill status
 
 Owner confirmed the decision list and scope (decision 27) on 2026-12-05. Holes H1–H3 closed 2026-12-05 (decisions 28–31). Spec agreed 2026-12-05 — this log is append-only from here. Stories cut approved and written 2026-12-05: US-069 – US-073 in v1.14.0. Next step: `implement` (one story at a time).
+
+## After agreed
+
+32. **Year audit edits habits and baselines in place** (HabitForm / BaselineForm on the audit screen). Tapping a row or Add does not leave the flow. Choosing Keep / Tweak / Add still labels the Keep this snapshot; an edit while on Keep bumps the choice to Tweak or Add. Workout goal still opens the plan or new-plan screens, because that is a multi-step wizard. This changes decision 14's "deep-links into the real Settings" for habits and baselines. The reason: the owner wants a seamless audit on a phone. An option that was rejected: keep every change as a Settings hop.
+33. **Year wrap is full-screen on the phone:** the bottom nav and Mascot peek hide on `/year/[year]/wrap`, and the slideshow fills the viewport with safe-area padding. Big numbers stay on one line. The reason: hands-on testing showed clipped text and a cramped stage with the nav still up.
