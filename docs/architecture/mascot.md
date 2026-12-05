@@ -30,6 +30,7 @@ Each pose and each face is a pixel map in `src/lib/mascot/sprite.ts`, drawn as S
 | Happy hop   | A habit reaches its daily goal               | Crouch, jump, land                                       |
 | Dance       | A session is done, or a plan goal is reached | Jumps, a turn, sways, sparkles                           |
 | Wrap dance  | December, until you open Year wrap           | Arms overhead in turn, side steps, a spin, a bow         |
+| Wrap finale | Last slide of Year wrap                      | Triple leap with sparks, a spin, confetti sway, big hold |
 | Audit march | January, until you open Year audit           | A march in place, a look up, a salute, a leap            |
 | Ways in     | Before a hop or a dance                      | Run in, hop in, peek in, dash in, drop in from the sky   |
 | Ways out    | After the habit hop                          | Jump off, run off, run back, blast off, wave bye and hop |

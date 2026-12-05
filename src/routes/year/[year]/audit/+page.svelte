@@ -12,30 +12,22 @@
 	import { yearAuditStore } from '#lib/stores/yearAudits.svelte';
 	import {
 		AUDIT_STEPS,
-		BASELINES_CHOICE_LABEL,
-		GOAL_CHOICE_LABEL,
-		HABITS_CHOICE_LABEL,
 		canRunAudit,
-		defaultGoalChoice,
+		describeHabit,
 		describeMetric,
 		type AuditStep,
-		type BaselinesChoice,
-		type GoalChoice,
-		type HabitsChoice,
 	} from '#lib/year/audit';
 	import Button from '#lib/components/Button.svelte';
 	import HabitForm from '#lib/components/HabitForm.svelte';
 	import BaselineForm from '#lib/components/BaselineForm.svelte';
 	import { markSeasonOpened } from '#lib/mascot/seasonFlags';
-	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
-	import SettingsRow from '#lib/components/SettingsRow.svelte';
 	import SettingsGroup from '#lib/components/SettingsGroup.svelte';
 	import SettingsToggleRow from '#lib/components/SettingsToggleRow.svelte';
 
 	/*
-	 * Year audit: guided walk through habits, baselines, and workout goal.
-	 * Habits and baselines edit in place (HabitForm / BaselineForm). Workout goal
-	 * still opens the plan / new-plan screens — those flows are multi-step wizards.
+	 * Year audit: review habits, baselines, and workout goal. Edit or add in place.
+	 * There is no Keep / Tweak / Add toggle — Next means you are done with the step.
+	 * Keep this snapshots what is live now.
 	 */
 	let year = $derived(Number(page.params.year));
 	let open = $derived(/^\d{4}$/.test(page.params.year ?? '') && canRunAudit(year, todayIso()));
@@ -80,59 +72,67 @@
 		plan ? (programStore.getItemById(plan.focusItemId)?.name ?? plan.name) : '',
 	);
 
-	let habitsChoice = $derived(yearAuditStore.draft.habits ?? 'keep');
-	let baselinesChoice = $derived(yearAuditStore.draft.baselines ?? 'keep');
-	let goalChoice = $derived(yearAuditStore.draft.goal ?? defaultGoalChoice(plan));
-
-	const HABITS_OPTIONS = (Object.keys(HABITS_CHOICE_LABEL) as HabitsChoice[]).map((value) => ({
-		value,
-		label: HABITS_CHOICE_LABEL[value],
-	}));
-	const BASELINES_OPTIONS = (Object.keys(BASELINES_CHOICE_LABEL) as BaselinesChoice[]).map(
-		(value) => ({ value, label: BASELINES_CHOICE_LABEL[value] }),
-	);
-	let goalOptions = $derived(
-		(plan ? (['on-track', 'change'] as GoalChoice[]) : (['set'] as GoalChoice[])).map((value) => ({
-			value,
-			label: GOAL_CHOICE_LABEL[value],
-		})),
-	);
-
-	let goalLink = $derived(
-		plan && goalChoice === 'change'
-			? resolve('/workout/plan/[id]', { id: plan.programId })
-			: resolve('/workout/new'),
-	);
-	let goalLinkLabel = $derived(plan ? 'Open this plan' : 'Make a plan with a goal');
-
 	let keeping = $state(false);
 	let habitFormOpen = $state(false);
 	let editingHabit = $state<Habit | null>(null);
 	let baselineFormOpen = $state(false);
 	let editingBaseline = $state<Baseline | null>(null);
+	/** First tap asks to confirm; second tap deletes (same idea as Settings). */
+	let confirmDeleteHabitId = $state<string | null>(null);
+	let confirmDeleteBaselineId = $state<string | null>(null);
 
 	function openNewHabit(): void {
+		confirmDeleteHabitId = null;
 		editingHabit = null;
 		habitFormOpen = true;
-		if (habitsChoice === 'keep') yearAuditStore.choose('habits', 'add');
 	}
 
 	function openEditHabit(habit: Habit): void {
+		confirmDeleteHabitId = null;
 		editingHabit = habit;
 		habitFormOpen = true;
-		if (habitsChoice === 'keep') yearAuditStore.choose('habits', 'tweak');
+	}
+
+	async function removeHabit(id: string): Promise<void> {
+		if (confirmDeleteHabitId !== id) {
+			confirmDeleteHabitId = id;
+			confirmDeleteBaselineId = null;
+			return;
+		}
+		confirmDeleteHabitId = null;
+		await habitStore.deleteHabit(id);
 	}
 
 	function openNewBaseline(): void {
+		confirmDeleteBaselineId = null;
 		editingBaseline = null;
 		baselineFormOpen = true;
-		if (baselinesChoice === 'keep') yearAuditStore.choose('baselines', 'add');
 	}
 
 	function openEditBaseline(baseline: Baseline): void {
+		confirmDeleteBaselineId = null;
 		editingBaseline = baseline;
 		baselineFormOpen = true;
-		if (baselinesChoice === 'keep') yearAuditStore.choose('baselines', 'tweak');
+	}
+
+	async function removeBaseline(id: string): Promise<void> {
+		if (confirmDeleteBaselineId !== id) {
+			confirmDeleteBaselineId = id;
+			confirmDeleteHabitId = null;
+			return;
+		}
+		confirmDeleteBaselineId = null;
+		await baselineStore.deleteBaseline(id);
+	}
+
+	function openGoalPlan(): void {
+		if (plan) {
+			yearAuditStore.choose('goal', 'change');
+			void goto(resolve('/workout/plan/[id]', { id: plan.programId }));
+		} else {
+			yearAuditStore.choose('goal', 'set');
+			void goto(resolve('/workout/new'));
+		}
 	}
 
 	async function keep(): Promise<void> {
@@ -149,6 +149,15 @@
 	function weightLabel(): string {
 		if (!plan) return '';
 		return `${plan.goal.weight} ${prefsStore.weightUnit} × ${plan.goal.reps}`;
+	}
+
+	function habitLine(habit: Habit): string {
+		return describeHabit({
+			name: habit.name,
+			type: habit.type,
+			unit: habit.unit,
+			dailyGoal: habit.dailyGoal,
+		});
 	}
 </script>
 
@@ -207,27 +216,50 @@
 						/>
 					</SettingsGroup>
 				{:else}
+					<p class="audit__msg">Check your habits. Edit, remove, or add. Then go on.</p>
 					{#if habits.length > 0}
 						<ul class="audit__list">
 							{#each habits as habit (habit.id)}
-								<li>
-									<button
-										type="button"
-										class="audit__item"
-										onclick={() => openEditHabit(habit)}
-									>
-										<span class="audit__item-main">
-											{habit.name}{habit.dailyGoal !== undefined
-												? ` · goal ${habit.dailyGoal}${habit.unit ? ` ${habit.unit}` : ''}`
-												: ''}
-										</span>
-										<span class="audit__item-action">Edit</span>
-									</button>
+								<li class="audit__row">
+									<span class="audit__item-main">{habitLine(habit)}</span>
+									<span class="audit__row-actions">
+										{#if confirmDeleteHabitId === habit.id}
+											<button
+												type="button"
+												class="audit__item-action audit__item-action--danger"
+												onclick={() => removeHabit(habit.id)}
+											>
+												Confirm
+											</button>
+											<button
+												type="button"
+												class="audit__item-action"
+												onclick={() => (confirmDeleteHabitId = null)}
+											>
+												Cancel
+											</button>
+										{:else}
+											<button
+												type="button"
+												class="audit__item-action"
+												onclick={() => openEditHabit(habit)}
+											>
+												Edit
+											</button>
+											<button
+												type="button"
+												class="audit__item-action audit__item-action--danger"
+												onclick={() => removeHabit(habit.id)}
+											>
+												Remove
+											</button>
+										{/if}
+									</span>
 								</li>
 							{/each}
 						</ul>
 					{:else}
-						<p class="audit__msg">You have no habits yet. Add one below.</p>
+						<p class="audit__msg">You have no habits yet.</p>
 					{/if}
 					<div class="audit__inline-actions">
 						<Button
@@ -235,12 +267,6 @@
 							onclick={openNewHabit}>Add habit</Button
 						>
 					</div>
-					<SegmentedControl
-						label="For this year"
-						options={HABITS_OPTIONS}
-						value={habitsChoice}
-						onchange={(v) => yearAuditStore.choose('habits', v)}
-					/>
 				{/if}
 			</section>
 		{:else if step === 'baselines'}
@@ -262,31 +288,58 @@
 						/>
 					</SettingsGroup>
 				{:else}
+					<p class="audit__msg">Check your baselines. Edit, remove, or add. Then go on.</p>
 					{#if baselines.length > 0}
 						<ul class="audit__list">
 							{#each baselines as baseline (baseline.id)}
-								<li>
-									<button
-										type="button"
-										class="audit__item"
-										onclick={() => openEditBaseline(baseline)}
-									>
-										<span class="audit__item-main">
-											{baseline.name}
-											<span class="audit__sub">
-												{baseline.metrics
-													.filter((m) => !m.removed)
-													.map(describeMetric)
-													.join(' · ')}
-											</span>
+								<li class="audit__row">
+									<span class="audit__item-main">
+										{baseline.name}
+										<span class="audit__sub">
+											{baseline.metrics
+												.filter((m) => !m.removed)
+												.map(describeMetric)
+												.join(' · ')}
 										</span>
-										<span class="audit__item-action">Edit</span>
-									</button>
+									</span>
+									<span class="audit__row-actions">
+										{#if confirmDeleteBaselineId === baseline.id}
+											<button
+												type="button"
+												class="audit__item-action audit__item-action--danger"
+												onclick={() => removeBaseline(baseline.id)}
+											>
+												Confirm
+											</button>
+											<button
+												type="button"
+												class="audit__item-action"
+												onclick={() => (confirmDeleteBaselineId = null)}
+											>
+												Cancel
+											</button>
+										{:else}
+											<button
+												type="button"
+												class="audit__item-action"
+												onclick={() => openEditBaseline(baseline)}
+											>
+												Edit
+											</button>
+											<button
+												type="button"
+												class="audit__item-action audit__item-action--danger"
+												onclick={() => removeBaseline(baseline.id)}
+											>
+												Remove
+											</button>
+										{/if}
+									</span>
 								</li>
 							{/each}
 						</ul>
 					{:else}
-						<p class="audit__msg">You have no baselines yet. Add one below.</p>
+						<p class="audit__msg">You have no baselines yet.</p>
 					{/if}
 					<div class="audit__inline-actions">
 						<Button
@@ -294,12 +347,6 @@
 							onclick={openNewBaseline}>Add baseline</Button
 						>
 					</div>
-					<SegmentedControl
-						label="For this year"
-						options={BASELINES_OPTIONS}
-						value={baselinesChoice}
-						onchange={(v) => yearAuditStore.choose('baselines', v)}
-					/>
 				{/if}
 			</section>
 		{:else if step === 'goal'}
@@ -320,39 +367,32 @@
 							onchange={(v) => prefsStore.setPracticeEnabled(v)}
 						/>
 					</SettingsGroup>
+				{:else if plan}
+					<p class="audit__msg">Your current goal. Change the plan if you want, or go on.</p>
+					<ul class="audit__list">
+						<li>
+							<div class="audit__item audit__item--static">
+								<span class="audit__item-main">
+									{focusName}
+									<span class="audit__sub">{weightLabel()} · {plan.name}</span>
+								</span>
+							</div>
+						</li>
+					</ul>
+					<div class="audit__inline-actions">
+						<Button
+							variant="ghost"
+							onclick={openGoalPlan}>Open plan</Button
+						>
+					</div>
 				{:else}
-					{#if plan}
-						<ul class="audit__list">
-							<li>
-								<div class="audit__item audit__item--static">
-									<span class="audit__item-main">
-										{focusName}
-										<span class="audit__sub">{weightLabel()} · {plan.name}</span>
-									</span>
-								</div>
-							</li>
-						</ul>
-					{:else}
-						<p class="audit__msg">You have no workout goal yet.</p>
-					{/if}
-					<SegmentedControl
-						label="For this year"
-						options={goalOptions}
-						value={goalChoice}
-						onchange={(v) => yearAuditStore.choose('goal', v)}
-					/>
-					{#if goalChoice === 'change' || goalChoice === 'set'}
-						<p class="audit__msg">
-							A plan with a goal is a short wizard. It opens here, and you can come back to Keep
-							this when you are done.
-						</p>
-						<SettingsGroup title={goalChoice === 'set' ? 'Set' : 'Change'}>
-							<SettingsRow
-								href={goalLink}
-								label={goalLinkLabel}
-							/>
-						</SettingsGroup>
-					{/if}
+					<p class="audit__msg">No workout goal yet. You can make one, or skip for now.</p>
+					<div class="audit__inline-actions">
+						<Button
+							variant="ghost"
+							onclick={openGoalPlan}>Make a plan with a goal</Button
+						>
+					</div>
 				{/if}
 			</section>
 		{:else}
@@ -364,34 +404,64 @@
 					Keep this
 				</h2>
 				<p class="audit__msg">
-					Keep this saves what you see here, so that you can read it again later. It is a snapshot,
-					not a promise. {#if kept}Keeping it again replaces the {year} audit that you kept.{/if}
+					Save a snapshot of what you have now, so you can read it later. It is not a promise.
+					{#if kept}Keeping again replaces the {year} audit you kept.{/if}
 				</p>
-				<ul class="audit__list">
-					<li>
-						<div class="audit__item audit__item--static">
-							<span class="audit__item-main"
-								>Habits <span class="audit__sub">{HABITS_CHOICE_LABEL[habitsChoice]}</span></span
-							>
-						</div>
-					</li>
-					<li>
-						<div class="audit__item audit__item--static">
-							<span class="audit__item-main"
-								>Baselines
-								<span class="audit__sub">{BASELINES_CHOICE_LABEL[baselinesChoice]}</span></span
-							>
-						</div>
-					</li>
-					<li>
-						<div class="audit__item audit__item--static">
-							<span class="audit__item-main"
-								>Workout goal <span class="audit__sub">{GOAL_CHOICE_LABEL[goalChoice]}</span
-								></span
-							>
-						</div>
-					</li>
-				</ul>
+
+				<h3 class="audit__subhead">Habits</h3>
+				{#if prefsStore.habitsEnabled && habits.length > 0}
+					<ul class="audit__list">
+						{#each habits as habit (habit.id)}
+							<li>
+								<div class="audit__item audit__item--static">
+									<span class="audit__item-main">{habitLine(habit)}</span>
+								</div>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="audit__none">None</p>
+				{/if}
+
+				<h3 class="audit__subhead">Baselines</h3>
+				{#if prefsStore.baselinesEnabled && baselines.length > 0}
+					<ul class="audit__list">
+						{#each baselines as baseline (baseline.id)}
+							<li>
+								<div class="audit__item audit__item--static">
+									<span class="audit__item-main">
+										{baseline.name}
+										<span class="audit__sub">
+											{baseline.metrics
+												.filter((m) => !m.removed)
+												.map(describeMetric)
+												.join(' · ')}
+										</span>
+									</span>
+								</div>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="audit__none">None</p>
+				{/if}
+
+				<h3 class="audit__subhead">Workout goal</h3>
+				{#if prefsStore.practiceEnabled && plan}
+					<ul class="audit__list">
+						<li>
+							<div class="audit__item audit__item--static">
+								<span class="audit__item-main">
+									{focusName}
+									<span class="audit__sub">{weightLabel()} · {plan.name}</span>
+								</span>
+							</div>
+						</li>
+					</ul>
+				{:else}
+					<p class="audit__none">None</p>
+				{/if}
+
 				<div class="audit__actions">
 					<Button
 						onclick={keep}
@@ -487,12 +557,28 @@
 		margin-block-end: var(--space-3);
 	}
 
+	.audit__subhead {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+		margin-block: var(--space-4) var(--space-2);
+	}
+
 	.audit__msg {
 		font-size: 0.9375rem;
 		line-height: 1.5;
 		color: var(--color-text-secondary);
 		max-inline-size: 40ch;
 		margin-block-end: var(--space-4);
+	}
+
+	.audit__none {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		margin-block-end: var(--space-3);
 	}
 
 	.audit__list {
@@ -504,6 +590,7 @@
 		gap: var(--space-2);
 	}
 
+	.audit__row,
 	.audit__item {
 		display: flex;
 		align-items: center;
@@ -517,7 +604,7 @@
 		font: inherit;
 		font-weight: 700;
 		text-align: start;
-		cursor: pointer;
+		box-sizing: border-box;
 	}
 
 	.audit__item--static {
@@ -531,14 +618,29 @@
 		min-inline-size: 0;
 	}
 
-	.audit__item-action {
+	.audit__row-actions {
+		display: flex;
 		flex-shrink: 0;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--space-2);
+	}
+
+	.audit__item-action {
+		padding: var(--space-1) var(--space-2);
+		border: none;
+		background: transparent;
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--color-accent-text);
+		cursor: pointer;
+	}
+
+	.audit__item-action--danger {
+		color: var(--color-red);
 	}
 
 	.audit__sub {
@@ -550,10 +652,6 @@
 	.audit__inline-actions {
 		display: flex;
 		gap: var(--space-3);
-		margin-block-end: var(--space-4);
-	}
-
-	.audit section :global(.segmented) {
 		margin-block-end: var(--space-4);
 	}
 

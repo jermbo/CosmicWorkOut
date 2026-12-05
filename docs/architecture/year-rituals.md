@@ -38,7 +38,7 @@ A slide shows only when its tracker is on and has data in that year. The order i
 | Habits         | Habits on, one habit logged            | The days with a habit, and the habit that you kept most          |
 | Activity mix   | Activity log on, one entry or more     | Entries, minutes, and the types that you did most                |
 | Mood or streak | Mood logged; else a run of two or more | Your average mood, or your longest run of days or weeks in a row |
-| Closing line   | Always                                 | One line from the star                                           |
+| Closing line   | Always                                 | The star runs in, plays the wrap finale, and says one line       |
 
 ## A thin year stays honest
 
@@ -54,16 +54,16 @@ Year audit is its own flow, apart from Year wrap. Year home has a Year audit gro
 
 The flow has four steps, and each step has its own address query (`?step=habits`, `baselines`, `goal`, `keep`):
 
-| Step         | You see                                            | You choose              | How you change it                                      |
-| ------------ | -------------------------------------------------- | ----------------------- | ------------------------------------------------------ |
-| Habits       | Your habits, with a daily goal where set           | Keep, Tweak, or Add     | Edit or Add on this screen (HabitForm)                 |
-| Baselines    | Your baselines, with each metric and its floor     | Keep, Tweak, or Add     | Edit or Add on this screen (BaselineForm)              |
-| Workout goal | The goal of the active plan, or that there is none | On track or Change; Set | The plan for Change, or New plan for Set (short wizard) |
-| Keep this    | Your three choices                                 | Keep this, or leave     | —                                                      |
+| Step         | You see                                      | What you do                                              |
+| ------------ | -------------------------------------------- | -------------------------------------------------------- |
+| Habits       | Your habits, with a daily goal where set     | Edit, Remove, or Add on this screen, then Next           |
+| Baselines    | Your baselines, with each metric and its floor | Edit, Remove, or Add on this screen, then Next         |
+| Workout goal | The goal of the active plan, or none         | Open the plan / make one if you want, then Next          |
+| Keep this    | A snapshot of habits, baselines, and goal    | Keep this, or leave                                      |
 
-A step whose tracker is off offers its toggle on this screen. The audit enforces nothing: Overview and Insights never read it. Habit and baseline edits stick whether or not you keep the audit. The mood habit is not listed, because it is not one that you choose.
+There is no Keep / Tweak / Add toggle: editing is the action. A step whose tracker is off offers its toggle on this screen. The audit enforces nothing: Overview and Insights never read it. Habit and baseline edits stick whether or not you keep the audit. The mood habit is not listed, because it is not one that you choose.
 
-Your choices wait in memory while you open a plan wizard and come back. Starting the audit from Year home begins with a fresh set. Leaving the flow, or a reload, drops them, and nothing is stored.
+Starting the audit from Year home begins with a fresh draft. Leaving the flow, or a reload, drops the draft, and nothing is stored until Keep this.
 
 ## Keep this saves one snapshot a year
 
@@ -85,7 +85,7 @@ Kept audits travel with you. A [file backup](file-backup.md) and a [QR backup](q
 
 ### Example
 
-On 4 January 2027 you open Year home and tap the 2027 Year audit row. Habits lists Water; you tap Edit, set the daily goal to 5 cups in the sheet, and close it (the choice becomes Tweak). Baselines lists Daily 10; you keep it. The goal step shows Bench Press at 225 lb × 5; you choose On track. You tap Keep this, and Year home now has a row, "2027 kept audit". In June you run the audit again and keep it: there is still one 2027 record. You close the app on step two of a third run: nothing changes.
+On 4 January 2027 you open Year home and tap the 2027 Year audit row. Habits lists Water; you tap Edit, set the daily goal to 5 cups, and go Next. Baselines lists Daily 10; you leave it and go Next. The goal step shows Bench Press at 225 lb × 5; you go Next. You tap Keep this, and Year home now has a row, "2027 kept audit". In June you run the audit again and keep it: there is still one 2027 record. You close the app on step two of a third run: nothing changes.
 
 ## Seasonal windows
 

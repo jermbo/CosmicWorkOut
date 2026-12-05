@@ -8,7 +8,7 @@
 	import { formatShortDate } from '#lib/date';
 	import type { WrapSlide } from '#lib/year/wrap';
 	import CountUp from './CountUp.svelte';
-	import Mascot from './Mascot.svelte';
+	import WrapClosingSlide from './WrapClosingSlide.svelte';
 
 	let { slide }: { slide: WrapSlide } = $props();
 
@@ -113,14 +113,8 @@
 		<p class="wrap-slide__big"><CountUp value={slide.count} /></p>
 		<p class="wrap-slide__line">{slide.unit}s in a row</p>
 		<p class="wrap-slide__sub">{slide.label}</p>
-	{:else}
-		<div class="wrap-slide__star">
-			<Mascot
-				scale={6}
-				idle
-			/>
-		</div>
-		<p class="wrap-slide__line wrap-slide__line--closing">{slide.line}</p>
+	{:else if slide.kind === 'closing'}
+		<WrapClosingSlide line={slide.line} />
 	{/if}
 </article>
 
@@ -216,11 +210,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	.wrap-slide__line--closing {
-		text-transform: none;
-		font-size: clamp(1.125rem, 4.5vw, 1.5rem);
-	}
-
 	.wrap-slide__sub {
 		font-size: 0.8125rem;
 		line-height: 1.45;
@@ -249,10 +238,9 @@
 		}
 	}
 
-	.wrap-slide__star {
-		display: flex;
-		justify-content: center;
-		margin-block-end: var(--space-3);
+	.wrap-slide[data-kind='closing'] {
+		justify-content: stretch;
+		padding-block: var(--space-4);
 	}
 
 	@media (min-width: 480px) {

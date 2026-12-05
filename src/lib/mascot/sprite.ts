@@ -417,7 +417,15 @@ export const EXITS = ['jumpOff', 'runOff', 'runBack', 'rocketUp', 'waveBye'] as 
 export type EntranceName = (typeof ENTRANCES)[number];
 export type ExitName = (typeof EXITS)[number];
 export type ActionName =
-	'wave' | 'hop' | 'dance' | 'wrapDance' | 'auditMarch' | 'shrug' | EntranceName | ExitName;
+	| 'wave'
+	| 'hop'
+	| 'dance'
+	| 'wrapDance'
+	| 'wrapFinale'
+	| 'auditMarch'
+	| 'shrug'
+	| EntranceName
+	| ExitName;
 
 /** How far away the star starts its run, in star pixels: out of sight past a screen edge. */
 export const RUN_FROM = -30;
@@ -667,6 +675,42 @@ export const ACTIONS: Record<ActionName, Frame[]> = {
 		{ b: 'cheer', f: 'happy', t: 200 },
 		{ b: 'crouch', f: 'squint', t: 260 },
 		{ b: 'stand', f: 'happy', t: 700 },
+	],
+	/**
+	 * Last slide of Year wrap: a year's-end pop — crouch, triple leap with sparks, a spin,
+	 * then a big hold. Not the session dance and not the December invite wrapDance.
+	 */
+	wrapFinale: [
+		{ b: 'stand', f: 'oh', t: 180 },
+		{ b: 'crouch', f: 'squint', t: 220 },
+		{ b: 'crouch', f: 'squint', y: 1, t: 160 },
+		// Triple pop
+		...rep(3, [
+			{ b: 'reach', f: 'happy', y: -3, t: 50 },
+			{ b: 'bothHigh', f: 'happy', y: -8, t: 90, spark: true },
+			{ b: 'bothHigh', f: 'happy', y: -10, t: 110, spark: true },
+			{ b: 'reach', f: 'happy', y: -4, t: 60 },
+			{ b: 'crouch', f: 'happy', t: 90, dust: 'both' },
+		]),
+		// Spin
+		{ b: 'side', f: 'none', y: -2, t: 70 },
+		{ b: 'stand', back: true, y: -4, t: 90, spark: true },
+		{ b: 'side', f: 'none', y: -3, t: 70 },
+		{ b: 'stand', f: 'happy', y: -1, t: 70 },
+		// Confetti sway
+		...rep(3, [
+			{ b: 'cheerL', f: 'happy', x: -2, y: -2, t: 120, spark: true },
+			{ b: 'bothHigh', f: 'happy', y: -5, t: 100, spark: true },
+			{ b: 'cheerR', f: 'happy', x: 2, y: -2, t: 120, spark: true },
+			{ b: 'bothHigh', f: 'happy', y: -5, t: 100 },
+		]),
+		{ b: 'crouch', f: 'squint', t: 120 },
+		{ b: 'reach', f: 'happy', y: -5, t: 70 },
+		{ b: 'bothHigh', f: 'happy', y: -11, t: 140, spark: true },
+		{ b: 'bothHigh', f: 'happy', y: -12, t: 180, spark: true },
+		{ b: 'cheer', f: 'happy', y: -6, t: 100 },
+		{ b: 'crouch', f: 'happy', t: 120, dust: 'both' },
+		{ b: 'cheer', f: 'happy', t: 1100 },
 	],
 	/** January (US-073): a march in place, a look up, a salute, a leap. Shared with no other action. */
 	auditMarch: [

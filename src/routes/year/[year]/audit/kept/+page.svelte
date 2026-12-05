@@ -4,14 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { todayIso, formatShortDate, toLocalIso } from '#lib/date';
 	import { yearAuditStore } from '#lib/stores/yearAudits.svelte';
-	import {
-		BASELINES_CHOICE_LABEL,
-		GOAL_CHOICE_LABEL,
-		HABITS_CHOICE_LABEL,
-		canRunAudit,
-		describeHabit,
-		describeMetric,
-	} from '#lib/year/audit';
+	import { canRunAudit, describeHabit, describeMetric } from '#lib/year/audit';
 	import Button from '#lib/components/Button.svelte';
 
 	/*
@@ -52,7 +45,6 @@
 
 		<section class="kept__section">
 			<h2 class="kept__step">Habits</h2>
-			<p class="kept__choice">{HABITS_CHOICE_LABEL[audit.habits.choice]}</p>
 			{#if audit.habits.items.length > 0}
 				<ul class="kept__list">
 					{#each audit.habits.items as habit (habit.name)}
@@ -66,7 +58,6 @@
 
 		<section class="kept__section">
 			<h2 class="kept__step">Baselines</h2>
-			<p class="kept__choice">{BASELINES_CHOICE_LABEL[audit.baselines.choice]}</p>
 			{#if audit.baselines.items.length > 0}
 				<ul class="kept__list">
 					{#each audit.baselines.items as baseline (baseline.name)}
@@ -83,7 +74,6 @@
 
 		<section class="kept__section">
 			<h2 class="kept__step">Workout goal</h2>
-			<p class="kept__choice">{GOAL_CHOICE_LABEL[audit.goal.choice]}</p>
 			{#if audit.goal.current}
 				<ul class="kept__list">
 					<li>
@@ -151,15 +141,7 @@
 		text-transform: uppercase;
 		font-size: 1.25rem;
 		font-weight: 800;
-	}
-
-	.kept__choice {
-		font-size: 0.75rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		color: var(--color-text-muted);
-		margin-block: var(--space-1) var(--space-3);
+		margin-block-end: var(--space-3);
 	}
 
 	.kept__list {
