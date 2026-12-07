@@ -20,6 +20,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import HabitForm from '#lib/components/HabitForm.svelte';
 	import BaselineForm from '#lib/components/BaselineForm.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import { markSeasonOpened } from '#lib/mascot/seasonFlags';
 	import SettingsGroup from '#lib/components/SettingsGroup.svelte';
 	import SettingsToggleRow from '#lib/components/SettingsToggleRow.svelte';
@@ -78,51 +79,24 @@
 	let baselineFormOpen = $state(false);
 	let editingBaseline = $state<Baseline | null>(null);
 	/** First tap asks to confirm; second tap deletes (same idea as Settings). */
-	let confirmDeleteHabitId = $state<string | null>(null);
-	let confirmDeleteBaselineId = $state<string | null>(null);
-
 	function openNewHabit(): void {
-		confirmDeleteHabitId = null;
 		editingHabit = null;
 		habitFormOpen = true;
 	}
 
 	function openEditHabit(habit: Habit): void {
-		confirmDeleteHabitId = null;
 		editingHabit = habit;
 		habitFormOpen = true;
 	}
 
-	async function removeHabit(id: string): Promise<void> {
-		if (confirmDeleteHabitId !== id) {
-			confirmDeleteHabitId = id;
-			confirmDeleteBaselineId = null;
-			return;
-		}
-		confirmDeleteHabitId = null;
-		await habitStore.deleteHabit(id);
-	}
-
 	function openNewBaseline(): void {
-		confirmDeleteBaselineId = null;
 		editingBaseline = null;
 		baselineFormOpen = true;
 	}
 
 	function openEditBaseline(baseline: Baseline): void {
-		confirmDeleteBaselineId = null;
 		editingBaseline = baseline;
 		baselineFormOpen = true;
-	}
-
-	async function removeBaseline(id: string): Promise<void> {
-		if (confirmDeleteBaselineId !== id) {
-			confirmDeleteBaselineId = id;
-			confirmDeleteHabitId = null;
-			return;
-		}
-		confirmDeleteBaselineId = null;
-		await baselineStore.deleteBaseline(id);
 	}
 
 	function openGoalPlan(): void {
@@ -216,45 +190,27 @@
 						/>
 					</SettingsGroup>
 				{:else}
-					<p class="audit__msg">Check your habits. Edit, remove, or add. Then go on.</p>
+					<p class="audit__msg">Tap a habit to edit or remove it. Add one if you want. Then go on.</p>
 					{#if habits.length > 0}
 						<ul class="audit__list">
 							{#each habits as habit (habit.id)}
-								<li class="audit__row">
-									<span class="audit__item-main">{habitLine(habit)}</span>
-									<span class="audit__row-actions">
-										{#if confirmDeleteHabitId === habit.id}
-											<button
-												type="button"
-												class="audit__item-action audit__item-action--danger"
-												onclick={() => removeHabit(habit.id)}
-											>
-												Confirm
-											</button>
-											<button
-												type="button"
-												class="audit__item-action"
-												onclick={() => (confirmDeleteHabitId = null)}
-											>
-												Cancel
-											</button>
-										{:else}
-											<button
-												type="button"
-												class="audit__item-action"
-												onclick={() => openEditHabit(habit)}
-											>
-												Edit
-											</button>
-											<button
-												type="button"
-												class="audit__item-action audit__item-action--danger"
-												onclick={() => removeHabit(habit.id)}
-											>
-												Remove
-											</button>
-										{/if}
-									</span>
+								<li>
+									<button
+										type="button"
+										class="audit__card"
+										onclick={() => openEditHabit(habit)}
+									>
+										<span class="audit__item-main">{habitLine(habit)}</span>
+										<span
+											class="audit__card-chevron"
+											aria-hidden="true"
+										>
+											<Icon
+												name="chevron-right"
+												size={16}
+											/>
+										</span>
+									</button>
 								</li>
 							{/each}
 						</ul>
@@ -288,53 +244,35 @@
 						/>
 					</SettingsGroup>
 				{:else}
-					<p class="audit__msg">Check your baselines. Edit, remove, or add. Then go on.</p>
+					<p class="audit__msg">Tap a baseline to edit or remove it. Add one if you want. Then go on.</p>
 					{#if baselines.length > 0}
 						<ul class="audit__list">
 							{#each baselines as baseline (baseline.id)}
-								<li class="audit__row">
-									<span class="audit__item-main">
-										{baseline.name}
-										<span class="audit__sub">
-											{baseline.metrics
-												.filter((m) => !m.removed)
-												.map(describeMetric)
-												.join(' · ')}
+								<li>
+									<button
+										type="button"
+										class="audit__card"
+										onclick={() => openEditBaseline(baseline)}
+									>
+										<span class="audit__item-main">
+											{baseline.name}
+											<span class="audit__sub">
+												{baseline.metrics
+													.filter((m) => !m.removed)
+													.map(describeMetric)
+													.join(' · ')}
+											</span>
 										</span>
-									</span>
-									<span class="audit__row-actions">
-										{#if confirmDeleteBaselineId === baseline.id}
-											<button
-												type="button"
-												class="audit__item-action audit__item-action--danger"
-												onclick={() => removeBaseline(baseline.id)}
-											>
-												Confirm
-											</button>
-											<button
-												type="button"
-												class="audit__item-action"
-												onclick={() => (confirmDeleteBaselineId = null)}
-											>
-												Cancel
-											</button>
-										{:else}
-											<button
-												type="button"
-												class="audit__item-action"
-												onclick={() => openEditBaseline(baseline)}
-											>
-												Edit
-											</button>
-											<button
-												type="button"
-												class="audit__item-action audit__item-action--danger"
-												onclick={() => removeBaseline(baseline.id)}
-											>
-												Remove
-											</button>
-										{/if}
-									</span>
+										<span
+											class="audit__card-chevron"
+											aria-hidden="true"
+										>
+											<Icon
+												name="chevron-right"
+												size={16}
+											/>
+										</span>
+									</button>
 								</li>
 							{/each}
 						</ul>
@@ -500,6 +438,9 @@
 			habitFormOpen = false;
 			editingHabit = null;
 		}}
+		onremove={editingHabit
+			? () => habitStore.deleteHabit(editingHabit!.id)
+			: undefined}
 	/>
 {/if}
 
@@ -510,6 +451,9 @@
 			baselineFormOpen = false;
 			editingBaseline = null;
 		}}
+		onremove={editingBaseline
+			? () => baselineStore.deleteBaseline(editingBaseline!.id)
+			: undefined}
 	/>
 {/if}
 
@@ -590,14 +534,14 @@
 		gap: var(--space-2);
 	}
 
-	.audit__row,
+	.audit__card,
 	.audit__item {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-3);
 		inline-size: 100%;
-		padding: var(--space-3) var(--space-4);
+		padding: var(--space-4);
 		border: var(--rule) solid var(--color-paper);
 		background: transparent;
 		color: inherit;
@@ -605,6 +549,11 @@
 		font-weight: 700;
 		text-align: start;
 		box-sizing: border-box;
+		cursor: pointer;
+	}
+
+	.audit__card:active {
+		transform: translate(2px, 2px);
 	}
 
 	.audit__item--static {
@@ -613,34 +562,15 @@
 
 	.audit__item-main {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
 		gap: var(--space-1);
 		min-inline-size: 0;
 	}
 
-	.audit__row-actions {
-		display: flex;
+	.audit__card-chevron {
 		flex-shrink: 0;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: var(--space-2);
-	}
-
-	.audit__item-action {
-		padding: var(--space-1) var(--space-2);
-		border: none;
-		background: transparent;
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-accent-text);
-		cursor: pointer;
-	}
-
-	.audit__item-action--danger {
-		color: var(--color-red);
+		color: var(--color-text-muted);
 	}
 
 	.audit__sub {

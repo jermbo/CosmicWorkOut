@@ -6,7 +6,7 @@
 >
 > **Scope:** [Year rituals spec](../../initiatives/year-rituals/spec.md), in scope 11–17. Backup and clearing are [US-072](./US-072-year-audits-backup.md). The January nudge is [US-073](./US-073-seasonal-mascot-nudges.md).
 
-> **As built:** the rules are the pure `src/lib/year/audit.ts` (which years run, the snapshot, Keep this overwrite), tested in `audit.test.ts`. DB version 13 adds `yearAudits` (key `year`). `yearAuditStore` holds the kept audits and the in-memory draft. Routes: `/year/[year]/audit` (`?step=`) and `/year/[year]/audit/kept`. The store is also registered in the file-backup lists (`DB_STORES` and friends), because the backup coverage guard requires every store to have a decision; US-072 adds the QR window tests, the Data & backup clear row, and the restore wording.
+> **As built:** the rules are the pure `src/lib/year/audit.ts` (which years run, the snapshot, Keep this overwrite), tested in `audit.test.ts`. DB version 13 adds `yearAudits` (key `year`). `yearAuditStore` holds the kept audits and the in-memory draft. Routes: `/year/[year]/audit` (`?step=`) and `/year/[year]/audit/kept`. Habits and baselines: tap a row → HabitForm / BaselineForm in place (edit + Remove in the sheet); no Keep/Tweak/Add toggle. Workout goal still deep-links to the plan screens. The store is also registered in the file-backup lists (`DB_STORES` and friends), because the backup coverage guard requires every store to have a decision; US-072 adds the QR window tests, the Data & backup clear row, and the restore wording.
 
 As a **growth-minded user**, I want a Year audit guided walk through my habits, baselines, and workout goal, with optional Keep this, so that I can think about the year ahead without a second tracking system.
 

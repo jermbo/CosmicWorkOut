@@ -56,8 +56,8 @@ The flow has four steps, and each step has its own address query (`?step=habits`
 
 | Step         | You see                                      | What you do                                              |
 | ------------ | -------------------------------------------- | -------------------------------------------------------- |
-| Habits       | Your habits, with a daily goal where set     | Edit, Remove, or Add on this screen, then Next           |
-| Baselines    | Your baselines, with each metric and its floor | Edit, Remove, or Add on this screen, then Next         |
+| Habits       | Your habits, with a daily goal where set     | Tap a row to edit or remove; Add below; then Next        |
+| Baselines    | Your baselines, with each metric and its floor | Tap a row to edit or remove; Add below; then Next      |
 | Workout goal | The goal of the active plan, or none         | Open the plan / make one if you want, then Next          |
 | Keep this    | A snapshot of habits, baselines, and goal    | Keep this, or leave                                      |
 
@@ -85,7 +85,7 @@ Kept audits travel with you. A [file backup](file-backup.md) and a [QR backup](q
 
 ### Example
 
-On 4 January 2027 you open Year home and tap the 2027 Year audit row. Habits lists Water; you tap Edit, set the daily goal to 5 cups, and go Next. Baselines lists Daily 10; you leave it and go Next. The goal step shows Bench Press at 225 lb × 5; you go Next. You tap Keep this, and Year home now has a row, "2027 kept audit". In June you run the audit again and keep it: there is still one 2027 record. You close the app on step two of a third run: nothing changes.
+On 4 January 2027 you open Year home and tap the 2027 Year audit row. Habits lists Water; you tap the row, set the daily goal to 5 cups, save, and go Next. Baselines lists Daily 10; you leave it and go Next. The goal step shows Bench Press at 225 lb × 5; you go Next. You tap Keep this, and Year home now has a row, "2027 kept audit". In June you run the audit again and keep it: there is still one 2027 record. You close the app on step two of a third run: nothing changes.
 
 ## Seasonal windows
 

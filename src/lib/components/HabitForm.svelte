@@ -18,9 +18,28 @@
 	type Props = {
 		editing?: Habit | null;
 		onclose: () => void;
+		/** When set, editing shows a Remove control (Year audit, etc.). Mood never offers it. */
+		onremove?: () => void | Promise<void>;
 	};
 
-	let { editing = null, onclose }: Props = $props();
+	let { editing = null, onclose, onremove }: Props = $props();
+	let confirmingRemove = $state(false);
+	let removing = $state(false);
+
+	async function remove(): Promise<void> {
+		if (!onremove || !editing || isMood || removing) return;
+		if (!confirmingRemove) {
+			confirmingRemove = true;
+			return;
+		}
+		removing = true;
+		try {
+			await onremove();
+			onclose();
+		} finally {
+			removing = false;
+		}
+	}
 
 	let name = $state(untrack(() => editing?.name ?? ''));
 	let unit = $state(untrack(() => editing?.unit ?? ''));
@@ -266,16 +285,49 @@
 				variant="ghost"
 				grow
 				onclick={onclose}
-				disabled={saving}>Cancel</Button
+				disabled={saving || removing}>Cancel</Button
 			>
 			<Button
 				grow
 				onclick={save}
-				disabled={!name.trim() || saving || (typeRequiresUnit && !unit.trim())}
+				disabled={!name.trim() || saving || removing || (typeRequiresUnit && !unit.trim())}
 			>
 				{#if saving}Saving…{:else}Save{/if}
 			</Button>
 		</div>
+
+		{#if editing && onremove && !isMood}
+			<div class="hf-danger">
+				{#if confirmingRemove}
+					<p class="hf-danger__ask">Remove {editing.name}? Logs stay on the device.</p>
+					<div class="modal__actions">
+						<Button
+							variant="ghost"
+							grow
+							onclick={() => (confirmingRemove = false)}
+							disabled={removing}>Keep it</Button
+						>
+						<Button
+							variant="danger"
+							grow
+							onclick={remove}
+							disabled={removing}
+						>
+							{#if removing}Removing…{:else}Remove{/if}
+						</Button>
+					</div>
+				{:else}
+					<button
+						type="button"
+						class="hf-danger__link"
+						onclick={remove}
+						disabled={saving}
+					>
+						Remove habit
+					</button>
+				{/if}
+			</div>
+		{/if}
 	{/if}
 </div>
 
@@ -379,6 +431,35 @@
 		font-size: 0.75rem;
 		color: var(--color-text-secondary);
 		margin-block-start: 2px;
+	}
+
+	.hf-danger {
+		margin-block-start: var(--space-5);
+		padding-block-start: var(--space-4);
+		border-block-start: var(--rule-thin) solid var(--color-paper);
+	}
+
+	.hf-danger__ask {
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--color-text-secondary);
+		margin-block-end: var(--space-3);
+	}
+
+	.hf-danger__link {
+		display: block;
+		inline-size: 100%;
+		padding: var(--space-2);
+		border: none;
+		background: transparent;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-red);
+		cursor: pointer;
+		text-align: center;
 	}
 
 	.hf-presets {
