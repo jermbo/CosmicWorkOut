@@ -34,7 +34,7 @@ As a **Fitness User** who logs on my phone, I want to show my recent data as a Q
    a. The user shall be able to choose: since last backup, last 30 days, last 90 days, or everything.
    b. When this device has sent a QR backup before, "since last backup" shall be the default and show that date; otherwise "everything" shall be the default.
    c. Every date window shall end today.
-   d. A date window shall include every workout session, habit log, activity, health reading and baseline entry dated inside it, plus all of the user's own exercises, programs, habits, plan goals and baselines, and the weight memory for each exercise.
+   d. A date window shall include every workout session, habit log, activity, health reading and baseline entry dated inside it, plus all of the user's own exercises, programs, activity types, habits, plan goals and baselines, kept Year audit records, and the weight memory for each exercise.
    e. Built-in exercises and programs, and any in-progress session, shall never be sent.
 3. Display
    a. The data shall show as a looping sequence of QR codes, with the current code's number and the total.
@@ -58,7 +58,8 @@ As a **Fitness User** who logs on my phone, I want to show my recent data as a Q
    b. Given a device whose last QR backup was Aug 12, when the user opens Send by QR, then "Since Aug 12" is selected and covers Aug 12 to today.
    c. Given a session logged 40 days ago, when the user sends the last 30 days, then that session is not in the backup.
    d. Given a custom exercise created a year ago, when the user sends the last 30 days, then that exercise is in the backup.
-   e. Given a workout in progress, when the user sends any scope, then the in-progress session is not in the backup.
+   e. Given a custom activity type and a kept Year audit, when the user sends the last 30 days, then both are in the backup.
+   f. Given a workout in progress, when the user sends any scope, then the in-progress session is not in the backup.
 3. Display
    a. Given the user taps Start, when codes are showing, then the code changes on its own and the counter steps through 1 to the total and loops.
    b. Given the user changes density from medium to low, when they look at the estimate, then the number of codes goes up.

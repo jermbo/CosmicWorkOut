@@ -17,7 +17,7 @@ As a **Fitness User** backing up to my computer, I want to point its camera at m
 | Area                   | Decision                                                                                                                                     |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Replace the window** | For a Recent backup, this device's records dated inside the window are replaced by the sender's. No merge rules, no tombstones.              |
-| **Definitions**        | Exercises, programs, habits, plan goals and baselines are added or updated, never deleted — older records on this device may still use them. |
+| **Upserts**            | Exercises, programs, activity types, habits, plan goals, baselines, weight memory, and kept Year audits are added or updated, never deleted — older records on this device may still use them. |
 | **Everything**         | Behaves exactly like restoring a backup file: everything is replaced, staged first.                                                          |
 | **Verify, then write** | Nothing is written until every code is in, the checksum matches, and the data passes the file-restore checks.                                |
 | **Camera**             | Needs HTTPS or `localhost`. The browser's built-in QR reader is used where it exists; a bundled reader covers Safari and Firefox.            |
@@ -46,7 +46,7 @@ As a **Fitness User** backing up to my computer, I want to point its camera at m
 5. Apply — Recent
    a. For sessions, habit logs, activities, health readings and baseline entries, this device's records dated inside the window shall be replaced by the received ones.
    b. Records dated outside the window shall not change.
-   c. Exercises, programs, habits, plan goals and baselines shall be added or updated, never deleted. Weight memory shall be updated.
+   c. Exercises, programs, activity types, habits, plan goals, baselines, weight memory, and kept Year audits shall be added or updated, never deleted.
    d. This device's personalization settings and any in-progress session shall be kept; the active plan shall follow the sender.
    e. Writing shall be all-or-nothing: if it fails, no data on this device changes.
 6. Apply — Everything

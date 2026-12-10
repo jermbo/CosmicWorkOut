@@ -58,5 +58,6 @@ On Sunday your phone sends "Since last", last sent Wednesday: four days of recor
 
 ## Further reading
 
+- [QR Backup (design)](../initiatives/qr-backup/README.md): deflate compression, libraries, camera constraints, measured loop times, and design decisions. Store lists in code: `DATED_STORES` and `UPSERT_STORES` in `src/lib/db/backupPayload.ts`.
 - [Offline](offline.md): why this works with no network at all.
 - [localStorage keys](local-storage-keys.md): which keys a range of days carries.

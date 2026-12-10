@@ -38,7 +38,7 @@ The database name is `cosmic-workout`. Its version is `13`. The version goes up 
 
 ## Rules that each store follows
 
-- A store with a `by_date` index holds records that each carry a `date` in the form year-month-day. A QR backup of a date window replaces exactly these records.
+- A store with a `by_date` index holds records that each carry a `date` in the form year-month-day. A QR backup of a date window replaces exactly these records. Every other backed-up store in a window backup is upserted and never deleted on the receiver — see [QR backup](qr-backup.md).
 - The key of a habit log is the habit id and the date, joined by a colon: `habit-water:2026-11-03`. So one habit has one value for each date, and a tap overwrites it.
 - `itemLastUsed` changes each time that you log a set, not only when you finish. So the next session knows your weight, also after a crash.
 - The app writes the built-in rows of `items` and `programs` again on each start. It never writes a row whose `isBuiltIn` is false.
