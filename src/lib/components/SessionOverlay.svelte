@@ -2,13 +2,18 @@
 	import RollingNumber from './RollingNumber.svelte';
 	import { onMount, onDestroy, tick, untrack } from 'svelte';
 	import { formatElapsed, formatCountWithWord } from '#lib/format';
-	import type { ActiveItem, ActiveSet } from '#lib/db/types';
+	import type { ActiveItem, ActiveSet, Item } from '#lib/db/types';
 	import { sessionStore } from '#lib/stores/session.svelte';
 	import { programStore } from '#lib/stores/program.svelte';
 	import BottomSheet from './BottomSheet.svelte';
 	import ExerciseCard from './ExerciseCard.svelte';
 	import LogSetSheet from './LogSetSheet.svelte';
 	import ConfirmDialog from './ConfirmDialog.svelte';
+	import RestTimer from './RestTimer.svelte';
+	import SwapSheet from './SwapSheet.svelte';
+	import { applySwapToPlan, type Swap } from '#lib/training/swap';
+	import { prefsStore } from '#lib/stores/prefs.svelte';
+	import { restFor } from '#lib/training/guidance';
 	import { feedback, prefersReducedMotion } from '#lib/feedback';
 	import {
 		PLATE_DELAY_MS,
@@ -22,6 +27,7 @@
 	} from '#lib/feedback/plate';
 
 	let showAbandonConfirm = $state(false);
+	let showFinishConfirm = $state(false);
 	let elapsed = $state(0);
 	let sheetTarget = $state<{ exerciseIndex: number; setIndex: number } | null>(null);
 	let timerInterval: ReturnType<typeof setInterval>;
@@ -186,18 +192,101 @@
 	let finishing = $state(false);
 
 	// A failed save leaves the session active (the DB layer already toasts), so Finish can be retried.
-	async function handleFinish() {
+	async function handleFinish(planSwaps: Swap[] = []) {
 		if (finishing) return;
 		finishing = true;
+		const programId = sessionStore.active?.programId;
+		const routineId = sessionStore.active?.routineId;
 		try {
 			await sessionStore.finish(elapsed);
 			await programStore.refreshSessions();
 		} catch (e) {
 			console.error('[session] finish failed', e);
+			return;
 		} finally {
 			finishing = false;
 		}
+		if (planSwaps.length > 0 && programId && routineId) {
+			await applySwapsToPlan(programId, routineId, planSwaps);
+		}
 	}
+
+	/** "Rest of the plan": change the user's copy from the next session on. Never a template. */
+	async function applySwapsToPlan(programId: string, routineId: string, swaps: Swap[]) {
+		const program = programStore.programs.find((p) => p.id === programId);
+		if (!program || program.isBuiltIn) return;
+		let updated = program;
+		for (const swap of swaps) updated = applySwapToPlan(updated, routineId, swap) ?? updated;
+		if (updated === program) return;
+		try {
+			await programStore.upsertProgram(updated);
+		} catch (e) {
+			console.error('[session] could not change the plan', e);
+		}
+	}
+
+	/** Swaps still to ask about at finish, one question each (US-077). */
+	let swapQuestions = $state<Swap[]>([]);
+	let swapsForPlan: Swap[] = [];
+
+	function beginFinish() {
+		const swaps = isEditing ? [] : (sessionStore.active?.swaps ?? []);
+		if (swaps.length === 0) {
+			void handleFinish();
+			return;
+		}
+		swapsForPlan = [];
+		swapQuestions = [...swaps];
+	}
+
+	function answerSwap(restOfPlan: boolean) {
+		const [asked, ...rest] = swapQuestions;
+		if (!asked) return;
+		if (restOfPlan) swapsForPlan = [...swapsForPlan, asked];
+		swapQuestions = rest;
+		if (rest.length === 0) void handleFinish(swapsForPlan);
+	}
+
+	let swapQuestion = $derived.by(() => {
+		const swap = swapQuestions[0];
+		if (!swap) return null;
+		const from = programStore.getItemById(swap.fromItemId)?.name ?? 'this exercise';
+		const to = programStore.getItemById(swap.toItemId)?.name ?? 'the new one';
+		return `Use ${from} → ${to} for the rest of the plan?`;
+	});
+
+	/** The exercise whose swap sheet is open. */
+	let swapIndex = $state<number | null>(null);
+	let swapItem = $derived(
+		swapIndex === null ? null : programStore.getItemById(activeItems[swapIndex]?.itemId ?? ''),
+	);
+	let inSession = $derived(new Set(activeItems.map((ai) => ai.itemId)));
+
+	function handleSwapPick(item: Item) {
+		const index = swapIndex;
+		swapIndex = null;
+		if (index !== null) void sessionStore.swapItem(index, item);
+	}
+
+	/** Finish early drops the open sets, so it asks first. A full finish or an edit does not. */
+	function handleFinishTap() {
+		if (isEditing || allDone) {
+			beginFinish();
+			return;
+		}
+		showFinishConfirm = true;
+	}
+
+	function handleFinishConfirm() {
+		showFinishConfirm = false;
+		if (doneSets === 0) {
+			sessionStore.abandon();
+			return;
+		}
+		beginFinish();
+	}
+
+	let openSets = $derived(totalSets - doneSets);
 
 	function handleAbandonRequest() {
 		showAbandonConfirm = true;
@@ -210,6 +299,25 @@
 	function handleAbandonCancel() {
 		showAbandonConfirm = false;
 	}
+
+	/**
+	 * A newly logged set starts the rest timer with the rest of its exercise (US-075).
+	 * The last set of the session, and an edit of a saved session, start none.
+	 */
+	function startRestAfter(exerciseIndex: number) {
+		if (isEditing || !prefsStore.restTimerEnabled) return;
+		const items = sessionStore.activeItems;
+		if (!items.some((ai) => ai.sets.some((s) => !s.completed))) {
+			sessionStore.clearRest();
+			return;
+		}
+		const ai = items[exerciseIndex];
+		if (!ai) return;
+		const item = programStore.getItemById(ai.itemId);
+		sessionStore.startRest(restFor(item?.exerciseType, ai.sets[0]?.targetReps ?? '').seconds);
+	}
+
+	let restEndsAt = $derived(sessionStore.active?.restEndsAt ?? null);
 
 	function handleSetTap(exerciseIndex: number, setIndex: number) {
 		const activeExercise = sessionStore.activeItems[exerciseIndex];
@@ -226,8 +334,9 @@
 				(typeof set.weight === 'string' && Boolean(set.weight));
 
 			if (hasWeight) {
-				sessionStore.completeSet(exerciseIndex, setIndex);
+				void sessionStore.completeSet(exerciseIndex, setIndex);
 				feedback('success');
+				startRestAfter(exerciseIndex);
 			} else {
 				sheetTarget = { exerciseIndex, setIndex };
 			}
@@ -238,8 +347,12 @@
 		if (!sheetTarget) {
 			return;
 		}
-		sessionStore.logSet(sheetTarget.exerciseIndex, sheetTarget.setIndex, weight, reps);
+		const { exerciseIndex, setIndex } = sheetTarget;
+		const wasLogged = activeItems[exerciseIndex]?.sets[setIndex]?.completed === true;
+		void sessionStore.logSet(exerciseIndex, setIndex, weight, reps);
 		feedback('success');
+		// Adjusting a set that was already logged leaves the timer as it is.
+		if (!wasLogged) startRestAfter(exerciseIndex);
 		sheetTarget = null;
 	}
 
@@ -359,6 +472,9 @@
 							current={exerciseIndex === liveIndex}
 							warmUp={exerciseIndex === 0 && (exercise.unit === 'lb' || exercise.unit === 'kg')}
 							onSetTap={handleSetTap}
+							onUseSuggestion={(i) => sessionStore.useSuggestion(i)}
+							canSwap={!isEditing && activeExercise.itemId !== sessionStore.active.focusItemId}
+							onSwap={(i) => (swapIndex = i)}
 						/>
 					{/if}
 				{/each}
@@ -366,10 +482,22 @@
 		</div>
 
 		<div class="session-overlay__footer">
+			{#if restEndsAt}
+				<!-- While you rest, the timer takes the whole footer; Skip brings Finish back. -->
+				{#key restEndsAt}
+					<RestTimer
+						endsAt={restEndsAt}
+						totalSeconds={sessionStore.active?.restSeconds}
+						onAdd={() => sessionStore.extendRest(15)}
+						onSkip={() => sessionStore.clearRest()}
+						onDone={() => sessionStore.clearRest()}
+					/>
+				{/key}
+			{:else}
 			<button
 				class="session-overlay__finish"
 				class:session-overlay__finish--all-done={allDone}
-				onclick={handleFinish}
+				onclick={handleFinishTap}
 				disabled={finishing}
 			>
 				{#if isEditing}
@@ -393,7 +521,44 @@
 					Finish early · {doneSets}/{totalSets} sets
 				{/if}
 			</button>
+			{/if}
 		</div>
+
+		{#if showFinishConfirm}
+			{#if doneSets === 0}
+				<ConfirmDialog
+					title="Nothing is logged"
+					confirmLabel="End"
+					cancelLabel="Keep going"
+					danger
+					onconfirm={handleFinishConfirm}
+					oncancel={() => (showFinishConfirm = false)}
+				>
+					Nothing is logged. End without saving?
+				</ConfirmDialog>
+			{:else}
+				<ConfirmDialog
+					title="Finish early?"
+					confirmLabel="Finish"
+					cancelLabel="Keep going"
+					onconfirm={handleFinishConfirm}
+					oncancel={() => (showFinishConfirm = false)}
+				>
+					Finish with {doneSets} of {totalSets} sets? The {formatCountWithWord(openSets, 'open set')}
+					will not be saved.
+				</ConfirmDialog>
+			{/if}
+		{/if}
+
+		{#if swapQuestion}
+			<ConfirmDialog
+				title={swapQuestion}
+				confirmLabel="Rest of the plan"
+				cancelLabel="This session only"
+				onconfirm={() => answerSwap(true)}
+				oncancel={() => answerSwap(false)}
+			/>
+		{/if}
 
 		{#if showAbandonConfirm}
 			<ConfirmDialog
@@ -413,6 +578,15 @@
 		{/if}
 	</div>
 </BottomSheet>
+
+{#if swapItem}
+	<SwapSheet
+		item={swapItem}
+		{inSession}
+		onPick={handleSwapPick}
+		onClose={() => (swapIndex = null)}
+	/>
+{/if}
 
 {#if sheetTarget && sheetExercise && sheetActiveSet}
 	<LogSetSheet
@@ -580,6 +754,8 @@
 
 	.session-overlay__footer {
 		flex-shrink: 0;
+		/* Holds its height when the rest timer swaps in for Finish, so the list does not jump. */
+		min-block-size: calc(var(--safe-bottom) + 104px);
 		padding: var(--space-4) calc(var(--space-4) + var(--press-offset))
 			calc(var(--safe-bottom) + var(--space-4)) var(--space-4);
 		border-block-start: var(--rule) solid var(--color-paper);

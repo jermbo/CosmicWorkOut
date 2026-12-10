@@ -8,7 +8,7 @@ status: agreed
 
 # Spec: Backup reminder
 
-**Story:** [US-080](../../features/v1.15.0/US-080-backup-reminder.md), planned for v1.15.0.
+**Story:** [US-080](../../features/v1.14.0/US-080-backup-reminder.md), planned for v1.14.0 (part 2).
 
 ## The problem
 

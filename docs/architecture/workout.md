@@ -22,7 +22,7 @@ The app lets only one [plan](../glossary.md) be active, so you always know which
 
 You tap **New plan**, and a short wizard asks four things:
 
-1. **Start from.** A [built-in template](built-in-templates.md), such as Beginner 101, or "Start from scratch". From scratch, you build Days A, B, and C from the [item library](item-library.md), with three days each week and 1 to 52 weeks (12 by default).
+1. **Start from.** A [built-in template](built-in-templates.md), such as Beginner 101, or "Start from scratch". From scratch, you build Days A, B, and C from the [item library](item-library.md), with three days each week and 1 to 52 weeks (12 by default). A tap on a template opens its preview first: its days, exercises, equipment, and session time, with **Start this plan**.
 2. **Routines.** Each day needs at least one exercise.
 3. **Working toward a specific lift?** If yes, you pick a focus lift, a starting point, and a goal. The [goal wave](goal-wave.md) page tells what the app then builds.
 4. **Review**, then save.

@@ -2,9 +2,9 @@
 
 # US-053 — Personal Records
 
-> **Status:** Not built — planned for [v1.15.0](../v1.15.0/README.md). Decided in [v1.10.0 — Topic 13](./README.md#topic-13--personal-records); v1.10.0 shipped without it. The design below still stands, with requirement 1e and the acceptance criteria added in v1.15.0. Depends on [US-052](./US-052-one-workout-section.md) (built).
+> **Status:** Built in [v1.14.0](../v1.14.0/README.md) — waiting on hands-on testing. Decided in [v1.10.0 — Topic 13](./README.md#topic-13--personal-records); v1.10.0 shipped without it. The design below still stands, with requirement 1e and the acceptance criteria added in v1.14.0. Depends on [US-052](./US-052-one-workout-section.md) (built).
 >
-> **Scope:** [Personal records spec](../../initiatives/personal-records/spec.md). Open questions taken as proposed: no buzz or stamp at the moment of logging, and the Year wrap does not count bests yet.
+> **Scope:** [Personal records spec](../../initiatives/personal-records/spec.md). Open questions taken as proposed: no buzz or stamp at the moment of logging, and the Year wrap does not count bests yet. Decided in the build: a weighted best shows its unit, such as "135 lb × 6", to meet requirement 4; the Records card has one line for each exercise of a session, like New bests; and timed holds have no bests.
 
 As a **fitness user**, I want the app to tell me when I've done something I've never done before
 so that I can see I'm getting stronger without digging through old sessions.
@@ -54,7 +54,7 @@ A set is only "covered" by an earlier set that is **both** at least as heavy **a
    b. A bodyweight or band set shall be a record when its reps are more than any earlier set of that exercise.
    c. An exercise's first logged session shall produce no records.
    d. Records shall be computed from logged sessions — editing or deleting a session shall update them.
-   e. Records shall be kept by exercise, so an exercise that came in by a swap ([US-077](../v1.15.0/US-077-exercise-swap.md)) has its own records.
+   e. Records shall be kept by exercise, so an exercise that came in by a swap ([US-077](../v1.14.0/US-077-exercise-swap.md)) has its own records.
 2. Completion screen
    a. After Finish, the completion screen shall list the session's records under **New bests**, one line per exercise (the best set), e.g. "Bench Press — 135 × 6".
    b. With no records, the section shall not appear.

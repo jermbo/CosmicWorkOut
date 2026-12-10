@@ -1,8 +1,8 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-074
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-074
 
 # US-074 — Confirm an Early Finish
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [Confirm an early finish spec](../../initiatives/confirm-early-finish/spec.md).
 

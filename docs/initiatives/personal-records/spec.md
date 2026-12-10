@@ -10,7 +10,7 @@ status: agreed
 
 The design was agreed in [US-053](../../features/v1.10.0/US-053-personal-records.md) and never built. This spec keeps that design and adds what changed since: exercise swaps, and the new rep ranges in the built-in plans.
 
-**Story:** [US-053](../../features/v1.10.0/US-053-personal-records.md), planned for v1.15.0.
+**Story:** [US-053](../../features/v1.10.0/US-053-personal-records.md), planned for v1.14.0 (part 2).
 
 ## The problem
 

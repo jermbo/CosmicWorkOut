@@ -1,5 +1,6 @@
 import type { UserPrefs, Density, HealthChartView } from '#lib/db/types';
 import { DEFAULT_HOME_CARD_ORDER, resolveHomeCardOrder, type HomeCardId } from '#lib/homeCards';
+import { DEFAULT_REMINDER_GAP, isReminderGap, type ReminderGap } from '#lib/backupReminder';
 
 const PREFS_KEY = 'cwout:prefs';
 
@@ -17,6 +18,9 @@ const DEFAULTS: UserPrefs = {
 	hiddenCharts: [],
 	healthChartView: 'readings',
 	mascotMotion: true,
+	restTimerEnabled: true,
+	overloadSuggestionsEnabled: true,
+	backupReminderDays: DEFAULT_REMINDER_GAP,
 };
 
 const HEALTH_CHART_VIEWS: readonly HealthChartView[] = ['readings', 'trend', 'log'];
@@ -35,6 +39,9 @@ class PrefsStore {
 	hiddenCharts = $state<string[]>([]);
 	healthChartView = $state<HealthChartView>(DEFAULTS.healthChartView);
 	mascotMotion = $state(DEFAULTS.mascotMotion);
+	restTimerEnabled = $state(DEFAULTS.restTimerEnabled);
+	overloadSuggestionsEnabled = $state(DEFAULTS.overloadSuggestionsEnabled);
+	backupReminderDays = $state<ReminderGap>(DEFAULT_REMINDER_GAP);
 
 	/**
 	 * Every tracking feature is opt-in, so a fresh install has nothing to show.
@@ -74,6 +81,12 @@ class PrefsStore {
 					? (parsed.healthChartView as HealthChartView)
 					: DEFAULTS.healthChartView;
 				this.mascotMotion = parsed.mascotMotion ?? DEFAULTS.mascotMotion;
+				this.restTimerEnabled = parsed.restTimerEnabled ?? DEFAULTS.restTimerEnabled;
+				this.overloadSuggestionsEnabled =
+					parsed.overloadSuggestionsEnabled ?? DEFAULTS.overloadSuggestionsEnabled;
+				this.backupReminderDays = isReminderGap(parsed.backupReminderDays)
+					? parsed.backupReminderDays
+					: DEFAULT_REMINDER_GAP;
 			}
 		} catch (e) {
 			// Corrupt prefs must never block app startup — fall back to defaults.
@@ -98,6 +111,9 @@ class PrefsStore {
 			hiddenCharts: this.hiddenCharts,
 			healthChartView: this.healthChartView,
 			mascotMotion: this.mascotMotion,
+			restTimerEnabled: this.restTimerEnabled,
+			overloadSuggestionsEnabled: this.overloadSuggestionsEnabled,
+			backupReminderDays: this.backupReminderDays,
 		};
 		localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
 	}
@@ -181,6 +197,24 @@ class PrefsStore {
 	/** The Mascot's welcome and celebrations (US-067). Off keeps the still star. */
 	setMascotMotion(enabled: boolean): void {
 		this.mascotMotion = enabled;
+		this.save();
+	}
+
+	/** Start a rest timer after each logged set (US-075). */
+	setRestTimerEnabled(enabled: boolean): void {
+		this.restTimerEnabled = enabled;
+		this.save();
+	}
+
+	/** Suggest a heavier weight after a top-of-range session (US-076). */
+	setOverloadSuggestionsEnabled(enabled: boolean): void {
+		this.overloadSuggestionsEnabled = enabled;
+		this.save();
+	}
+
+	/** Days without a backup before the Overview reminds you (US-080). */
+	setBackupReminderDays(days: ReminderGap): void {
+		this.backupReminderDays = days;
 		this.save();
 	}
 

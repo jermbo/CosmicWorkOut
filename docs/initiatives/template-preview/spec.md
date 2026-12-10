@@ -8,7 +8,7 @@ status: agreed
 
 # Spec: Template preview
 
-**Story:** [US-078](../../features/v1.15.0/US-078-template-preview.md), planned for v1.15.0.
+**Story:** [US-078](../../features/v1.14.0/US-078-template-preview.md), planned for v1.14.0 (part 2).
 
 ## The problem
 

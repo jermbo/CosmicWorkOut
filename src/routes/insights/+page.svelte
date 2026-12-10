@@ -12,6 +12,7 @@
 	import ChartHealth from '#lib/components/insights/ChartHealth.svelte';
 	import ChartAllHabits from '#lib/components/insights/ChartAllHabits.svelte';
 	import ChartWeekVsWeek from '#lib/components/insights/ChartWeekVsWeek.svelte';
+	import ChartRecords from '#lib/components/insights/ChartRecords.svelte';
 	import InsightCard from '#lib/components/insights/InsightCard.svelte';
 	import { baselineStore } from '#lib/stores/baselines.svelte';
 	import { INSIGHT_CHARTS, chartAvailable, type InsightFeature } from '#lib/insights/charts';
@@ -102,6 +103,7 @@
 	let hasData = $derived<Record<string, boolean>>({
 		'mood-habits': hasHabitLogs,
 		'weekly-volume': hasSessions,
+		records: hasSessions,
 		'activity-mix': hasActivities,
 		'health-summary': hasWeight || hasBp,
 	});
@@ -164,6 +166,8 @@
 						<ChartWeekVsWeek />
 					{:else if chart.id === 'weekly-volume'}
 						<ChartWeeklyVolume {dates} />
+					{:else if chart.id === 'records'}
+						<ChartRecords {dates} />
 					{:else if chart.id === 'activity-mix'}
 						<ChartActivityMix
 							{dates}

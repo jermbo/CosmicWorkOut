@@ -15,6 +15,8 @@ import { generateId } from '#lib/utils';
 import { todayIso } from '#lib/date';
 import { effectiveSections } from '#lib/discipline';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
+import { suggestOverload } from '#lib/training/overload';
+import { recordSwap } from '#lib/training/swap';
 
 const ACTIVE_SESSION_KEY = 'cwout:activeSession';
 
@@ -23,6 +25,32 @@ const ACTIVE_SESSION_KEY = 'cwout:activeSession';
  * can pass into start(); they take precedence over the last-used prefill.
  */
 export type PrescribedTargets = Map<string, { weight: number; reps?: number }>;
+
+export type StartOptions = {
+	date?: string;
+	prescribed?: PrescribedTargets;
+	/** The focus lift of a goal plan: it earns no overload suggestion. */
+	focusItemId?: string;
+	/** Work out overload suggestions from the last session of each item (US-076). */
+	suggestOverload?: boolean;
+};
+
+type LastSets = Map<string, LoggedItem['sets']>;
+
+/** The logged sets of each item in the newest saved session that has it. */
+async function lastSetsByItem(): Promise<LastSets> {
+	const sessions = await db.sessions.getAll();
+	sessions.sort((a, b) =>
+		a.date === b.date ? a.finishedAt.localeCompare(b.finishedAt) : a.date.localeCompare(b.date),
+	);
+	const last: LastSets = new SvelteMap();
+	for (const session of sessions) {
+		for (const logged of session.items) {
+			if (logged.sets.length > 0) last.set(logged.itemId, logged.sets);
+		}
+	}
+	return last;
+}
 
 function metricForLoggedItem(logged: LoggedItem): Metric {
 	if (logged.checked !== undefined) return 'check';
@@ -100,6 +128,7 @@ class SessionStore {
 		ri: RoutineItem,
 		item: Item,
 		prescribed?: { weight: number; reps?: number },
+		lastSets?: LoggedItem['sets'],
 	): Promise<ActiveItem> {
 		const lastUsed = await db.itemLastUsed.get(ri.itemId);
 		const defaultWeight: number | string = prescribed?.weight ?? lastUsed?.weight ?? 0;
@@ -126,12 +155,23 @@ class SessionStore {
 			});
 		}
 
+		const suggestion = lastSets
+			? suggestOverload({
+					lastSets,
+					plannedSets: setCount,
+					target: targetReps,
+					unit: item.unit,
+					step: item.weightIncrement ?? 5,
+				})
+			: null;
+
 		return {
 			itemId: item.id,
 			unit: item.unit ?? 'bodyweight',
 			sets,
 			metric: 'setsReps',
 			section: 'exercises',
+			...(suggestion ? { suggestion } : {}),
 		};
 	}
 
@@ -163,10 +203,12 @@ class SessionStore {
 		routine: Routine,
 		program: Program,
 		itemMap: Map<string, Item>,
-		prescribed?: PrescribedTargets,
+		options?: StartOptions,
 	): Promise<ActiveItem[]> {
 		const activeItems: ActiveItem[] = [];
 		const sections = effectiveSections(program, routine);
+		const prescribed = options?.prescribed;
+		const lastSets = options?.suggestOverload ? await lastSetsByItem() : null;
 
 		for (const section of sections) {
 			for (const ri of section.items) {
@@ -174,7 +216,15 @@ class SessionStore {
 				if (!item) continue;
 
 				if (section.metric === 'setsReps') {
-					activeItems.push(await this.buildStrengthItem(ri, item, prescribed?.get(ri.itemId)));
+					const earns = lastSets !== null && ri.itemId !== options?.focusItemId;
+					activeItems.push(
+						await this.buildStrengthItem(
+							ri,
+							item,
+							prescribed?.get(ri.itemId),
+							earns ? lastSets.get(ri.itemId) : undefined,
+						),
+					);
 				} else if (section.metric === 'check') {
 					activeItems.push(this.buildCheckItem(item, section.key));
 				} else {
@@ -255,11 +305,11 @@ class SessionStore {
 		routine: Routine,
 		program: Program,
 		itemMap: Map<string, Item>,
-		options?: { date?: string; prescribed?: PrescribedTargets },
+		options?: StartOptions,
 	): Promise<void> {
 		const date = options?.date ?? todayIso();
 		const now = new Date().toISOString();
-		const items = await this.buildActiveItems(routine, program, itemMap, options?.prescribed);
+		const items = await this.buildActiveItems(routine, program, itemMap, options);
 
 		this.active = {
 			id: generateId(),
@@ -271,6 +321,7 @@ class SessionStore {
 			startedAt: now,
 			items,
 			isEditing: false,
+			...(options?.focusItemId ? { focusItemId: options.focusItemId } : {}),
 		};
 
 		this.persist();
@@ -411,6 +462,63 @@ class SessionStore {
 			console.error('Failed to save last used weight:', e);
 		}
 
+		this.persist();
+	}
+
+	/**
+	 * Put `item` in place of the exercise at `itemIndex`, with the same sets and target
+	 * reps, starting at its own last weight (US-077). Only before a set of it is logged.
+	 */
+	async swapItem(itemIndex: number, item: Item): Promise<void> {
+		if (!this.active) return;
+		const old = this.active.items[itemIndex];
+		if (!old || old.sets.some((s) => s.completed)) return;
+		if (this.active.items.some((ai) => ai.itemId === item.id)) return;
+		const targetReps = old.sets[0]?.targetReps ?? item.defaultReps ?? '8';
+		const replacement = await this.buildStrengthItem(
+			{ itemId: item.id, sets: old.sets.length, reps: targetReps },
+			item,
+		);
+		if (!this.active) return;
+		replacement.section = old.section ?? 'exercises';
+		this.active.items[itemIndex] = replacement;
+		this.active.swaps = recordSwap(this.active.swaps ?? [], old.itemId, item.id);
+		this.persist();
+	}
+
+	/** Use the suggested weight on every open set of an item (US-076). */
+	useSuggestion(itemIndex: number): void {
+		const item = this.active?.items[itemIndex];
+		if (!item?.suggestion) return;
+		const { weight } = item.suggestion;
+		for (const set of item.sets) {
+			if (!set.completed) set.weight = weight;
+		}
+		delete item.suggestion;
+		this.persist();
+	}
+
+	/** Start the rest timer, replacing any that runs (US-075). */
+	startRest(seconds: number): void {
+		if (!this.active) return;
+		this.active.restEndsAt = new Date(Date.now() + seconds * 1000).toISOString();
+		this.active.restSeconds = seconds;
+		this.persist();
+	}
+
+	/** Add time to the running rest timer. */
+	extendRest(seconds: number): void {
+		if (!this.active?.restEndsAt) return;
+		const end = Math.max(Date.now(), Date.parse(this.active.restEndsAt));
+		this.active.restEndsAt = new Date(end + seconds * 1000).toISOString();
+		this.active.restSeconds = (this.active.restSeconds ?? 0) + seconds;
+		this.persist();
+	}
+
+	clearRest(): void {
+		if (!this.active?.restEndsAt) return;
+		delete this.active.restEndsAt;
+		delete this.active.restSeconds;
 		this.persist();
 	}
 

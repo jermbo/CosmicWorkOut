@@ -18,6 +18,7 @@
 	import HomeActivityCard from '#lib/components/HomeActivityCard.svelte';
 	import HomeHealthCard from '#lib/components/HomeHealthCard.svelte';
 	import HomeBaselinesCard from '#lib/components/HomeBaselinesCard.svelte';
+	import BackupReminderCard from '#lib/components/BackupReminderCard.svelte';
 	import { baselineStore } from '#lib/stores/baselines.svelte';
 	import type { HomeCardId } from '#lib/homeCards';
 
@@ -134,6 +135,8 @@
 			>
 		</div>
 	{/if}
+
+	<BackupReminderCard />
 
 	<div class="home-cards">
 		{#each visibleCards as cardId (cardId)}

@@ -8,7 +8,7 @@ status: agreed
 
 # Spec: Rest timer
 
-**Story:** [US-075](../../features/v1.15.0/US-075-rest-timer.md), planned for v1.15.0.
+**Story:** [US-075](../../features/v1.14.0/US-075-rest-timer.md), planned for v1.14.0 (part 2).
 
 ## The problem
 

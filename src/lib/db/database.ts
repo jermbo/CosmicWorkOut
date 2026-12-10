@@ -231,6 +231,38 @@ export async function countRecords(storeName: string): Promise<number> {
 	});
 }
 
+/** The stores whose records you log, each with a `by_date` index (backup reminder, US-080). */
+export const DATED_RECORD_STORES = [
+	'sessions',
+	'activities',
+	'habitLogs',
+	'healthReadings',
+	'baselineLogs',
+] as const;
+
+/** The oldest and newest logging date across the dated stores, read from the ends of each index. */
+export async function recordDateSpan(): Promise<{ first: string | null; newest: string | null }> {
+	const db = await openDB();
+	return new Promise((resolve, reject) => {
+		const tx = db.transaction([...DATED_RECORD_STORES], 'readonly');
+		let first: string | null = null;
+		let newest: string | null = null;
+		for (const name of DATED_RECORD_STORES) {
+			const index = tx.objectStore(name).index('by_date');
+			index.openKeyCursor(null, 'next').onsuccess = (e) => {
+				const key = (e.target as IDBRequest<IDBCursor | null>).result?.key;
+				if (typeof key === 'string' && (first === null || key < first)) first = key;
+			};
+			index.openKeyCursor(null, 'prev').onsuccess = (e) => {
+				const key = (e.target as IDBRequest<IDBCursor | null>).result?.key;
+				if (typeof key === 'string' && (newest === null || key > newest)) newest = key;
+			};
+		}
+		tx.oncomplete = () => resolve({ first, newest });
+		tx.onerror = () => reject(tx.error);
+	});
+}
+
 /** Count records dated `from`–`to` (inclusive) in each store, via its `by_date` index. */
 export async function countByDateRange(
 	storeNames: readonly string[],

@@ -1,8 +1,8 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-076
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-076
 
 # US-076 — Overload Suggestions
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [Overload nudges spec](../../initiatives/overload-nudges/spec.md). Decided: the app suggests the heavier weight and does not fill it in. Open question taken as proposed: the line shows on the exercise card only, not on Today.
 

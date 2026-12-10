@@ -29,6 +29,18 @@ A **QR backup** needs no network and no file. One device shows an animated QR co
 
 A browser can delete the data of a site, as the [storage](storage.md) page tells. So when you start a backup — export, restore, send by QR, or the camera to receive — the app asks the browser to keep its data. It asks then, not at the first start, because Firefox can show a question, and the question makes sense next to a backup. The answer is only logged; nothing waits for it. This lowers the risk but does not remove it, so keep a recent file somewhere other than the phone.
 
+## The backup reminder
+
+Nothing in a browser can back up by itself, so the app reminds you. It records the date of each file export and each QR backup that it sends. Settings › Data shows "Last backup: 3 days ago", "Last backup: today", or "Never backed up", and **Remind me after**, with 7, 14, 30, or 60 days. It starts at 14.
+
+The Overview shows a card, "Your records are only on this phone. Last backup: 23 days ago.", when all of these are true:
+
+- The chosen gap has passed since the last backup, or since the first record when there was never a backup.
+- A record is dated after the last backup. A record dated the same day as the backup counts as backed up.
+- The card was not put off with **Later** in the last 7 days.
+
+**Back up now** opens Settings › Data; **Later** hides the card for 7 days. A backup hides it at once. The dates stay on the device: a backup does not carry them, and a restore does not count as a backup, because the restored records are saved only in the file that you restored from. **Remind me after** is a setting, so a backup carries it.
+
 ## Clear data
 
 Data & backup has one clear row for each kind of data, and **Clear everything** in a danger zone. Each one asks for confirmation. The [data clearing](data-clearing.md) page tells what each row deletes and what it keeps.

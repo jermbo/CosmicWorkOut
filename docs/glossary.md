@@ -47,6 +47,7 @@ Ask one question: do you want the app to guide you through a routine that repeat
 | Focus lift           | The one exercise that a goal is about. It follows the progression blocks                                             |
 | Supporting exercise  | Each other exercise in a plan with a goal. It climbs by its weight step each week                                    |
 | Progression block    | Four weeks of a goal: build, build, peak, deload                                                                     |
+| Personal record      | A best: a set that no earlier set of the same exercise matched in both weight and reps. Prose may say "best"         |
 | Weight step          | The amount by which an item's weight goes up or down: 2.5, 5, or 10                                                  |
 | Activity             | One quick-log entry: a type, a duration, and an intensity                                                            |
 | Activity type        | One entry of your own list of types, such as Cardio or Mowing. Other with a new name adds one                        |

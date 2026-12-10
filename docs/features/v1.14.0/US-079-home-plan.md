@@ -1,10 +1,10 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-079
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-079
 
 # US-079 — Home Plan
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
-> **Scope:** [Home plan spec](../../initiatives/home-plan/spec.md), with its draft plan. Decided: no pull-up. Open question taken as proposed: the name is **Home 101**.
+> **Scope:** [Home plan spec](../../initiatives/home-plan/spec.md), with its draft plan. Decided: no pull-up. Open question taken as proposed: the name is **Home 101**. Changed in the build: Day C uses Goblet Squat in place of the draft's Split Squat, because the catalog grades Split Squat as intermediate and requirement 2b asks for beginner only.
 
 As a **fitness user** who trains at home, I want a built-in plan that needs only a pair of dumbbells, so that I can follow a sound plan without a gym or building one by hand.
 

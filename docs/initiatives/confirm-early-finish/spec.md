@@ -8,7 +8,7 @@ status: agreed
 
 # Spec: Confirm an early finish
 
-**Story:** [US-074](../../features/v1.15.0/US-074-confirm-early-finish.md), planned for v1.15.0.
+**Story:** [US-074](../../features/v1.14.0/US-074-confirm-early-finish.md), planned for v1.14.0 (part 2).
 
 ## The problem
 

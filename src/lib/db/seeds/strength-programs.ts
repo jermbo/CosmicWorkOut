@@ -18,6 +18,7 @@ type RoutineTemplate = {
 type CourseConfig = {
 	id: string;
 	name: string;
+	level: 'beginner' | 'intermediate';
 	description: string;
 	durationWeeks: number;
 	routines: [RoutineTemplate, RoutineTemplate, RoutineTemplate];
@@ -30,6 +31,7 @@ const COURSES: CourseConfig[] = [
 	{
 		id: 'st-beginner-101',
 		name: 'Beginner 101',
+		level: 'beginner',
 		description: `Machine and bodyweight basics — learn to squat, hinge, push, and pull on machines and cables. Three full-body sessions a week. ${PROGRESSION}`,
 		durationWeeks: 4,
 		routines: [
@@ -80,6 +82,7 @@ const COURSES: CourseConfig[] = [
 	{
 		id: 'st-beginner-102',
 		name: 'Beginner 102',
+		level: 'beginner',
 		description: `Dumbbell fundamentals — presses, rows, hinges, and one-leg work, plus a cable row and pulldown. Build on Beginner 101. ${PROGRESSION}`,
 		durationWeeks: 4,
 		routines: [
@@ -130,6 +133,7 @@ const COURSES: CourseConfig[] = [
 	{
 		id: 'st-beginner-103',
 		name: 'Beginner 103',
+		level: 'beginner',
 		description: `Barbell introduction — squat, bench, overhead press, row, and deadlift. The bridge from dumbbells to the bar. ${PROGRESSION}`,
 		durationWeeks: 4,
 		routines: [
@@ -178,8 +182,60 @@ const COURSES: CourseConfig[] = [
 		],
 	},
 	{
+		id: 'st-home-101',
+		name: 'Home 101',
+		level: 'beginner',
+		description: `Dumbbells and the floor — no bench, bar, or machine. Squat, hinge, push, and pull with one pair of dumbbells, three full-body sessions a week. ${PROGRESSION}`,
+		durationWeeks: 4,
+		routines: [
+			{
+				letter: 'A',
+				name: 'Home Full Body',
+				focus: 'Goblet squat · Floor press · Row',
+				color: 'lime',
+				exercises: [
+					{ itemId: 'st-goblet-squat', sets: 3, reps: '8-12' },
+					{ itemId: 'st-db-floor-press', sets: 3, reps: '8-12' },
+					{ itemId: 'st-db-bent-over-row', sets: 3, reps: '8-12' },
+					{ itemId: 'st-db-rdl', sets: 3, reps: '8-12' },
+					{ itemId: 'st-lateral-raise', sets: 3, reps: '10-15' },
+					{ itemId: 'st-plank', sets: 3, reps: '30 s' },
+				],
+			},
+			{
+				letter: 'B',
+				name: 'Lunge & Push-Ups',
+				focus: 'Lunge · Push-ups · Row',
+				color: 'lavender',
+				exercises: [
+					{ itemId: 'st-reverse-lunge', sets: 3, reps: '8-12 ea' },
+					{ itemId: 'st-push-ups', sets: 3, reps: '6-10' },
+					{ itemId: 'st-db-bent-over-row', sets: 3, reps: '8-12' },
+					{ itemId: 'st-glute-bridge', sets: 3, reps: '10-15' },
+					{ itemId: 'st-db-curl', sets: 3, reps: '8-12' },
+					{ itemId: 'st-dead-bug', sets: 3, reps: '8 ea' },
+				],
+			},
+			{
+				letter: 'C',
+				name: 'Hinge & Press',
+				focus: 'RDL · Overhead press · Floor press',
+				color: 'red',
+				exercises: [
+					{ itemId: 'st-db-rdl', sets: 3, reps: '8-12' },
+					{ itemId: 'st-db-ohp', sets: 3, reps: '8-12' },
+					{ itemId: 'st-db-floor-press', sets: 3, reps: '8-12' },
+					{ itemId: 'st-goblet-squat', sets: 3, reps: '8-12' },
+					{ itemId: 'st-bent-over-reverse-fly', sets: 3, reps: '10-15' },
+					{ itemId: 'st-side-plank', sets: 3, reps: '20 s ea' },
+				],
+			},
+		],
+	},
+	{
 		id: 'st-intermediate-101',
 		name: 'Intermediate 101',
+		level: 'intermediate',
 		description: `Full body with a push focus — heavy bench and overhead press lead each day, with squats, hinges, and rows to keep you balanced. ${PROGRESSION}`,
 		durationWeeks: 4,
 		routines: [
@@ -230,6 +286,7 @@ const COURSES: CourseConfig[] = [
 	{
 		id: 'st-intermediate-102',
 		name: 'Intermediate 102',
+		level: 'intermediate',
 		description: `Full body with a pull focus — deadlifts, rows, and pull-ups lead each day, with presses and squats to keep you balanced. ${PROGRESSION}`,
 		durationWeeks: 4,
 		routines: [
@@ -280,6 +337,7 @@ const COURSES: CourseConfig[] = [
 	{
 		id: 'st-intermediate-103',
 		name: 'Intermediate 103',
+		level: 'intermediate',
 		description: `Full body with a leg focus — squats, deadlifts, hip thrusts, and one-leg work lead each day, with a press and a pull to keep you balanced. ${PROGRESSION}`,
 		durationWeeks: 4,
 		routines: [
@@ -362,6 +420,7 @@ function makeCourse(config: CourseConfig): Program {
 		description: config.description,
 		durationWeeks: config.durationWeeks,
 		daysPerWeek: 3,
+		level: config.level,
 		weeks: makeCourseWeeks(config),
 		createdAt: new Date().toISOString(),
 		isBuiltIn: true,

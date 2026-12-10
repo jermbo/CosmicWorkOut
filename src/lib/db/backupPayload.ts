@@ -44,6 +44,8 @@ export const DEVICE_ONLY_KEYS = [
 	'cwout:habitDay', // vestigial; rewritten on load
 	'cwout:activeProgramId', // legacy single active program, replaced by activeProgramIds
 	'cwout:lastQrBackupAt', // when this device last sent a QR backup
+	'cwout:lastFileBackupAt', // when this device last exported a backup file (US-080)
+	'cwout:backupReminderSnoozedUntil', // the backup reminder stays hidden through this date (US-080)
 	'cwout:qrSendOptions', // this device's QR density and speed
 	'cwout:qrReceived', // sessionStorage flag for one toast after reload
 	'cwout:lastWelcome', // the date the Mascot last welcomed you on this device (US-067)

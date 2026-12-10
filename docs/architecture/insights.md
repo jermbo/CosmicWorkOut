@@ -1,6 +1,6 @@
 ---
 name: Insights
-description: 'What the Insights tab shows: six charts for the trackers that are on, one date range for all charts, and how you hide a chart.'
+description: 'What the Insights tab shows: seven cards for the trackers that are on, one date range for all charts, and how you hide a chart.'
 altitude: part
 tags:
   - insights
@@ -26,6 +26,7 @@ A bar at the top picks the date range: This week, Last 7d, MTD (month to date), 
 | All Habits             | Which habits did I log each day? Tap one for its weeks             | Habits                        |
 | This Week vs Last Week | Am I ahead of the same days last week?                             | Habits, Baselines, or Workout |
 | Weekly Volume          | How much weight did I lift each week?                              | Workout                       |
+| Records                | Which bests did I set, and what did each one beat?                 | Workout                       |
 | Activity Mix           | What kinds of activity did I do?                                   | Activity log                  |
 | Health Summary         | Where do my weight and blood pressure stand, and how do they move? | Health metrics                |
 
@@ -33,7 +34,9 @@ Health Summary is one card for both health metrics, with three views of blood pr
 
 Activity Mix has one slice for each of your activity types, named after it, so Mowing is its own slice and not part of Other. A hidden type has no slice; its entries still count everywhere else. The [Activity log](activity-log.md) page tells how the list of types is made.
 
-These six charts are the ones that use showed to be helpful; trial charts that did not help were removed. A chart can carry an "Experimental" label while it is on trial, and none does now.
+Records lists the personal records set in the range, newest first, one line for each exercise of a session: "Sep 18 · Bench Press · 135 lb × 6 (was 135 lb × 5)". A set is a best when no earlier set of the same exercise was at least as heavy and had at least as many reps; a bodyweight or band set when it has more reps than ever. The first session of an exercise sets the starting point and shows no best, and timed holds have none. "Was" is the best earlier set at the same weight, or else the heaviest earlier set. Bests are worked out from the saved sessions each time, so an edit or a delete changes them, and there is nothing extra to store or back up. Bests are kept by exercise, so one that came in by a swap has its own. With no best in the range, the card says so.
+
+These seven cards are the ones that use showed to be helpful; trial charts that did not help were removed. A chart can carry an "Experimental" label while it is on trial, and none does now.
 
 ## Hide a chart
 

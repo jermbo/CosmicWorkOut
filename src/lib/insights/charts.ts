@@ -1,6 +1,6 @@
 /*
  * Every chart on the Insights page, in page order (v1.10.0, US-043; trimmed to
- * six in v1.13.0, US-059).
+ * six in v1.13.0, US-059; Records added in v1.14.0, US-053).
  * The page renders from this list, and Settings → Insights uses it for the
  * show / hide switches. A chart appears only when one of its features is on.
  */
@@ -43,6 +43,12 @@ export const INSIGHT_CHARTS: readonly InsightChartDef[] = [
 		id: 'weekly-volume',
 		title: 'Weekly Volume',
 		desc: 'Total pounds lifted per week.',
+		features: ['practice'],
+	},
+	{
+		id: 'records',
+		title: 'Records',
+		desc: 'New bests in the selected range, and what each one beat.',
 		features: ['practice'],
 	},
 	{

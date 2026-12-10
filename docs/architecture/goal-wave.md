@@ -47,7 +47,7 @@ Two blocks: 8 weeks, about 2 months.
 
 ## The other exercises
 
-Each supporting exercise starts at its last weight when you made the plan, or 0. It climbs by its own weight step each week, with no wave. Its reps stay as the routine sets them.
+Each supporting exercise starts at its last weight when you made the plan, or 0. It climbs by its own weight step each week, with no wave. Its reps stay as the routine sets them. A supporting exercise can earn an overload suggestion and can be swapped during a session. The focus lift can do neither: its weights belong to the wave.
 
 ## Weeks come from the session count
 

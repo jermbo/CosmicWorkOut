@@ -8,7 +8,7 @@ status: agreed
 
 # Spec: Home plan
 
-**Story:** [US-079](../../features/v1.15.0/US-079-home-plan.md), planned for v1.15.0.
+**Story:** [US-079](../../features/v1.14.0/US-079-home-plan.md), planned for v1.14.0 (part 2).
 
 ## The problem
 

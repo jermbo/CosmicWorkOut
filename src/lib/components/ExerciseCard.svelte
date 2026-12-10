@@ -4,6 +4,7 @@
 	import SetTile from './SetTile.svelte';
 	import { feedback } from '#lib/feedback';
 	import { restFor } from '#lib/training/guidance';
+	import { prefsStore } from '#lib/stores/prefs.svelte';
 
 	type Props = {
 		activeExercise: ActiveItem;
@@ -14,6 +15,11 @@
 		/** Show the reminder to do lighter sets first: on the first weighted exercise. */
 		warmUp?: boolean;
 		onSetTap: (exerciseIndex: number, setIndex: number) => void;
+		/** Put the suggested heavier weight on every open set (US-076). */
+		onUseSuggestion?: (exerciseIndex: number) => void;
+		/** Offer Swap until a set is logged (US-077). Off for a goal's focus lift. */
+		canSwap?: boolean;
+		onSwap?: (exerciseIndex: number) => void;
 	};
 
 	let {
@@ -23,6 +29,9 @@
 		current = false,
 		warmUp = false,
 		onSetTap,
+		onUseSuggestion,
+		canSwap = false,
+		onSwap,
 	}: Props = $props();
 
 	let rest = $derived(restFor(exercise.exerciseType, activeExercise.sets[0]?.targetReps ?? ''));
@@ -32,6 +41,8 @@
 	let totalSets = $derived(activeExercise.sets.length);
 	let allSetsCompleted = $derived(doneSets === totalSets && totalSets > 0);
 	let nextSetIndex = $derived(activeExercise.sets.findIndex((s) => !s.completed));
+	/** Shown only until the first set of this exercise is logged. */
+	let suggestion = $derived(doneSets === 0 ? activeExercise.suggestion : undefined);
 	let justCompleted = $state(false);
 	let wasCompleted = $state(untrack(() => allSetsCompleted));
 	let completionTimer: ReturnType<typeof setTimeout> | null = null;
@@ -94,6 +105,21 @@
 				<p class="exercise-card__cue">{exercise.cue}</p>
 			{/if}
 			<p class="exercise-card__guide">{guide}</p>
+			{#if suggestion}
+				<div class="exercise-card__suggest">
+					<p class="exercise-card__suggest-text">
+						Try {suggestion.weight}
+						{prefsStore.weightUnit} — you hit {suggestion.reps} on every set last time
+					</p>
+					<button
+						type="button"
+						class="exercise-card__suggest-btn"
+						onclick={() => onUseSuggestion?.(exerciseIndex)}
+					>
+						Use {suggestion.weight}
+					</button>
+				</div>
+			{/if}
 		</div>
 		<div
 			class="exercise-card__target"
@@ -103,6 +129,15 @@
 				{activeExercise.sets[0]?.targetReps ?? '—'}
 			</span>
 			<span class="exercise-card__target-label">target</span>
+			{#if canSwap && doneSets === 0}
+				<button
+					type="button"
+					class="exercise-card__swap"
+					onclick={() => onSwap?.(exerciseIndex)}
+				>
+					Swap
+				</button>
+			{/if}
 		</div>
 	</header>
 
@@ -282,6 +317,55 @@
 		font-weight: 600;
 		color: var(--color-text-secondary);
 		line-height: 1.4;
+	}
+
+	.exercise-card__suggest {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-block-start: var(--space-2);
+	}
+
+	.exercise-card__suggest-text {
+		flex: 1;
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--color-text-primary);
+	}
+
+	.exercise-card__suggest-btn {
+		flex-shrink: 0;
+		min-block-size: 36px;
+		padding-inline: var(--space-3);
+		border: var(--rule-thin) solid currentColor;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		color: var(--color-text-primary);
+
+		&:active {
+			background: var(--color-paper);
+			color: var(--color-ink);
+		}
+	}
+
+	.exercise-card__swap {
+		margin-block-start: var(--space-2);
+		min-block-size: 32px;
+		padding-inline: var(--space-2);
+		border: var(--rule-thin) solid currentColor;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		color: var(--color-text-primary);
+
+		&:active {
+			background: var(--color-paper);
+			color: var(--color-ink);
+		}
 	}
 
 	.exercise-card__target {

@@ -1,8 +1,8 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-078
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-078
 
 # US-078 — Template Preview
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [Template preview spec](../../initiatives/template-preview/spec.md). Builds [US-001](../v1.1.0/US-001-program-library.md) requirement 1c. Open question taken as proposed: a tap on an exercise shows its form cue.
 

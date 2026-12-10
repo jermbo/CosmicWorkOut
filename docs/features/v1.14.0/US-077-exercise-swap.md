@@ -1,8 +1,8 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-077
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-077
 
 # US-077 — Exercise Swap
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [Exercise swap spec](../../initiatives/exercise-swap/spec.md). Open questions taken as proposed: a match is the same body part and kind of lift, and the question at finish is asked each time, not a setting.
 

@@ -1,8 +1,8 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-075
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-075
 
 # US-075 — Rest Timer
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [Rest timer spec](../../initiatives/rest-timer/spec.md). Open question taken as proposed: on iPhone, where the browser cannot vibrate, the on-screen "Go" is the signal.
 

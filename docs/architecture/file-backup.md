@@ -17,7 +17,7 @@ A restore is the one action that the user cannot undo: it replaces everything. I
 
 ## Export
 
-Export reads each IndexedDB store and the localStorage keys that a backup carries. It puts them in one JSON object with a version number and the time, and gives you the file. A few months of history is about 1 MB.
+Export reads each IndexedDB store and the localStorage keys that a backup carries. It puts them in one JSON object with a version number and the time, and gives you the file. A few months of history is about 1 MB. When the file is shared or downloaded, the app writes the time to `cwout:lastFileBackupAt` for the [backup reminder](data-and-backup.md#the-backup-reminder). A share sheet that you close records nothing.
 
 ## Restore, step by step
 

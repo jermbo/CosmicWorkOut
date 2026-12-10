@@ -4,6 +4,7 @@ import { generateId } from '#lib/utils';
 import { todayIso } from '#lib/date';
 import { STRENGTH_DISCIPLINE_ID, flattenItems, singleSection, disciplines } from '#lib/discipline';
 import { SvelteMap } from 'svelte/reactivity';
+import { findRecords } from '#lib/training/records';
 
 const ACTIVE_PROGRAMS_KEY = 'cwout:activeProgramIds';
 const LEGACY_ACTIVE_PROGRAM_KEY = 'cwout:activeProgramId';
@@ -22,6 +23,14 @@ class ProgramStore {
 		}
 		return map;
 	});
+
+	/** Every personal record, worked out from the saved sessions (US-053). Oldest first. */
+	personalRecords = $derived.by(() =>
+		findRecords(this.sessions, (id) => {
+			const item = this.itemMap.get(id);
+			return item && { unit: item.unit, exerciseType: item.exerciseType };
+		}),
+	);
 
 	getItemById(id: string): Item | undefined {
 		return this.itemMap.get(id);

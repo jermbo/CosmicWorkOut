@@ -42,7 +42,23 @@ When you log or adjust a set, its weight goes to each later set of the same item
 
 ## The app remembers
 
-Each logged set writes two things at once. The session in progress goes to localStorage, so a crash loses nothing. The weight and reps go to the last-used record of the item, so the next session starts there. The next session therefore starts at the weight that you last lifted, and you raise it by hand when you are ready.
+Each logged set writes two things at once. The session in progress goes to localStorage, so a crash loses nothing. The weight and reps go to the last-used record of the item, so the next session starts there. The next session therefore starts at the weight that you last lifted.
+
+When the last session of an exercise had every planned set logged, all at one weight, each at or above the top of the target range, the card suggests one weight step more: "Try 45 lb — you hit 12 on every set last time." A plain target such as "5" uses that number as the top. The start weight does not change; **Use 45** puts 45 on every open set of that exercise, like an adjusted set, and the line goes away. The line and the button show only until the first set of that exercise is logged. Only items with a number weight earn it: not bodyweight, band, or timed holds, and not the focus lift of a goal plan, whose weights come from its wave. **Overload suggestions** in Settings › Workout turns it off; it is on by default.
+
+## Swap an exercise
+
+Each exercise card has **Swap** until a set of that exercise is logged. It opens a list of similar exercises from the item library: the same body part and the same kind of lift, easiest first, each with its level and equipment. **Show all** lists the whole library, with search. An exercise that is already in the session is not offered, so a session never holds one exercise twice.
+
+The new exercise takes the place of the old one with the same sets and target reps. Its weight comes from its own last session; with none, the first tap opens the sheet, as on the first time of any exercise. The swap is saved in the session in progress, so a reload keeps it, and the saved session records the new exercise, so its history and its bests are its own. The focus lift of a goal plan has no **Swap**, and neither does an edit of a saved session.
+
+## The rest timer
+
+Logging a set starts a rest timer in the session footer: "Rest 1:30". Its length is the middle of the rest that the card shows, from the [training guidelines](training-guidelines.md): 150 seconds for a heavy compound lift, 90 for other compound lifts, 75 for isolation work and holds. The last set of an exercise starts it too, with the rest of that exercise, so you rest before the next one. The last set of the session starts none, and neither does an edit of a saved session.
+
+Adjusting a set that is already logged does not start or restart it. Logging another set while it runs starts a new one in its place, so the timer never blocks a tap. **+15 s** adds 15 seconds and **Skip** stops it. At zero the phone gives a `success` buzz, where the browser can vibrate, and the footer reads "Go" for 5 seconds. On an iPhone, which cannot vibrate from a browser, "Go" is the signal.
+
+The timer counts from an end time stored in the session in progress, so it is right after the screen locks or the app reloads. **Rest timer** in Settings › Workout turns it off; it is on by default.
 
 ## Feedback
 

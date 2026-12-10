@@ -32,7 +32,15 @@
 	import { lastQrBackupDate } from '#lib/qrBackup/sendPrefs';
 	import { restoreWarnings } from '#lib/db/backupPayload';
 	import { requestPersistentStorage } from '#lib/db/persistence';
-	import { formatShortDate } from '#lib/date';
+	import { formatShortDate, todayIso } from '#lib/date';
+	import {
+		REMINDER_GAPS,
+		lastBackupDate,
+		lastBackupLabel,
+		saveLastFileBackupDate,
+		type ReminderGap,
+	} from '#lib/backupReminder';
+	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 
 	type ClearAction =
 		| 'exercises'
@@ -81,6 +89,10 @@
 	);
 
 	const lastQrSent = lastQrBackupDate();
+	/** File export or QR send, whichever is later (US-080). A restore does not change it. */
+	let lastBackup = $state(lastBackupDate());
+	let lastBackupLine = $derived(lastBackupLabel(lastBackup, todayIso()));
+	const GAP_OPTIONS = REMINDER_GAPS.map((d) => ({ value: String(d), label: `${d} days` }));
 
 	// Receive by QR reloads into this page after writing; say it worked (US-058).
 	onMount(() => {
@@ -106,6 +118,10 @@
 		void requestPersistentStorage();
 		try {
 			const { method } = await downloadBackup();
+			if (method !== 'cancelled') {
+				saveLastFileBackupDate(new Date().toISOString());
+				lastBackup = lastBackupDate();
+			}
 			if (method === 'share') toastStore.show('Backup shared.', 'info');
 			else if (method === 'download') toastStore.show('Backup downloaded.', 'info');
 			// cancelled: user closed the share sheet — no toast
@@ -238,6 +254,28 @@
 				tabindex="-1"
 			/>
 		</div>
+	</section>
+
+	<section
+		class="backup-reminder"
+		aria-labelledby="backup-reminder-title"
+	>
+		<h2
+			class="settings-section__title"
+			id="backup-reminder-title"
+		>
+			Remind me after
+		</h2>
+		<p class="backup-reminder__last">{lastBackupLine}</p>
+		<SegmentedControl
+			options={GAP_OPTIONS}
+			value={String(prefsStore.backupReminderDays)}
+			label="Remind me after"
+			onchange={(d) => prefsStore.setBackupReminderDays(Number(d) as ReminderGap)}
+		/>
+		<p class="backup-reminder__hint">
+			The Overview reminds you to back up when you have new records and this many days have passed.
+		</p>
 	</section>
 
 	<SettingsGroup title="Back up by QR">
@@ -574,6 +612,25 @@
 
 	.settings-section {
 		margin-block-end: var(--space-6);
+	}
+
+	.backup-reminder {
+		margin-block-end: var(--space-6);
+	}
+
+	.backup-reminder__last {
+		margin-block-end: var(--space-3);
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	.backup-reminder__hint {
+		margin-block-start: var(--space-2);
+		font-size: 0.75rem;
+		line-height: 1.5;
+		color: var(--color-text-muted);
 	}
 
 	.settings-section__title {

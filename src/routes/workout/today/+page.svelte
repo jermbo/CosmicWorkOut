@@ -98,6 +98,8 @@
 		await sessionStore.start(workout, program, programStore.itemMap, {
 			date: contextDate,
 			prescribed: prescribedTargets,
+			focusItemId: goalPlan?.focusItemId,
+			suggestOverload: prefsStore.overloadSuggestionsEnabled,
 		});
 	}
 

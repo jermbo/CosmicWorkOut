@@ -34,13 +34,13 @@ The app gives general strength advice to healthy adults. It is not medical or co
 3. **Sets and reps fit the level, as a range.** Beginner plans use 3 sets with ranges from 6–10 to 12–15 (5 for a deadlift). Intermediate plans open with a heavy main lift at 4–6 or 6–10, then 3–4 sets up to 12–15. A range, such as `8-12`, lets you add reps before you add weight.
 4. **Exercises fit the level.** Beginner 101 and 102 use only `beginner` items. Beginner 103 adds the `intermediate` barbell lifts. No template uses an `advanced` item.
 5. **Big lifts first.** Each day opens with a multi-joint lift, and no isolation move comes before a compound move that works the same muscle.
-6. **Effort and progression.** Each description ends: "Pick a weight that leaves 2–3 reps in the tank. When every set reaches the top of its range, add one weight step next time."
+6. **Effort and progression.** Each description ends: "Pick a weight that leaves 2–3 reps in the tank. When every set reaches the top of its range, add one weight step next time." The session suggests that step when the last session earned it, so you do not have to remember the rule.
 
 ## What a session shows
 
 **Before the first session** on a device, the app shows a note called "Before you start": this is general guidance and not medical advice, how to warm up, how heavy to go, how to progress, and when to stop. It shows once, when you tap **Got it, start**. **Not now** closes it, and it comes back next time.
 
-**Each exercise** shows a rest time under its cue. The first exercise also says "Warm up: 1–2 light sets first" when it uses a weight.
+**Each exercise** shows a rest time under its cue, and the [rest timer](set-logging.md#the-rest-timer) counts the middle of it after each set. The first exercise also says "Warm up: 1–2 light sets first" when it uses a weight.
 
 | The exercise                                         | Rest    |
 | ---------------------------------------------------- | ------- |

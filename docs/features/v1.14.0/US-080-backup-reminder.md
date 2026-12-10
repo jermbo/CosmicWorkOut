@@ -1,8 +1,8 @@
-[Wiki](../../README.md) › [Features](../README.md) › [v1.15.0](./README.md) › US-080
+[Wiki](../../README.md) › [Features](../README.md) › [v1.14.0](./README.md) › US-080
 
 # US-080 — Backup Reminder
 
-> **Status:** Not built · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [Backup reminder spec](../../initiatives/backup-reminder/spec.md). Decided: the gap is a setting. Open questions taken as proposed: no **Never** choice, the reminder is a card (not the Mascot), and a restore does not count as a backup.
 
