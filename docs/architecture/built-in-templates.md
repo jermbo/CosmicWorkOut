@@ -16,23 +16,27 @@ When you make a plan, you can start from a template instead of from scratch. Thi
 
 ## The templates
 
-| Template         | Day A             | Day B                    | Day C             | What it teaches                                 |
-| ---------------- | ----------------- | ------------------------ | ----------------- | ----------------------------------------------- |
-| Beginner 101     | Machine Full Body | Bodyweight & Cables      | Isolation Focus   | Form on machines, pulldowns, and cables         |
-| Beginner 102     | DB Push & Pull    | Unilateral Legs          | Full Body DB      | Dumbbell presses, rows, curls, and one-leg work |
-| Beginner 103     | Barbell Basics    | Hinge & Incline          | Pull & Press      | The bar: squat, bench, row, and deadlift        |
-| Intermediate 101 | Heavy Push        | Volume Push              | Incline & Delts   | Chest, shoulders, and triceps                   |
-| Intermediate 102 | Heavy Pull        | Row Variations           | Hinge & Lats      | Deadlifts, rows, pull-ups, and arms             |
-| Intermediate 103 | Squat & Hinge     | Unilateral & Front Squat | Posterior & Power | Legs and the posterior chain                    |
+| Template         | Day A             | Day B                    | Day C              | What it teaches                                        |
+| ---------------- | ----------------- | ------------------------ | ------------------ | ------------------------------------------------------ |
+| Beginner 101     | Machine Full Body | Bodyweight & Cables      | Hinge & Machines   | Squat, hinge, push, and pull on machines and cables    |
+| Beginner 102     | DB Push & Pull    | Unilateral Legs          | Hinge & Press      | Dumbbell presses, rows, hinges, and one-leg work       |
+| Beginner 103     | Barbell Basics    | Hinge & Overhead         | Deadlift & Incline | The bar: squat, bench, press, row, and deadlift        |
+| Intermediate 101 | Heavy Bench       | Overhead & Hinge         | Incline & Dips     | Full body, with heavy pressing first                   |
+| Intermediate 102 | Heavy Pull        | Row Variations           | Hinge & Lats       | Full body, with deadlifts, rows, and pull-ups first    |
+| Intermediate 103 | Squat & Hinge     | Unilateral & Front Squat | Posterior Chain    | Full body, with squats, hinges, and one-leg work first |
+
+Every template is full body: each day trains the whole body, and the name says which lifts lead. The app runs one plan at a time, so a plan that trained only one region would leave the rest untrained for four weeks.
 
 ## Rules
 
 - Every template has 4 weeks and 3 days per week: 12 sessions in all.
 - Each template id starts with `st-`, such as `st-beginner-101`.
 - A template is read-only. When you start from one, the app makes a copy, and you edit the copy.
+- Every template passes the checks in [Training guidelines](training-guidelines.md): each major area twice a week, every movement pattern, sets and exercises that fit the level, big lifts first, and a progression rule in the description.
 - The app writes the templates again on each start. So a fix to a template reaches every device with the next update, and a plan that you made from it does not change.
 
 ## Further reading
 
 - [Item library](item-library.md): the exercises that the routines list.
 - [Next routine](next-routine.md): how the 12 sessions advance.
+- [Training audit, December 2026](../initiatives/training-audit-2026-12/README.md): the templates graded against published exercise guidelines.

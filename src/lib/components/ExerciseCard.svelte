@@ -3,6 +3,7 @@
 	import type { ActiveItem, Item } from '#lib/db/types';
 	import SetTile from './SetTile.svelte';
 	import { feedback } from '#lib/feedback';
+	import { restFor } from '#lib/training/guidance';
 
 	type Props = {
 		activeExercise: ActiveItem;
@@ -10,10 +11,22 @@
 		exerciseIndex: number;
 		/** The exercise being worked now — drawn as the Training field. */
 		current?: boolean;
+		/** Show the reminder to do lighter sets first: on the first weighted exercise. */
+		warmUp?: boolean;
 		onSetTap: (exerciseIndex: number, setIndex: number) => void;
 	};
 
-	let { activeExercise, exercise, exerciseIndex, current = false, onSetTap }: Props = $props();
+	let {
+		activeExercise,
+		exercise,
+		exerciseIndex,
+		current = false,
+		warmUp = false,
+		onSetTap,
+	}: Props = $props();
+
+	let rest = $derived(restFor(exercise.exerciseType, activeExercise.sets[0]?.targetReps ?? ''));
+	let guide = $derived(warmUp ? `Warm up: 1–2 light sets first · ${rest.label}` : rest.label);
 
 	let doneSets = $derived(activeExercise.sets.filter((s) => s.completed).length);
 	let totalSets = $derived(activeExercise.sets.length);
@@ -80,6 +93,7 @@
 			{#if exercise.cue}
 				<p class="exercise-card__cue">{exercise.cue}</p>
 			{/if}
+			<p class="exercise-card__guide">{guide}</p>
 		</div>
 		<div
 			class="exercise-card__target"
@@ -258,6 +272,14 @@
 	.exercise-card__cue {
 		margin-block-start: var(--space-1);
 		font-size: 0.6875rem;
+		color: var(--color-text-secondary);
+		line-height: 1.4;
+	}
+
+	.exercise-card__guide {
+		margin-block-start: var(--space-1);
+		font-size: 0.6875rem;
+		font-weight: 600;
 		color: var(--color-text-secondary);
 		line-height: 1.4;
 	}

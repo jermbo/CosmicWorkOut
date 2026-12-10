@@ -29,7 +29,7 @@ These rules keep the code small and the same in each file. They apply to each co
 
 ## Add a built-in exercise
 
-Add the entry to the catalog in `src/lib/db/seeds/strength-exercises.ts`. The app writes built-in items again on each start, so no migration is needed. To put it in a template, add it to a routine in `src/lib/db/seeds/strength-programs.ts`.
+Add the entry to the catalog in `src/lib/db/seeds/strength-exercises.ts`. Its cue is a one-line form cue, and a template that uses it must still pass the checks in [Training guidelines](../architecture/training-guidelines.md). The app writes built-in items again on each start, so no migration is needed. To put it in a template, add it to a routine in `src/lib/db/seeds/strength-programs.ts`.
 
 ## Further reading
 

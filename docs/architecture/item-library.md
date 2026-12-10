@@ -16,7 +16,9 @@ When you build a routine, you pick exercises from one library. This page tells w
 
 ## Built-in items
 
-The app ships a catalog of strength exercises. Each has a name, a cue to show during a session, its muscles and equipment, a unit, default sets and reps, and a weight step. The catalog is code, and the app writes it into the database again on each start, as [schema upgrades](schema-upgrades.md) tells.
+The app ships a catalog of strength exercises. Each has a name, a form cue to show during a session, its muscles and equipment, a unit, default sets and reps, and a weight step. The catalog is code, and the app writes it into the database again on each start, as [schema upgrades](schema-upgrades.md) tells.
+
+A form cue is one short line that tells you how to do the move, such as "Brace, sit down between your hips, knees over toes". It is checked against the references in [Training guidelines](training-guidelines.md). Each item also has a level, beginner, intermediate, or advanced, which the templates follow.
 
 You cannot edit a built-in item, because the next start would write over your change. So you make a custom item instead.
 

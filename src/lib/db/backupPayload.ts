@@ -49,6 +49,7 @@ export const DEVICE_ONLY_KEYS = [
 	'cwout:lastWelcome', // the date the Mascot last welcomed you on this device (US-067)
 	'cwout:wrapOpened', // the year whose Year wrap you opened in its December nudge window (US-073)
 	'cwout:auditOpened', // the year whose Year audit you opened in its January nudge window (US-073)
+	'cwout:trainingNoteSeen', // this device has shown the "Before you start" training note
 ] as const;
 
 export interface BackupDb {

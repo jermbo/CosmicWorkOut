@@ -24,6 +24,7 @@ The app keeps a few small values in localStorage, because it must read them befo
 | `cwout:lastWelcome`      | The date of the Mascot's last daily welcome on this device       | No          |
 | `cwout:wrapOpened`       | The year whose Year wrap you opened in its December nudge window | No          |
 | `cwout:auditOpened`      | The year whose Year audit you opened in its January nudge window | No          |
+| `cwout:trainingNoteSeen` | That this device has shown the "Before you start" training note  | No          |
 | `cwout:activeSession`    | The session in progress, for crash recovery                      | No          |
 | `cwout:lastQrBackupAt`   | The date on which this device last sent a QR backup              | No          |
 | `cwout:qrSendOptions`    | The QR size and speed that this device uses to send              | No          |
@@ -34,7 +35,7 @@ One more key, `cwout:qrReceived`, is in sessionStorage. It shows one message aft
 
 ## Why some keys stay on the device
 
-A session in progress belongs to the phone in your hand. If a backup carried it, a restore on a second phone would offer a session that you never started there. The QR settings fit the camera and the screen of one device. The welcome is a hello on each device that you open, and the two season flags say whether this device's star has been answered. So these keys never leave the device.
+A session in progress belongs to the phone in your hand. If a backup carried it, a restore on a second phone would offer a session that you never started there. The QR settings fit the camera and the screen of one device. The welcome is a hello on each device that you open, the two season flags say whether this device's star has been answered, and the training note is shown once on each device. So these keys never leave the device.
 
 An older `cwout:lastActivityType` holds a type name, such as `Run`, not an id. The app still reads it: it picks the type of that name.
 

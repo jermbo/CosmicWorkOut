@@ -357,6 +357,7 @@
 							{exercise}
 							{exerciseIndex}
 							current={exerciseIndex === liveIndex}
+							warmUp={exerciseIndex === 0 && (exercise.unit === 'lb' || exercise.unit === 'kg')}
 							onSetTap={handleSetTap}
 						/>
 					{/if}

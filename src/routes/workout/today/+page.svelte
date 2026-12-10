@@ -11,6 +11,8 @@
 	import TodayWorkout from '#lib/components/TodayWorkout.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import TrainingNote from '#lib/components/TrainingNote.svelte';
+	import { trainingNoteSeen, markTrainingNoteSeen } from '#lib/training/guidance';
 	import { todayIso, formatWeekdayShortDate } from '#lib/date';
 	import { formatDuration } from '#lib/format';
 	import { STRENGTH_DISCIPLINE_ID } from '#lib/discipline';
@@ -86,6 +88,8 @@
 	let showStartConfirm = $state(false);
 	let showConflictConfirm = $state(false);
 	let showDeleteConfirm = $state(false);
+	let showTrainingNote = $state(false);
+	let trainingNoteRead = false;
 
 	async function doStartSession() {
 		const workout = selectedWorkout;
@@ -98,6 +102,10 @@
 	}
 
 	async function startSession() {
+		if (!trainingNoteRead && !trainingNoteSeen()) {
+			showTrainingNote = true;
+			return;
+		}
 		if (sessionStore.isActive && sessionStore.activeDisciplineId !== STRENGTH_DISCIPLINE_ID) {
 			showConflictConfirm = true;
 			return;
@@ -277,6 +285,18 @@
 		</div>
 	{/if}
 </div>
+
+{#if showTrainingNote}
+	<TrainingNote
+		onconfirm={async () => {
+			showTrainingNote = false;
+			trainingNoteRead = true;
+			markTrainingNoteSeen();
+			await startSession();
+		}}
+		oncancel={() => (showTrainingNote = false)}
+	/>
+{/if}
 
 {#if showStartConfirm}
 	<ConfirmDialog
