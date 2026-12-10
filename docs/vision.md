@@ -29,7 +29,7 @@ You finish a workout, and the session is in the app with no extra work. Three mo
 
 ## What it is not
 
-It is a personal notebook, not a fitness product. It has no social feed, no followers, and no leaderboard. It gives no coaching and no form feedback. It has no market for plans, no nutrition tracking, and no link to a wearable. These are not future features. They are outside what the product is.
+It is a personal notebook, not a fitness product. It has no social feed, no followers, and no leaderboard. It gives general guidance from cited sources, such as a form cue, a rest time, and a safety note, but no personal coaching and no form feedback. The [training guidelines](architecture/training-guidelines.md) name the sources. It has no market for plans, no nutrition tracking, and no link to a wearable. These are not future features. They are outside what the product is.
 
 Each new movement type is configuration, not a rewrite. A new guided practice becomes a new Discipline; a new sport becomes one more activity type. The [glossary](glossary.md) gives the test that decides which.
 

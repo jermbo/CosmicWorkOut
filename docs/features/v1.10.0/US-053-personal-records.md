@@ -2,7 +2,9 @@
 
 # US-053 — Personal Records
 
-> **Status:** Not built — decided in [v1.10.0 — Topic 13](./README.md#topic-13--personal-records); v1.10.0 shipped without it, so it now sits on the [Backlog](../backlog.md#insights). The design below still stands. Depends on [US-052](./US-052-one-workout-section.md) (built).
+> **Status:** Not built — planned for [v1.15.0](../v1.15.0/README.md). Decided in [v1.10.0 — Topic 13](./README.md#topic-13--personal-records); v1.10.0 shipped without it. The design below still stands, with requirement 1e and the acceptance criteria added in v1.15.0. Depends on [US-052](./US-052-one-workout-section.md) (built).
+>
+> **Scope:** [Personal records spec](../../initiatives/personal-records/spec.md). Open questions taken as proposed: no buzz or stamp at the moment of logging, and the Year wrap does not count bests yet.
 
 As a **fitness user**, I want the app to tell me when I've done something I've never done before
 so that I can see I'm getting stronger without digging through old sessions.
@@ -52,6 +54,7 @@ A set is only "covered" by an earlier set that is **both** at least as heavy **a
    b. A bodyweight or band set shall be a record when its reps are more than any earlier set of that exercise.
    c. An exercise's first logged session shall produce no records.
    d. Records shall be computed from logged sessions — editing or deleting a session shall update them.
+   e. Records shall be kept by exercise, so an exercise that came in by a swap ([US-077](../v1.15.0/US-077-exercise-swap.md)) has its own records.
 2. Completion screen
    a. After Finish, the completion screen shall list the session's records under **New bests**, one line per exercise (the best set), e.g. "Bench Press — 135 × 6".
    b. With no records, the section shall not appear.
@@ -66,6 +69,32 @@ A set is only "covered" by an earlier set that is **both** at least as heavy **a
 
 ---
 
+## Acceptance Criteria
+
+1. Detection
+   a. Given Bench Press history 115 × 8 and 135 × 5, when the user logs 135 × 6, 140 × 3, 115 × 9, or 120 × 8, then each is a record; when the user logs 130 × 5 or 115 × 8, then it is not.
+   b. Given Push-Ups with a best of 15 reps, when the user logs 16, then it is a record; when the user logs 15, then it is not.
+   c. Given an exercise never logged before, when the user finishes its first session, then no record shows for it.
+   d. Given a session with a record, when the user deletes that session, then the record is gone from the Records card.
+   e. Given Goblet Squat swapped in for Leg Press, when the user logs a Goblet Squat set heavier than any earlier Goblet Squat set, then it is a Goblet Squat record, whatever Leg Press weighed.
+2. Completion screen
+   a. Given a session with records on Bench Press at 135 × 6 and 140 × 3, when the result screen shows, then New bests has one line for Bench Press with its best set.
+   b. Given a session with no record, when the result screen shows, then there is no New bests section.
+3. Insights — Records card
+   a. Given records in September and October, when the user picks September, then the card lists only September's records, newest first.
+   b. Given the 135 × 6 record, when the user reads its line, then it reads "Sep 18 · Bench Press · 135 × 6 (was 135 × 5)".
+   c. Given a range with no record, when the card shows, then it shows its empty state; given the card hidden in Settings, then it does not show.
+4. Units
+   a. Given an item in kg, when its record shows, then the weight reads in kg.
+
+---
+
+## Tests
+
+- **The rule:** a pure function, with the six examples above, a bodyweight item, and a first session. A wrong rule shows false records, and a user cannot see why by using the app.
+
+---
+
 ## Out of Scope
 
 - A "Best: 135 × 6" hint on the logging screen during a session.
@@ -76,6 +105,8 @@ A set is only "covered" by an earlier set that is **both** at least as heavy **a
 
 ## Related Docs
 
+- [Session lifecycle](../../architecture/session-lifecycle.md)
+- [Insights](../../architecture/insights.md)
 - [US-052 — One Workout Section](./US-052-one-workout-section.md)
 - [US-054 — This Month Card](./US-054-this-month-card.md)
 - [US-033 — Goal Progression Plans](../v1.9.0/US-033-goal-progression-plans.md) — why weight × reps, not 1RM

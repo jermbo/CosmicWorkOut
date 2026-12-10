@@ -87,39 +87,39 @@ In December you open the app; the star does its wrap dance and says the year is 
 
 ## What changes in the system
 
-| Page | The change |
-| ---- | ---------- |
-| [Navigation](../../architecture/navigation.md) | More tab and flyout; Settings leaves the bottom bar |
-| [Routes](../../architecture/routes.md) | Year home, Year wrap, Year audit addresses |
-| Year rituals (new, `architecture/`) | Year home, wrap slideshow, audit flow, Keep this, seasonal windows |
-| [Mascot](../../architecture/mascot.md) | Two seasonal actions; nudge vs daily welcome; calm static pose |
-| [Settings](../../architecture/settings.md) | Reached from More, not a bottom tab |
-| [Data and backup](../../architecture/data-and-backup.md), [File backup](../../architecture/file-backup.md), [QR backup](../../architecture/qr-backup.md) | Kept Year audit records travel with backups |
-| [Data clearing](../../architecture/data-clearing.md) | Clear path for Year audit records (own row and/or Clear everything) |
-| [IndexedDB stores](../../architecture/indexeddb-stores.md), [Schema upgrades](../../architecture/schema-upgrades.md) | Store for kept Year audit records; schema version bump |
-| [Local storage keys](../../architecture/local-storage-keys.md) | Keys for "opened wrap / audit this season" (device-only, like welcome) |
-| [Glossary](../../glossary.md) | Year wrap, Year audit, Keep this, More, Year home |
+| Page                                                                                                                                                     | The change                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [Navigation](../../architecture/navigation.md)                                                                                                           | More tab and flyout; Settings leaves the bottom bar                    |
+| [Routes](../../architecture/routes.md)                                                                                                                   | Year home, Year wrap, Year audit addresses                             |
+| Year rituals (new, `architecture/`)                                                                                                                      | Year home, wrap slideshow, audit flow, Keep this, seasonal windows     |
+| [Mascot](../../architecture/mascot.md)                                                                                                                   | Two seasonal actions; nudge vs daily welcome; calm static pose         |
+| [Settings](../../architecture/settings.md)                                                                                                               | Reached from More, not a bottom tab                                    |
+| [Data and backup](../../architecture/data-and-backup.md), [File backup](../../architecture/file-backup.md), [QR backup](../../architecture/qr-backup.md) | Kept Year audit records travel with backups                            |
+| [Data clearing](../../architecture/data-clearing.md)                                                                                                     | Clear path for Year audit records (own row and/or Clear everything)    |
+| [IndexedDB stores](../../architecture/indexeddb-stores.md), [Schema upgrades](../../architecture/schema-upgrades.md)                                     | Store for kept Year audit records; schema version bump                 |
+| [Local storage keys](../../architecture/local-storage-keys.md)                                                                                           | Keys for "opened wrap / audit this season" (device-only, like welcome) |
+| [Glossary](../../glossary.md)                                                                                                                            | Year wrap, Year audit, Keep this, More, Year home                      |
 
 **Stored data.** New IndexedDB records for kept Year audits (one per calendar year, overwrite on Keep this). Schema upgrade on devices with real data — a one-way door: upgrade must keep existing stores and add the new one empty. Seasonal "already opened" flags stay in localStorage on the device and are not in backups (same idea as `cwout:lastWelcome`). Wrap itself stores nothing; it reads logs at open time.
 
 ## How you test it
 
-| Scope | How you know that it works |
-| ----- | -------------------------- |
-| 20, 21 | Bottom bar shows More; flyout lists Year and Settings; Settings hub still works from More |
-| 19 | Year home lists years; you can open wrap and audit from it |
-| 3–8 | Open wrap for a year with workouts and habits; slides appear in order; a tracker off has no slide |
-| 6 | Log more, open wrap again; numbers change |
-| 9 | Empty-ish year: short honest wrap, no invented totals |
-| 10 | No share control on wrap |
-| 14–17 | Walk audit; change a habit via deep link; Keep this; reopen that year and see the snapshot; Keep this again replaces it |
-| 15 | Leave audit with no Keep this; Year home has no kept record for that year |
-| 18 | Export JSON / send QR; restore on another profile; kept audit is there |
-| 22–26 | In December (or test clock), every open shows wrap dance + bubble until you open wrap once; then quiet |
-| 23, 26 | Same for January audit nudge |
-| 24 | Tap bubble opens the right flow |
-| 26 | Mascot motion off: pose + bubble, no dance |
-| 27 | First open in season: seasonal nudge, not the usual morning wave |
+| Scope  | How you know that it works                                                                                              |
+| ------ | ----------------------------------------------------------------------------------------------------------------------- |
+| 20, 21 | Bottom bar shows More; flyout lists Year and Settings; Settings hub still works from More                               |
+| 19     | Year home lists years; you can open wrap and audit from it                                                              |
+| 3–8    | Open wrap for a year with workouts and habits; slides appear in order; a tracker off has no slide                       |
+| 6      | Log more, open wrap again; numbers change                                                                               |
+| 9      | Empty-ish year: short honest wrap, no invented totals                                                                   |
+| 10     | No share control on wrap                                                                                                |
+| 14–17  | Walk audit; change a habit via deep link; Keep this; reopen that year and see the snapshot; Keep this again replaces it |
+| 15     | Leave audit with no Keep this; Year home has no kept record for that year                                               |
+| 18     | Export JSON / send QR; restore on another profile; kept audit is there                                                  |
+| 22–26  | In December (or test clock), every open shows wrap dance + bubble until you open wrap once; then quiet                  |
+| 23, 26 | Same for January audit nudge                                                                                            |
+| 24     | Tap bubble opens the right flow                                                                                         |
+| 26     | Mascot motion off: pose + bubble, no dance                                                                              |
+| 27     | First open in season: seasonal nudge, not the usual morning wave                                                        |
 
 **Worth an automatic test** (pure modules):
 
