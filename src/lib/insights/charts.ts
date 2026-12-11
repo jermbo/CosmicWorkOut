@@ -15,8 +15,11 @@ export interface InsightChartDef {
 	features: readonly InsightFeature[];
 	/** Shows an "Experimental" label. No chart uses it since v1.13.0 (US-059). */
 	experimental?: boolean;
-	/** Spans both columns on wide screens. */
-	wide?: boolean;
+	/**
+	 * How much room the card asks for before it shares a row (see the Insights doc):
+	 * `full` always takes its own row, `roomy` needs about 30rem, the default about 20rem.
+	 */
+	size?: 'full' | 'roomy';
 }
 
 export const INSIGHT_CHARTS: readonly InsightChartDef[] = [
@@ -31,13 +34,14 @@ export const INSIGHT_CHARTS: readonly InsightChartDef[] = [
 		title: 'All Habits',
 		desc: 'Every habit by day. Tap a habit to see it by week and weekday.',
 		features: ['habits'],
-		wide: true,
+		size: 'full',
 	},
 	{
 		id: 'week-vs-week',
 		title: 'This Week vs Last Week',
 		desc: 'Totals so far this week against the same days last week.',
 		features: ['baselines', 'habits', 'practice'],
+		size: 'roomy',
 	},
 	{
 		id: 'weekly-volume',
@@ -62,7 +66,7 @@ export const INSIGHT_CHARTS: readonly InsightChartDef[] = [
 		title: 'Health Summary',
 		desc: 'Weight and blood pressure, with each reading against the standard zones.',
 		features: ['health'],
-		wide: true,
+		size: 'full',
 	},
 ];
 

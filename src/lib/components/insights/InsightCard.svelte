@@ -31,7 +31,7 @@
 
 <section
 	class="insight-card"
-	class:insight-card--wide={chart.wide}
+	data-size={chart.size}
 	aria-labelledby={titleId}
 >
 	<header class="insight-card__head">
@@ -77,17 +77,26 @@
 </section>
 
 <style>
+	/*
+	 * Intrinsic sizing: no breakpoints. Each card asks for a basis and grows to
+	 * fill its row, so a row never has a hole. `min(100%, …)` lets the basis
+	 * shrink on a phone instead of overflowing.
+	 */
 	.insight-card {
+		--card-basis: 20rem;
+		flex: 1 1 min(100%, var(--card-basis));
 		background: var(--color-ink);
 		border: var(--rule) solid var(--color-paper);
 		padding: var(--space-4);
 		min-inline-size: 0;
 	}
 
-	@container app (inline-size >= 720px) {
-		.insight-card--wide {
-			grid-column: 1 / -1;
-		}
+	.insight-card[data-size='roomy'] {
+		--card-basis: 30rem;
+	}
+
+	.insight-card[data-size='full'] {
+		--card-basis: 100%;
 	}
 
 	.insight-card__head {
