@@ -140,6 +140,8 @@ export interface Program {
 	weeks: Week[];
 	createdAt: string;
 	isBuiltIn: boolean;
+	/** The level of a built-in template, shown in its preview (v1.14.0, US-078). */
+	level?: 'beginner' | 'intermediate';
 }
 
 export interface LoggedSet {
@@ -198,6 +200,12 @@ export interface UserPrefs {
 	healthChartView: HealthChartView;
 	/** The Mascot's welcome and celebrations (v1.13.0, US-067). Default on; the image stays. */
 	mascotMotion: boolean;
+	/** A rest timer starts after each logged set (v1.14.0, US-075). Default on. */
+	restTimerEnabled: boolean;
+	/** Suggest one weight step more after a top-of-range session (v1.14.0, US-076). Default on. */
+	overloadSuggestionsEnabled: boolean;
+	/** Days without a backup before the Overview reminds you: 7, 14, 30, or 60 (v1.14.0, US-080). */
+	backupReminderDays: number;
 }
 
 export type HealthChartView = 'readings' | 'trend' | 'log';
@@ -221,6 +229,8 @@ export interface ActiveItem {
 	value?: number | null;
 	measureMode?: 'duration' | 'reps';
 	skipped?: boolean;
+	/** One weight step more, earned by the last session (US-076). Shown until a set is logged. */
+	suggestion?: { weight: number; reps: number };
 }
 
 export interface ActiveSession {
@@ -235,6 +245,14 @@ export interface ActiveSession {
 	isEditing?: boolean;
 	originalFinishedAt?: string;
 	originalDurationSeconds?: number;
+	/** The focus lift of the goal plan, if any: no suggestion and no swap for it. */
+	focusItemId?: string;
+	/** Exercises swapped in this session, planned → done (US-077). */
+	swaps?: { fromItemId: string; toItemId: string }[];
+	/** When the rest timer ends, as an ISO time (US-075). Absent when no timer runs. */
+	restEndsAt?: string;
+	/** The full length of the running rest, with any +15 s, for the bar that drains. */
+	restSeconds?: number;
 }
 
 /** One entry of the user's own list of activity types (US-061). */

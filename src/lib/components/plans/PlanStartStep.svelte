@@ -2,6 +2,7 @@
 	import type { Program } from '#lib/db/types';
 	import { SCRATCH_TEMPLATE_ID } from '#lib/goalPlans/templates';
 	import FieldLabel from '../FieldLabel.svelte';
+	import TemplatePreviewSheet from './TemplatePreviewSheet.svelte';
 
 	type Props = {
 		templates: Program[];
@@ -24,6 +25,15 @@
 		onPickScratch,
 		onNameInput,
 	}: Props = $props();
+
+	/** The template whose preview is open (US-078). Closing it picks nothing. */
+	let previewing = $state<Program | null>(null);
+
+	function startFromPreview() {
+		if (!previewing) return;
+		onPickTemplate(previewing);
+		previewing = null;
+	}
 </script>
 
 <p class="lead">Start from one of your templates, or build your own week from scratch.</p>
@@ -34,7 +44,7 @@
 			type="button"
 			class="template-card"
 			class:template-card--selected={templateId === t.id}
-			onclick={() => onPickTemplate(t)}
+			onclick={() => (previewing = t)}
 		>
 			<span class="template-card__name">{t.name}</span>
 			{#if t.description}
@@ -53,6 +63,14 @@
 		<span class="template-card__desc">Build Days A/B/C from your exercise library.</span>
 	</button>
 </div>
+
+{#if previewing}
+	<TemplatePreviewSheet
+		template={previewing}
+		onStart={startFromPreview}
+		onClose={() => (previewing = null)}
+	/>
+{/if}
 
 {#if templateId}
 	<div class="form-field">

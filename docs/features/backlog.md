@@ -6,21 +6,16 @@ Work that is not in a release yet. This page is a plan, not a wiki page, so it m
 
 ## Training
 
-| Item                          | Notes                                                                                                                     | Spec                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Personal records              | Tell the user when a lift beats every earlier session                                                                     | [US-053](v1.10.0/US-053-personal-records.md) (designed) |
-| Plan comparison               | Compare two runs of a goal, such as Bench Goal 01 and 02. The data is already stored                                      | [US-033](v1.9.0/US-033-goal-progression-plans.md)       |
-| Plan-switching handoff        | Better flow when you start a new plan while one is active                                                                 | [US-033](v1.9.0/US-033-goal-progression-plans.md)       |
-| Goal templates by a coach     | Starting points written by a professional                                                                                 | —                                                       |
-| Template preview              | Show each week of a template before you start from it                                                                     | [US-001](v1.1.0/US-001-program-library.md) req 1c       |
-| Per-item session notes        | A note on one exercise in one session                                                                                     | —                                                       |
-| Rest timer                    | A timer between sets                                                                                                      | —                                                       |
-| Overload nudges               | Suggest a heavier weight on a plain plan when the last sessions were easy                                                 | —                                                       |
-| Confirm an early finish       | Ask before a finish that drops unlogged sets. Today the finish has no question                                            | —                                                       |
-| Show the weight on open tiles | An open set tile shows "+" or "Now". Showing the weight it will log would remove a guess                                  | —                                                       |
-| Completion feel               | An option to tone down the finish animation, apart from the system's reduced motion                                       | —                                                       |
-| More Disciplines              | The engine supports more. A second one needs a decision on one active plan per Discipline, and on the name of the section | —                                                       |
-| Day-of-week scheduling        | Not planned. The next routine stays count-driven by design                                                                | —                                                       |
+| Item                          | Notes                                                                                                                     | Spec                                                                                                                                                               |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Plan comparison               | Compare two runs of a goal, such as Bench Goal 01 and 02. The data is already stored                                      | [US-033](v1.9.0/US-033-goal-progression-plans.md)                                                                                                                  |
+| Plan-switching handoff        | Better flow when you start a new plan while one is active                                                                 | [US-033](v1.9.0/US-033-goal-progression-plans.md)                                                                                                                  |
+| Goal templates by a coach     | Starting points written by a professional                                                                                 | —                                                                                                                                                                  |
+| Per-item session notes        | A note on one exercise in one session                                                                                     | —                                                                                                                                                                  |
+| Show the weight on open tiles | An open set tile shows "+" or "Now". Showing the weight it will log would remove a guess                                  | —                                                                                                                                                                  |
+| Completion feel               | An option to tone down the finish animation, apart from the system's reduced motion                                       | —                                                                                                                                                                  |
+| More Disciplines              | The engine supports more. A second one needs a decision on one active plan per Discipline, and on the name of the section | —                                                                                                                                                                  |
+| Day-of-week scheduling        | Not planned. The next routine stays count-driven by design                                                                | —                                                                                                                                                                  |
 
 ## Insights
 
@@ -39,12 +34,12 @@ Work that is not in a release yet. This page is a plan, not a wiki page, so it m
 
 ## Data
 
-| Item               | Notes                                                                      |
-| ------------------ | -------------------------------------------------------------------------- |
-| CSV export         | For analysis only; it cannot round-trip                                    |
-| Automatic backup   | The File System Access API, or a reminder to export                        |
-| Reset all settings | The settings store can reset to defaults, but no screen offers it          |
-| Health clear row   | The Health data clear row shows while Health is off; every other row hides |
+| Item               | Notes                                                                                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CSV export         | For analysis only; it cannot round-trip                                                                                                                                   |
+| Automatic backup   | Backups with no tap, by the File System Access API. The reminder to export shipped in v1.14.0: [US-080](v1.14.0/US-080-backup-reminder.md) |
+| Reset all settings | The settings store can reset to defaults, but no screen offers it                                                                                                         |
+| Health clear row   | The Health data clear row shows while Health is off; every other row hides                                                                                                |
 
 ## Exercise catalog
 

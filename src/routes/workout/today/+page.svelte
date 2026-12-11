@@ -11,6 +11,8 @@
 	import TodayWorkout from '#lib/components/TodayWorkout.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+	import TrainingNote from '#lib/components/TrainingNote.svelte';
+	import { trainingNoteSeen, markTrainingNoteSeen } from '#lib/training/guidance';
 	import { todayIso, formatWeekdayShortDate } from '#lib/date';
 	import { formatDuration } from '#lib/format';
 	import { STRENGTH_DISCIPLINE_ID } from '#lib/discipline';
@@ -86,6 +88,8 @@
 	let showStartConfirm = $state(false);
 	let showConflictConfirm = $state(false);
 	let showDeleteConfirm = $state(false);
+	let showTrainingNote = $state(false);
+	let trainingNoteRead = false;
 
 	async function doStartSession() {
 		const workout = selectedWorkout;
@@ -94,10 +98,16 @@
 		await sessionStore.start(workout, program, programStore.itemMap, {
 			date: contextDate,
 			prescribed: prescribedTargets,
+			focusItemId: goalPlan?.focusItemId,
+			suggestOverload: prefsStore.overloadSuggestionsEnabled,
 		});
 	}
 
 	async function startSession() {
+		if (!trainingNoteRead && !trainingNoteSeen()) {
+			showTrainingNote = true;
+			return;
+		}
 		if (sessionStore.isActive && sessionStore.activeDisciplineId !== STRENGTH_DISCIPLINE_ID) {
 			showConflictConfirm = true;
 			return;
@@ -144,7 +154,7 @@
 		{#snippet trailing()}
 			{#if viewingProgram}
 				<a
-					href={resolve(`/workout/plan/${viewingProgram.id}`)}
+					href={resolve('/workout/plan/[id]', { id: viewingProgram.id })}
 					class="workout-page__programs-link">Manage plan</a
 				>
 			{/if}
@@ -270,13 +280,25 @@
 			<p>No workout scheduled for this week.</p>
 			{#if viewingProgram}
 				<a
-					href={resolve(`/workout/plan/${viewingProgram.id}`)}
+					href={resolve('/workout/plan/[id]', { id: viewingProgram.id })}
 					class="workout-page__program-link">View plan</a
 				>
 			{/if}
 		</div>
 	{/if}
 </div>
+
+{#if showTrainingNote}
+	<TrainingNote
+		onconfirm={async () => {
+			showTrainingNote = false;
+			trainingNoteRead = true;
+			markTrainingNoteSeen();
+			await startSession();
+		}}
+		oncancel={() => (showTrainingNote = false)}
+	/>
+{/if}
 
 {#if showStartConfirm}
 	<ConfirmDialog

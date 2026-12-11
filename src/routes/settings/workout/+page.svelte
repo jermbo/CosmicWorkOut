@@ -20,4 +20,21 @@
 			onchange={(v) => prefsStore.setPracticeEnabled(v)}
 		/>
 	</SettingsGroup>
+
+	{#if prefsStore.practiceEnabled}
+		<SettingsGroup title="During a session">
+			<SettingsToggleRow
+				label="Rest timer"
+				description="Starts after each logged set, with the rest that the exercise card shows."
+				checked={prefsStore.restTimerEnabled}
+				onchange={(v) => prefsStore.setRestTimerEnabled(v)}
+			/>
+			<SettingsToggleRow
+				label="Overload suggestions"
+				description="Suggests one weight step more when you hit the top of the range on every set last time."
+				checked={prefsStore.overloadSuggestionsEnabled}
+				onchange={(v) => prefsStore.setOverloadSuggestionsEnabled(v)}
+			/>
+		</SettingsGroup>
+	{/if}
 </div>

@@ -19,9 +19,10 @@ New stories follow the [user story standards](../standards/user-story-standards.
 | [v1.7.0](v1.7.0/README.md)   | Full strength catalog, PWA, health & backup                              | US-028 – US-031                       |
 | [v1.8.0](v1.8.0/README.md)   | Granular data clearing                                                   | US-032                                |
 | [v1.9.0](v1.9.0/README.md)   | Lift plans + Baselines                                                   | US-033 – US-036                       |
-| [v1.10.0](v1.10.0/README.md) | Baselines & Insights refresh, Settings, one Workout section              | US-037 – US-054 (053 – 054 not built) |
+| [v1.10.0](v1.10.0/README.md) | Baselines & Insights refresh, Settings, one Workout section              | US-037 – US-054 (053 built in v1.14.0; 054 not built) |
 | [v1.12.0](v1.12.0/README.md) | Color fields redesign (dark only), tap feel, QR backup                   | US-055 – US-058                       |
 | [v1.13.0](v1.13.0/README.md) | Insights cleanup, one Health card, custom activity types, Mascot Phase 1 | US-059 – US-068                       |
+| [v1.14.0](v1.14.0/README.md) | Year rituals, training helpers, and a safer backup                       | US-069 – US-080, plus US-053          |
 
 ## What was removed later
 

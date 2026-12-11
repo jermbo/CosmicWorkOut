@@ -1,6 +1,6 @@
 ---
 name: Navigation
-description: 'How you move around CosmicWorkOut: the four tabs, the cards that open each tracker, and the overlays that a session uses.'
+description: 'How you move around CosmicWorkOut: the four tabs and the More flyout, the cards that open each tracker, and the overlays that a session uses.'
 altitude: part
 tags:
   - navigation
@@ -16,7 +16,11 @@ The app has few tabs and many cards. This page tells how you reach each screen, 
 
 ## Four tabs at the bottom
 
-The bottom bar has four tabs: **Overview**, **Workout**, **Insights**, and **Settings**. The Workout tab shows only while Workout is on. The bar keeps few permanent places on purpose. Habits, Activity log, Health, and Baselines have no tab; you reach each one from its card on the Overview.
+The bottom bar has four tabs: **Overview**, **Workout**, **Insights**, and **More**. The Workout tab shows only while Workout is on, so with Workout off the bar has three tabs. Settings is not a tab; you reach it from More. The bar keeps few permanent places on purpose. Habits, Activity log, Health, and Baselines have no tab; you reach each one from its card on the Overview. **Year wrap** hides the bar (and the peek star) so the slideshow can fill the phone.
+
+## More opens a flyout
+
+More is the only tab that is not a page. A tap on More opens a flyout, a sheet that rises from the bottom, with one row for each rare destination. It has two rows: **Year**, which opens Year home, and **Settings**, which opens the Settings hub. A tap on the backdrop, the close button, or a row closes the flyout. The More tab shows as current on a Year or Settings page. The [Year rituals](year-rituals.md) page tells what the Year row opens. A new destination adds a row to the flyout, not a tab. The old address `/settings` still opens the hub.
 
 ## Cards open the trackers
 
@@ -32,7 +36,7 @@ When you change the page, the old page drops away and the new one rises in, and 
 
 ## Settings is a hub
 
-The Settings tab opens a hub with one row for each feature and each app area. Each row opens its own page. The [settings](settings.md) page tells what is on each one.
+The Settings row in the More flyout opens a hub with one row for each feature and each app area. Each row opens its own page. The [settings](settings.md) page tells what is on each one.
 
 ## Further reading
 

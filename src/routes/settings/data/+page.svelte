@@ -8,6 +8,7 @@
 		clearHealthData,
 		clearGoalPlansData,
 		clearBaselinesData,
+		clearYearAudits,
 		clearEverything,
 		loadDebugSeedData,
 	} from '#lib/db/database';
@@ -31,7 +32,15 @@
 	import { lastQrBackupDate } from '#lib/qrBackup/sendPrefs';
 	import { restoreWarnings } from '#lib/db/backupPayload';
 	import { requestPersistentStorage } from '#lib/db/persistence';
-	import { formatShortDate } from '#lib/date';
+	import { formatShortDate, todayIso } from '#lib/date';
+	import {
+		REMINDER_GAPS,
+		lastBackupDate,
+		lastBackupLabel,
+		saveLastFileBackupDate,
+		type ReminderGap,
+	} from '#lib/backupReminder';
+	import SegmentedControl from '#lib/components/SegmentedControl.svelte';
 
 	type ClearAction =
 		| 'exercises'
@@ -42,6 +51,7 @@
 		| 'health'
 		| 'goalPlans'
 		| 'baselines'
+		| 'yearAudits'
 		| 'everything';
 
 	const clearFns: Record<ClearAction, () => Promise<void>> = {
@@ -53,6 +63,7 @@
 		health: clearHealthData,
 		goalPlans: clearGoalPlansData,
 		baselines: clearBaselinesData,
+		yearAudits: clearYearAudits,
 		everything: clearEverything,
 	};
 
@@ -78,6 +89,10 @@
 	);
 
 	const lastQrSent = lastQrBackupDate();
+	/** File export or QR send, whichever is later (US-080). A restore does not change it. */
+	let lastBackup = $state(lastBackupDate());
+	let lastBackupLine = $derived(lastBackupLabel(lastBackup, todayIso()));
+	const GAP_OPTIONS = REMINDER_GAPS.map((d) => ({ value: String(d), label: `${d} days` }));
 
 	// Receive by QR reloads into this page after writing; say it worked (US-058).
 	onMount(() => {
@@ -103,6 +118,10 @@
 		void requestPersistentStorage();
 		try {
 			const { method } = await downloadBackup();
+			if (method !== 'cancelled') {
+				saveLastFileBackupDate(new Date().toISOString());
+				lastBackup = lastBackupDate();
+			}
 			if (method === 'share') toastStore.show('Backup shared.', 'info');
 			else if (method === 'download') toastStore.show('Backup downloaded.', 'info');
 			// cancelled: user closed the share sheet — no toast
@@ -196,8 +215,9 @@
 		<h2 class="settings-section__title">Backup</h2>
 		<div class="data-action">
 			<p class="data-action__desc">
-				Export all your workout data — sessions, programs, exercises, habits, activities, and health
-				readings — as a JSON file. On a phone, Export opens the share sheet so you can
+				Export all your workout data — sessions, programs, exercises, habits, activities, health
+				readings, and kept Year audits — as a JSON file. On a phone, Export opens the share sheet so
+				you can
 				<strong>Save to Files</strong>, Mail, or AirDrop. On desktop it downloads the file. Keep the
 				file until you've confirmed the restore on the other device. A few months of history is
 				typically around 1&nbsp;MB — fine as an email attachment.
@@ -234,6 +254,28 @@
 				tabindex="-1"
 			/>
 		</div>
+	</section>
+
+	<section
+		class="backup-reminder"
+		aria-labelledby="backup-reminder-title"
+	>
+		<h2
+			class="settings-section__title"
+			id="backup-reminder-title"
+		>
+			Remind me after
+		</h2>
+		<p class="backup-reminder__last">{lastBackupLine}</p>
+		<SegmentedControl
+			options={GAP_OPTIONS}
+			value={String(prefsStore.backupReminderDays)}
+			label="Remind me after"
+			onchange={(d) => prefsStore.setBackupReminderDays(Number(d) as ReminderGap)}
+		/>
+		<p class="backup-reminder__hint">
+			The Overview reminds you to back up when you have new records and this many days have passed.
+		</p>
 	</section>
 
 	<SettingsGroup title="Back up by QR">
@@ -304,6 +346,11 @@
 				onclick={() => openClearDialog('baselines')}
 			/>
 		{/if}
+		<SettingsActionRow
+			label="Year audits"
+			description="Kept Year audits only. Habits, baselines, plans, and your logs stay in place."
+			onclick={() => openClearDialog('yearAudits')}
+		/>
 	</SettingsGroup>
 
 	<section class="settings-section">
@@ -311,7 +358,7 @@
 		<div class="data-action">
 			<p class="data-action__desc">
 				Remove everything above at once — exercises, programs, workout sessions, activities, habits,
-				and health data. Built-in content is restored.
+				health data, and kept Year audits. Built-in content is restored.
 			</p>
 			<button
 				class="data-action__btn data-action__btn--danger"
@@ -479,6 +526,20 @@
 		This removes every baseline and all of its logged entries, including past days. This cannot be
 		undone.
 	</ConfirmDialog>
+{:else if activeDialog === 'yearAudits'}
+	<ConfirmDialog
+		title="Clear Year audits?"
+		confirmLabel="Clear Year audits"
+		confirmBusyLabel="Clearing…"
+		danger
+		busy={clearingData}
+		error={clearError}
+		onconfirm={handleClearConfirm}
+		oncancel={() => (activeDialog = null)}
+	>
+		This removes every kept Year audit. Your habits, baselines, plans, and logs are unaffected. This
+		cannot be undone.
+	</ConfirmDialog>
 {:else if activeDialog === 'health'}
 	<ConfirmDialog
 		title="Clear health data?"
@@ -504,7 +565,8 @@
 		oncancel={() => (activeDialog = null)}
 	>
 		This removes session history, activities, custom programs and exercises, habits, health
-		readings, and any in-progress session. Built-in content will be restored. This cannot be undone.
+		readings, kept Year audits, and any in-progress session. Built-in content will be restored. This
+		cannot be undone.
 		{#if sessionStore.isActive}
 			<br /><br />You have a session in progress — it will be discarded.
 		{/if}
@@ -550,6 +612,25 @@
 
 	.settings-section {
 		margin-block-end: var(--space-6);
+	}
+
+	.backup-reminder {
+		margin-block-end: var(--space-6);
+	}
+
+	.backup-reminder__last {
+		margin-block-end: var(--space-3);
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	.backup-reminder__hint {
+		margin-block-start: var(--space-2);
+		font-size: 0.75rem;
+		line-height: 1.5;
+		color: var(--color-text-muted);
 	}
 
 	.settings-section__title {

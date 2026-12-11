@@ -16,21 +16,24 @@ Every setting of the app is one field of one JSON object, stored in `cwout:prefs
 
 ## The fields
 
-| Field                  | Values                               | Default                                                 | Where you set it     |
-| ---------------------- | ------------------------------------ | ------------------------------------------------------- | -------------------- |
-| `habitsEnabled`        | `true`, `false`                      | `false`                                                 | Settings → Habits    |
-| `activityLogEnabled`   | `true`, `false`                      | `false`                                                 | Settings → Activity  |
-| `practiceEnabled`      | `true`, `false`                      | `false`                                                 | Settings → Workout   |
-| `healthMetricsEnabled` | `true`, `false`                      | `false`                                                 | Settings → Health    |
-| `baselinesEnabled`     | `true`, `false`                      | `false`                                                 | Settings → Baselines |
-| `weightUnit`           | `lb`, `kg`                           | `lb`                                                    | Personalization      |
-| `density`              | `compact`, `comfortable`, `spacious` | `comfortable`                                           | Personalization      |
-| `hapticsEnabled`       | `true`, `false`                      | `true`                                                  | Personalization      |
-| `soundEnabled`         | `true`, `false`                      | `false`                                                 | Personalization      |
-| `homeCardOrder`        | A list of card ids                   | `habits`, `practice`, `activity`, `baselines`, `health` | Personalization      |
-| `hiddenCharts`         | A list of chart ids                  | Empty                                                   | Settings → Insights  |
-| `healthChartView`      | `readings`, `trend`, `log`           | `readings`                                              | The Health card      |
-| `mascotMotion`         | `true`, `false`                      | `true`                                                  | Personalization      |
+| Field                        | Values                               | Default                                                 | Where you set it         |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------- | ------------------------ |
+| `habitsEnabled`              | `true`, `false`                      | `false`                                                 | Settings → Habits        |
+| `activityLogEnabled`         | `true`, `false`                      | `false`                                                 | Settings → Activity      |
+| `practiceEnabled`            | `true`, `false`                      | `false`                                                 | Settings → Workout       |
+| `healthMetricsEnabled`       | `true`, `false`                      | `false`                                                 | Settings → Health        |
+| `baselinesEnabled`           | `true`, `false`                      | `false`                                                 | Settings → Baselines     |
+| `weightUnit`                 | `lb`, `kg`                           | `lb`                                                    | Personalization          |
+| `density`                    | `compact`, `comfortable`, `spacious` | `comfortable`                                           | Personalization          |
+| `hapticsEnabled`             | `true`, `false`                      | `true`                                                  | Personalization          |
+| `soundEnabled`               | `true`, `false`                      | `false`                                                 | Personalization          |
+| `homeCardOrder`              | A list of card ids                   | `habits`, `practice`, `activity`, `baselines`, `health` | Personalization          |
+| `hiddenCharts`               | A list of chart ids                  | Empty                                                   | Settings → Insights      |
+| `healthChartView`            | `readings`, `trend`, `log`           | `readings`                                              | The Health card          |
+| `mascotMotion`               | `true`, `false`                      | `true`                                                  | Personalization          |
+| `restTimerEnabled`           | `true`, `false`                      | `true`                                                  | Settings → Workout       |
+| `overloadSuggestionsEnabled` | `true`, `false`                      | `true`                                                  | Settings → Workout       |
+| `backupReminderDays`         | `7`, `14`, `30`, `60`                | `14`                                                    | Settings → Data & backup |
 
 ```json
 {

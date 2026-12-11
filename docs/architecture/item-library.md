@@ -16,13 +16,21 @@ When you build a routine, you pick exercises from one library. This page tells w
 
 ## Built-in items
 
-The app ships a catalog of strength exercises. Each has a name, a cue to show during a session, its muscles and equipment, a unit, default sets and reps, and a weight step. The catalog is code, and the app writes it into the database again on each start, as [schema upgrades](schema-upgrades.md) tells.
+The app ships a catalog of strength exercises. Each has a name, a form cue to show during a session, its muscles and equipment, a unit, default sets and reps, and a weight step. The catalog is code, and the app writes it into the database again on each start, as [schema upgrades](schema-upgrades.md) tells.
+
+A form cue is one short line that tells you how to do the move, such as "Brace, sit down between your hips, knees over toes". It is checked against the references in [Training guidelines](training-guidelines.md). Each item also has a level, beginner, intermediate, or advanced, which the templates follow.
+
+Two items need only dumbbells and the floor, DB Floor Press and DB Bent-Over Row, so the Home 101 template has a chest press and a row with no bench.
 
 You cannot edit a built-in item, because the next start would write over your change. So you make a custom item instead.
 
 ## Categories by body part
 
 Each strength item has one category: Chest, Back, Shoulders, Biceps, Triceps, Legs, Core, or Full Body. When you add an exercise to a routine, the library opens as a sheet with a search field and a chip for each category. The search matches the name, the muscles, and the category.
+
+## Similar exercises
+
+During a session you can swap an exercise for a similar one. Similar means the same category and the same kind of lift: compound, isolation, dynamic, or a hold. The list runs from beginner to advanced, then by name. So a swap of Leg Press offers Goblet Squat before Squat, and never Leg Curl, which is an isolation move. A better match would need the muscles of each item as data; that is in the backlog.
 
 ## Custom items
 

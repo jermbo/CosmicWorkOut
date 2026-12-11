@@ -9,14 +9,16 @@
 		label: string;
 		detail?: string;
 		preview?: Snippet;
+		onclick?: () => void;
 	};
 
-	let { href, label, detail, preview }: Props = $props();
+	let { href, label, detail, preview, onclick }: Props = $props();
 </script>
 
 <a
 	href={resolveHref(href)}
 	class="settings-row"
+	{onclick}
 >
 	<span class="settings-row__label">{label}</span>
 	<span class="settings-row__trailing">

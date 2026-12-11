@@ -32,6 +32,10 @@ Beside the title sits the [Mascot](mascot.md), a pixel star. Under the title is 
 
 A card shows only while its tracker is on. Each card is a door: tap it, and the screen of that tracker opens for the same date. Each card has the colour of its part, from the [design system](design-system.md).
 
+## The backup reminder
+
+Above the cards, a card can ask you to back up: "Your records are only on this phone. Last backup: 23 days ago." with **Back up now** and **Later**. It is not a tracker card, so it has no place in your order. The [data and backup](data-and-backup.md#the-backup-reminder) page tells when it shows.
+
 ## Your order, not a fixed one
 
 One person starts the day with habits; a second person starts with the workout. So you set the order of the cards, by drag or by arrows, in Personalization. The app stores the order as a list. When it reads the list, it drops an unknown card and adds a card that the list does not name, at the end. So a new card appears for every person after an update, and an old or damaged list never hides a card.

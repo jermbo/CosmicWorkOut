@@ -17,7 +17,7 @@ A restore is the one action that the user cannot undo: it replaces everything. I
 
 ## Export
 
-Export reads each IndexedDB store and the localStorage keys that a backup carries. It puts them in one JSON object with a version number and the time, and gives you the file. A few months of history is about 1 MB.
+Export reads each IndexedDB store and the localStorage keys that a backup carries. It puts them in one JSON object with a version number and the time, and gives you the file. A few months of history is about 1 MB. When the file is shared or downloaded, the app writes the time to `cwout:lastFileBackupAt` for the [backup reminder](data-and-backup.md#the-backup-reminder). A share sheet that you close records nothing.
 
 ## Restore, step by step
 
@@ -48,7 +48,7 @@ The staging step proves that every record can be stored — the right shape, not
 
 ## Old backups
 
-A backup from an older version restores, with three rules. A store that the backup does not have ends up empty, and step 2 warns of it. Baselines of the oldest shape are skipped. A backup with no list of activity types gets one built from its activities, by the rules of the [schema upgrade](schema-upgrades.md), with no warning, since nothing is lost.
+A backup from an older version restores, with three rules. A store that the backup does not have ends up empty, and step 2 warns of it. Baselines of the oldest shape are skipped. A backup with no list of activity types gets one built from its activities, by the rules of the [schema upgrade](schema-upgrades.md), with no warning, since nothing is lost. A file from before Year audit has no kept audits, so the restore leaves none on the device, and the warning names them. It does not fail.
 
 ### Example
 

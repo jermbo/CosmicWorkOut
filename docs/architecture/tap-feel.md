@@ -25,14 +25,14 @@ The motion is mechanical: fast in, a hard stop, a small overshoot, like a part t
 
 One short list of named moments drives both the buzz and the sound. So a tap feels and sounds the same in every screen.
 
-| Kind      | When                                               | Buzz pattern (ms)  |
-| --------- | -------------------------------------------------- | ------------------ |
-| `tap`     | A plain press                                      | 10                 |
-| `select`  | You select one of several: a tab, a chip, a toggle | 6                  |
-| `tick`    | One step of a hold to repeat                       | 4                  |
-| `success` | A set is logged; a habit reaches its goal          | 14, pause 40, 22   |
-| `win`     | An exercise is done; the session is done           | 20, 50, 20, 50, 45 |
-| `warn`    | A thing that you must check                        | 30, 60, 30         |
+| Kind      | When                                                           | Buzz pattern (ms)  |
+| --------- | -------------------------------------------------------------- | ------------------ |
+| `tap`     | A plain press                                                  | 10                 |
+| `select`  | You select one of several: a tab, a chip, a toggle             | 6                  |
+| `tick`    | One step of a hold to repeat                                   | 4                  |
+| `success` | A set is logged; a habit reaches its goal; the rest timer ends | 14, pause 40, 22   |
+| `win`     | An exercise is done; the session is done                       | 20, 50, 20, 50, 45 |
+| `warn`    | A thing that you must check                                    | 30, 60, 30         |
 
 The kind of a plain tap comes from the markup: a tab, a radio, or a toggle gives `select`, and anything else gives `tap`. A component can name a different kind, or none.
 

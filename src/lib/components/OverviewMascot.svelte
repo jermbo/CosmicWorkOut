@@ -1,16 +1,21 @@
 <!--
-	The Overview header's Mascot (US-064, US-066, US-067) and streak badges (US-065).
+	The Overview header's Mascot (US-064, US-066, US-067, US-073) and streak badges (US-065).
 	Rendered straight into PageHeader's grid (its `aside`), so the star sits beside the
 	title and the badges take their own row. Nothing here covers or blocks the screen:
-	the speech box ignores taps, and any tap closes it.
+	the speech box ignores taps, and any tap closes it. The one exception is a seasonal
+	nudge (US-073): its bubble and the star are buttons that open Year wrap or Year audit.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { todayIso } from '#lib/date';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import { streakStore, type TrackerStreak } from '#lib/stores/streaks.svelte';
-	import { shouldWelcome, streakLine, welcomeLine } from '#lib/mascot/lines';
+	import { streakLine, welcomeLine } from '#lib/mascot/lines';
+	import { nudgeLine, openAction, type SeasonKind } from '#lib/mascot/season';
+	import { readSeasonFlag } from '#lib/mascot/seasonFlags';
 	import Mascot from './Mascot.svelte';
 	import StreakBadge from './StreakBadge.svelte';
 
@@ -22,6 +27,8 @@
 	const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce');
 
 	let mascot: ReturnType<typeof Mascot> | undefined = $state();
+	/** A seasonal nudge (US-073): its bubble stays, and a tap on it or the star opens the flow. */
+	let nudge = $state<{ kind: SeasonKind; year: number; text: string } | null>(null);
 	let line = $state('');
 	let shown = $state('');
 	let lineId = 0;
@@ -81,6 +88,17 @@
 		say(streakLine(streak), streak.count === 0 ? 'shrug' : 'talk');
 	}
 
+	/** The bubble or the star, during a nudge, opens Year wrap or Year audit (US-073 1b, 2b). */
+	function openNudge(): void {
+		if (!nudge) return;
+		const year = String(nudge.year);
+		void goto(
+			nudge.kind === 'wrap'
+				? resolve('/year/[year]/wrap', { year })
+				: resolve('/year/[year]/audit', { year }),
+		);
+	}
+
 	/** Any tap that is not on a badge closes the line (US-066 1d). */
 	function onDocumentPointerDown(e: PointerEvent): void {
 		if (!line) return;
@@ -89,7 +107,7 @@
 	}
 
 	onMount(() => {
-		// The daily welcome (US-067): first open of the day, Mascot motion on.
+		// What the star does on an open (US-067 daily welcome, US-073 seasonal nudge).
 		const today = todayIso();
 		let last: string | null = null;
 		try {
@@ -97,13 +115,27 @@
 		} catch {
 			/* storage blocked: welcome anyway */
 		}
-		if (prefsStore.mascotMotion && shouldWelcome(last, today)) {
+		const open = openAction({
+			today,
+			lastWelcome: last,
+			wrapOpened: readSeasonFlag('wrap'),
+			auditOpened: readSeasonFlag('audit'),
+			motion: prefsStore.mascotMotion,
+		});
+		if (open.advanceWelcome) {
 			try {
 				localStorage.setItem(WELCOME_KEY, today);
 			} catch {
 				/* ignore */
 			}
+		}
+		if (open.action === 'morning') {
 			say(welcomeLine(streakStore.longest), 'wave');
+		} else if (open.action === 'wrapNudge' || open.action === 'auditNudge') {
+			const kind: SeasonKind = open.action === 'wrapNudge' ? 'wrap' : 'audit';
+			nudge = { kind, year: open.year, text: nudgeLine(kind, open.year) };
+			// Motion off or reduced motion: the bubble and the still star, no dance.
+			if (prefsStore.mascotMotion) void mascot?.play(kind === 'wrap' ? 'wrapDance' : 'auditMarch');
 		}
 
 		// Keep "today" in the counts right when the app stays open past midnight.
@@ -132,11 +164,30 @@
 			<span class="ov-star__typed">{shown}</span>
 		</p>
 	{/if}
-	<Mascot
-		bind:this={mascot}
-		scale={3}
-		idle
-	/>
+	{#if nudge && !line}
+		<button
+			type="button"
+			class="ov-star__speech ov-star__speech--nudge"
+			onclick={openNudge}
+		>
+			{nudge.text}
+		</button>
+	{/if}
+	<!-- One element either way, so the star keeps playing when a nudge starts. -->
+	<!-- svelte-ignore a11y_no_static_element_interactions (a button whenever it has a handler) -->
+	<svelte:element
+		this={nudge ? 'button' : 'span'}
+		class="ov-star__tap"
+		type={nudge ? 'button' : undefined}
+		aria-label={nudge ? (nudge.kind === 'wrap' ? 'Open Year wrap' : 'Open Year audit') : undefined}
+		onclick={nudge ? openNudge : undefined}
+	>
+		<Mascot
+			bind:this={mascot}
+			scale={3}
+			idle
+		/>
+	</svelte:element>
 </div>
 
 {#if streakStore.visible.length > 0}
@@ -196,6 +247,31 @@
 			background: var(--color-paper);
 			clip-path: polygon(0 0, 100% 50%, 0 100%);
 		}
+	}
+
+	/* A seasonal nudge: louder than a line, and a button. It stays until you tap it. */
+	.ov-star__speech--nudge {
+		display: block;
+		text-align: start;
+		cursor: pointer;
+		pointer-events: auto;
+		background: var(--field-health);
+		color: var(--color-ink);
+	}
+
+	.ov-star__speech--nudge::after {
+		background: var(--field-health);
+	}
+
+	.ov-star__tap {
+		display: flex;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	button.ov-star__tap {
+		cursor: pointer;
 	}
 
 	/* The full line holds the box's size, so it does not grow as the letters type in. */

@@ -22,6 +22,7 @@
 		Z_COLOR,
 		Z_FRAME,
 		framePixels,
+		propPixels,
 		pickIdleBit,
 		PALETTE,
 		type ActionName,
@@ -46,6 +47,8 @@
 	let frame = $state<Frame>(STANDING);
 	let busy = $state(false);
 	let pixels = $derived(framePixels(frame, flip !== (frame.turn ?? false)));
+	/** Gym kit behind and in front of the star, for the rest screen's workouts. */
+	let kit = $derived(propPixels(frame, flip !== (frame.turn ?? false)));
 	/** Left after an exit, and before the first action of an offstage star. */
 	// svelte-ignore state_referenced_locally
 	let away = $state(offstage);
@@ -168,6 +171,7 @@
 			frame = f;
 			if (f.spark) burst();
 			if (f.dust) kick(f);
+			if (f.zz) floatZ();
 			await wait(f.t);
 		}
 		if (mine !== run) return;
@@ -290,6 +294,15 @@
 	>
 		{#if shown}
 			<g transform="translate({dx} {frame.y ?? 0})">
+				{#each kit.back as [x, y, fill], i (i)}
+					<rect
+						{x}
+						{y}
+						width="1.02"
+						height="1.02"
+						{fill}
+					/>
+				{/each}
 				{#each pixels as [x, y, c], i (i)}
 					<rect
 						{x}
@@ -297,6 +310,15 @@
 						width="1.02"
 						height="1.02"
 						fill={PALETTE[c]}
+					/>
+				{/each}
+				{#each kit.front as [x, y, fill], i (i)}
+					<rect
+						{x}
+						{y}
+						width="1.02"
+						height="1.02"
+						{fill}
 					/>
 				{/each}
 			</g>

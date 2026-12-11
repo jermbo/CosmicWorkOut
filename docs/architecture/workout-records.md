@@ -64,7 +64,7 @@ Only completed sets go into a session. A set that you did not log is not stored.
 
 ## Session in progress and last weight
 
-The session in progress has the same items, but each set also has its target reps and a `completed` flag. It lives in localStorage, not IndexedDB. The last weight of an item is one row: `itemId`, `weight`, `reps`.
+The session in progress has the same items, but each set also has its target reps and a `completed` flag. It lives in localStorage, not IndexedDB. An optional `swaps` lists each swap of the session as `fromItemId` and `toItemId`, the planned exercise and the one done in its place; a swap of a swap keeps the planned one, and a swap back removes the entry. An optional `focusItemId` names the focus lift of a goal plan. Each item may carry a `suggestion`, the weight and reps of an overload suggestion. An optional `restEndsAt` holds the time at which the rest timer ends, as an ISO time, and `restSeconds` its full length with any added time, for the bar that drains; both are gone when no timer runs. The last weight of an item is one row: `itemId`, `weight`, `reps`.
 
 ## Goal
 

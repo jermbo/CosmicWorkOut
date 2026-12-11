@@ -50,7 +50,7 @@ For each dated store, the receiver deletes its records with `date` in `[from, to
 - Sending an overlapping window twice gives the same result, so a window that starts too early is harmless.
 - One session per program per day still holds: the receiver's sessions in the window are cleared before the sender's go in.
 
-**Definitions** — user-made `items` and `programs` (`isBuiltIn: false`), `habits`, `goalPlans`, `baselines` — are few and small, so all of them go every time. The receiver **upserts by `id` and never deletes** one, because its records outside the window may still point at it. A definition deleted on the sender stays on the receiver until the next Everything transfer.
+**Upsert stores** (listed as `UPSERT_STORES` in `src/lib/db/backupPayload.ts`) — user-made `items` and `programs` (`isBuiltIn: false`), `activityTypes`, `habits`, `goalPlans`, `baselines`, `itemLastUsed`, and kept `yearAudits` — are few and small, so all of them go every time. The receiver **upserts and never deletes** from these stores, because records outside the window may still point at them. Rows use each store's normal key (`id`, `itemId`, or calendar `year` for a kept Year audit). A row removed on the sender stays on the receiver until the next Everything transfer.
 
 **Not sent:** built-in items and programs (`initDB()` rewrites them on every boot) and `activeSession` (crash-recovery state never leaves the device).
 
@@ -58,7 +58,6 @@ For each dated store, the receiver deletes its records with `date` in `[from, to
 
 | Data                     | Recent behavior                                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `itemLastUsed`           | Upsert the sender's — it drives next-workout prefill                                                          |
 | `cwout:activeProgramIds` | Take the sender's                                                                                             |
 | `cwout:lastActivityType` | Take the sender's                                                                                             |
 | `cwout:prefs`            | Receiver keeps its own (density, haptics, sound are per-device); Everything restores them like a file restore |

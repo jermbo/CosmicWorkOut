@@ -10,6 +10,8 @@
 	import BottomSheet from './BottomSheet.svelte';
 	import CountUp from './CountUp.svelte';
 	import Mascot from './Mascot.svelte';
+	import { programStore } from '#lib/stores/program.svelte';
+	import { formatRecordSet } from '#lib/training/records';
 
 	function handleBackToToday() {
 		sessionStore.dismissComplete();
@@ -22,6 +24,19 @@
 	/** The session in which the focus lift is logged at the goal weight × reps (US-068 2). */
 	let goalReached = $derived(
 		session ? planGoalReached(session, goalPlanStore.planForProgram(session.programId)) : false,
+	);
+
+	/** New bests of this session, one line for each exercise (US-053). */
+	let newBests = $derived(
+		session
+			? programStore.personalRecords
+					.filter((r) => r.sessionId === session.id)
+					.map((r) => ({
+						itemId: r.itemId,
+						name: programStore.getItemById(r.itemId)?.name ?? 'Exercise',
+						set: formatRecordSet(r.set, r.repsOnly, prefsStore.weightUnit),
+					}))
+			: [],
 	);
 
 	const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce');
@@ -171,6 +186,25 @@
 					</div>
 				{/if}
 			</div>
+		{/if}
+
+		{#if newBests.length > 0}
+			<section
+				class="session-complete__bests"
+				aria-labelledby="bests-title"
+			>
+				<h3
+					class="session-complete__bests-title"
+					id="bests-title"
+				>
+					New bests
+				</h3>
+				<ul class="session-complete__bests-list">
+					{#each newBests as best (best.itemId)}
+						<li>{best.name} — {best.set}</li>
+					{/each}
+				</ul>
+			</section>
 		{/if}
 
 		<div class="session-complete__actions">
@@ -368,6 +402,31 @@
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--color-text-secondary);
+	}
+
+	.session-complete__bests {
+		inline-size: min(100%, 360px);
+		margin-inline: auto;
+		margin-block-end: var(--space-4);
+		padding: var(--space-3);
+		border: var(--rule) solid var(--field-train);
+	}
+
+	.session-complete__bests-title {
+		margin-block-end: var(--space-2);
+		font-family: var(--font-display);
+		font-size: 0.875rem;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.session-complete__bests-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.6;
 	}
 
 	.session-complete__actions {

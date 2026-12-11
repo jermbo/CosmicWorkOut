@@ -11,6 +11,7 @@ import type {
 	Baseline,
 	BaselineLog,
 } from './types';
+import type { YearAudit } from '../year/audit.ts';
 import type { GoalPlan } from '#lib/goalPlans/types';
 import { isLegacyBaseline } from '../baselines/logic.ts';
 import { assignTypeIds, starterTypes } from '../activityTypes.ts';
@@ -43,9 +44,14 @@ export const DEVICE_ONLY_KEYS = [
 	'cwout:habitDay', // vestigial; rewritten on load
 	'cwout:activeProgramId', // legacy single active program, replaced by activeProgramIds
 	'cwout:lastQrBackupAt', // when this device last sent a QR backup
+	'cwout:lastFileBackupAt', // when this device last exported a backup file (US-080)
+	'cwout:backupReminderSnoozedUntil', // the backup reminder stays hidden through this date (US-080)
 	'cwout:qrSendOptions', // this device's QR density and speed
 	'cwout:qrReceived', // sessionStorage flag for one toast after reload
 	'cwout:lastWelcome', // the date the Mascot last welcomed you on this device (US-067)
+	'cwout:wrapOpened', // the year whose Year wrap you opened in its December nudge window (US-073)
+	'cwout:auditOpened', // the year whose Year audit you opened in its January nudge window (US-073)
+	'cwout:trainingNoteSeen', // this device has shown the "Before you start" training note
 ] as const;
 
 export interface BackupDb {
@@ -65,6 +71,8 @@ export interface BackupDb {
 	baselines?: Baseline[];
 	/** Absent in pre-v1.9.0 backups. */
 	baselineLogs?: BaselineLog[];
+	/** Kept Year audits, one per calendar year. Absent in pre-v1.14.0 backups. */
+	yearAudits?: YearAudit[];
 }
 
 /**
@@ -96,6 +104,7 @@ export const DB_STORES: (keyof BackupDb)[] = [
 	'goalPlans',
 	'baselines',
 	'baselineLogs',
+	'yearAudits',
 ];
 
 export const STORE_KEY_PATH: Record<keyof BackupDb, string> = {
@@ -111,6 +120,7 @@ export const STORE_KEY_PATH: Record<keyof BackupDb, string> = {
 	goalPlans: 'id',
 	baselines: 'id',
 	baselineLogs: 'id',
+	yearAudits: 'year',
 };
 
 export type StoreCounts = Record<keyof BackupDb, number>;
@@ -243,6 +253,7 @@ export const STORE_LABELS: Record<keyof BackupDb, string> = {
 	goalPlans: 'plan goals',
 	baselines: 'baselines',
 	baselineLogs: 'baseline entries',
+	yearAudits: 'kept Year audits',
 };
 
 /**
@@ -315,6 +326,7 @@ export const UPSERT_STORES = [
 	'goalPlans',
 	'baselines',
 	'itemLastUsed',
+	'yearAudits',
 ] as const satisfies readonly (keyof BackupDb)[];
 
 /** localStorage keys a window backup applies. Prefs stay per-device. */

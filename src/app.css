@@ -259,6 +259,12 @@ a {
 	align-items: center;
 }
 
+/* Year wrap fills the phone; no bottom nav padding. */
+.app__main--immersive {
+	padding-block-end: 0;
+	overflow-y: hidden;
+}
+
 /* ============================================================
    Page layout — centered content column
    ============================================================ */

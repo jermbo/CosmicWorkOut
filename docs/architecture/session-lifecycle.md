@@ -34,11 +34,11 @@ You tap **Start** on today's routine. The session opens as an overlay, and the a
 
 ## While you train
 
-Each set that you log is saved at once, so the stored copy always matches the screen. The [set logging](set-logging.md) page tells what one set writes.
+Each set that you log is saved at once, so the stored copy always matches the screen. The copy also holds the end time of the rest timer, so the timer is right after a reload. The [set logging](set-logging.md) page tells what one set writes.
 
 ## Finish
 
-The footer button says **Finish session** when every set is done, and **Finish early · 9/12 sets** when some are not. It asks no question. The app stores only the completed sets, with the duration, the total sets, and the volume — the sum of weight × reps. Then it removes the copy in progress and shows the result screen. On it, five bars sweep the screen, and then the [Mascot](mascot.md) dances once above the totals, while the totals and the button stay usable. With Mascot motion off or reduced motion, a check mark shows in place of the star.
+The footer button says **Finish session** when every set is done, and **Finish early · 9/12 sets** when some are not. **Finish session** asks no question about sets. After any finish question, each swap of the session asks once: "Use Leg Press → Goblet Squat for the rest of the plan?", with **Rest of the plan** and **This session only**. **Rest of the plan** changes your copy of the plan from the week of this session on; earlier weeks keep what was done, and a template never changes. **This session only** leaves the plan as it was. **Finish early** asks first, because one stray tap would drop the open sets: "Finish with 9 of 12 sets? The 3 open sets will not be saved.", with **Finish** and **Keep going**. With no set logged, it asks "Nothing is logged. End without saving?", and **End** does what the back arrow does. Save changes, when you edit a saved session, asks nothing. The app stores only the completed sets, with the duration, the total sets, and the volume — the sum of weight × reps. Then it removes the copy in progress and shows the result screen. On it, five bars sweep the screen, and then the [Mascot](mascot.md) dances once above the totals, while the totals and the button stay usable. Under the totals, **New bests** lists each exercise that set a personal record in this session, with its best set, such as "Bench Press — 135 lb × 6". With no best, the section does not show. The [Insights](insights.md) page tells the rule for a best. With Mascot motion off or reduced motion, a check mark shows in place of the star.
 
 ## End without saving
 

@@ -11,6 +11,7 @@ import type {
 	Baseline,
 	BaselineLog,
 } from './types';
+import type { YearAudit } from '#lib/year/audit';
 import type { GoalPlan } from '#lib/goalPlans/types';
 import { builtInItems, builtInPrograms, builtInHabits } from './seed';
 import { generateDebugSeedData } from './debugSeed';
@@ -25,7 +26,7 @@ function reportWriteError(error: unknown): void {
 }
 
 const DB_NAME = 'cosmic-workout';
-const DB_VERSION = 12;
+const DB_VERSION = 13;
 
 /** Every IndexedDB object store — keep in sync with onupgradeneeded. */
 export const ALL_STORE_NAMES = [
@@ -41,6 +42,7 @@ export const ALL_STORE_NAMES = [
 	'goalPlans',
 	'baselines',
 	'baselineLogs',
+	'yearAudits',
 ] as const;
 
 let dbInstance: IDBDatabase | null = null;
@@ -107,6 +109,10 @@ function openDB(): Promise<IDBDatabase> {
 			const blStore = ensureStore('baselineLogs', { keyPath: 'id' });
 			ensureIndex(blStore, 'by_date', 'date');
 			ensureIndex(blStore, 'by_baseline', 'baselineId');
+
+			// v13 (v1.14.0, US-071): kept Year audits, one per calendar year. The year is
+			// the key, so Keep this on the same year overwrites its record.
+			ensureStore('yearAudits', { keyPath: 'year' });
 
 			// v11 (v1.10.0): Baselines were reshaped — 1 to n typed metrics, no direction.
 			// v1.9.0 baseline data was test-only, so it is dropped rather than converted.
@@ -222,6 +228,38 @@ export async function countRecords(storeName: string): Promise<number> {
 		const request = tx.objectStore(storeName).count();
 		request.onsuccess = () => resolve(request.result);
 		request.onerror = () => reject(request.error);
+	});
+}
+
+/** The stores whose records you log, each with a `by_date` index (backup reminder, US-080). */
+export const DATED_RECORD_STORES = [
+	'sessions',
+	'activities',
+	'habitLogs',
+	'healthReadings',
+	'baselineLogs',
+] as const;
+
+/** The oldest and newest logging date across the dated stores, read from the ends of each index. */
+export async function recordDateSpan(): Promise<{ first: string | null; newest: string | null }> {
+	const db = await openDB();
+	return new Promise((resolve, reject) => {
+		const tx = db.transaction([...DATED_RECORD_STORES], 'readonly');
+		let first: string | null = null;
+		let newest: string | null = null;
+		for (const name of DATED_RECORD_STORES) {
+			const index = tx.objectStore(name).index('by_date');
+			index.openKeyCursor(null, 'next').onsuccess = (e) => {
+				const key = (e.target as IDBRequest<IDBCursor | null>).result?.key;
+				if (typeof key === 'string' && (first === null || key < first)) first = key;
+			};
+			index.openKeyCursor(null, 'prev').onsuccess = (e) => {
+				const key = (e.target as IDBRequest<IDBCursor | null>).result?.key;
+				if (typeof key === 'string' && (newest === null || key > newest)) newest = key;
+			};
+		}
+		tx.oncomplete = () => resolve({ first, newest });
+		tx.onerror = () => reject(tx.error);
 	});
 }
 
@@ -475,6 +513,12 @@ export async function clearBaselinesData(): Promise<void> {
 	location.reload();
 }
 
+/** Kept Year audits only (US-072). Habits, baselines, plans, and logs stay. */
+export async function clearYearAudits(): Promise<void> {
+	await clearStores(['yearAudits']);
+	location.reload();
+}
+
 export async function clearGoalPlansData(): Promise<void> {
 	const plans = await getAll<{ programId: string }>('goalPlans');
 	const programIds = plans.map((p) => p.programId);
@@ -658,5 +702,10 @@ export const db = {
 		getAll: () => getAll<BaselineLog>('baselineLogs'),
 		put: (log: BaselineLog) => putRecord('baselineLogs', log),
 		remove: (id: string) => removeRecord('baselineLogs', id),
+	},
+
+	yearAudits: {
+		getAll: () => getAll<YearAudit>('yearAudits'),
+		put: (audit: YearAudit) => putRecord('yearAudits', audit),
 	},
 };
