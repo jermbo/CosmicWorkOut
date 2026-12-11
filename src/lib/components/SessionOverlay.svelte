@@ -319,6 +319,15 @@
 
 	let restEndsAt = $derived(sessionStore.active?.restEndsAt ?? null);
 
+	/** What comes after the rest, such as "DB Floor Press · Set 1". */
+	let nextUp = $derived.by(() => {
+		const ai = activeItems[currentIndex];
+		if (!ai) return null;
+		const name = programStore.getItemById(ai.itemId)?.name ?? 'Next exercise';
+		const setNumber = ai.sets.findIndex((s) => !s.completed) + 1;
+		return `${name} · Set ${setNumber}`;
+	});
+
 	function handleSetTap(exerciseIndex: number, setIndex: number) {
 		const activeExercise = sessionStore.activeItems[exerciseIndex];
 		const set = activeExercise?.sets[setIndex];
@@ -451,77 +460,78 @@
 			</div>
 		</header>
 
-		<div
-			class="session-overlay__exercises"
-			bind:this={listEl}
-		>
-			<div
-				class="session-overlay__plate"
-				bind:this={plateEl}
-				aria-hidden="true"
-				hidden
-			></div>
-			{#if sessionStore.active}
-				{#each activeItems as activeExercise, exerciseIndex (activeExercise.itemId)}
-					{@const exercise = programStore.getItemById(activeExercise.itemId)}
-					{#if exercise}
-						<ExerciseCard
-							{activeExercise}
-							{exercise}
-							{exerciseIndex}
-							current={exerciseIndex === liveIndex}
-							warmUp={exerciseIndex === 0 && (exercise.unit === 'lb' || exercise.unit === 'kg')}
-							onSetTap={handleSetTap}
-							onUseSuggestion={(i) => sessionStore.useSuggestion(i)}
-							canSwap={!isEditing && activeExercise.itemId !== sessionStore.active.focusItemId}
-							onSwap={(i) => (swapIndex = i)}
-						/>
-					{/if}
-				{/each}
-			{/if}
-		</div>
-
-		<div class="session-overlay__footer">
+		<!-- The list and the footer. While you rest, the timer covers all of it (US-075). -->
+		<div class="session-overlay__body">
 			{#if restEndsAt}
-				<!-- While you rest, the timer takes the whole footer; Skip brings Finish back. -->
-				{#key restEndsAt}
-					<RestTimer
-						endsAt={restEndsAt}
-						totalSeconds={sessionStore.active?.restSeconds}
-						onAdd={() => sessionStore.extendRest(15)}
-						onSkip={() => sessionStore.clearRest()}
-						onDone={() => sessionStore.clearRest()}
-					/>
-				{/key}
-			{:else}
-			<button
-				class="session-overlay__finish"
-				class:session-overlay__finish--all-done={allDone}
-				onclick={handleFinishTap}
-				disabled={finishing}
-			>
-				{#if isEditing}
-					Save changes
-				{:else if allDone}
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2.5"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<polygon
-							points="14.5 2 18.5 9.5 23 10.9 17.5 16.5 18.8 21.5 14.5 19 10.2 21.5 11.5 16.5 6 10.9 10.5 9.5 14.5 2"
-						/>
-					</svg>
-					Finish session
-				{:else}
-					Finish early · {doneSets}/{totalSets} sets
-				{/if}
-			</button>
+				<RestTimer
+					endsAt={restEndsAt}
+					totalSeconds={sessionStore.active?.restSeconds}
+					{nextUp}
+					onAdd={() => sessionStore.extendRest(15)}
+					onSkip={() => sessionStore.clearRest()}
+					onDone={() => sessionStore.clearRest()}
+				/>
 			{/if}
+
+			<div
+				class="session-overlay__exercises"
+				bind:this={listEl}
+			>
+				<div
+					class="session-overlay__plate"
+					bind:this={plateEl}
+					aria-hidden="true"
+					hidden
+				></div>
+				{#if sessionStore.active}
+					{#each activeItems as activeExercise, exerciseIndex (activeExercise.itemId)}
+						{@const exercise = programStore.getItemById(activeExercise.itemId)}
+						{#if exercise}
+							<ExerciseCard
+								{activeExercise}
+								{exercise}
+								{exerciseIndex}
+								current={exerciseIndex === liveIndex}
+								warmUp={exerciseIndex === 0 && (exercise.unit === 'lb' || exercise.unit === 'kg')}
+								onSetTap={handleSetTap}
+								onUseSuggestion={(i) => sessionStore.useSuggestion(i)}
+								canSwap={!isEditing && activeExercise.itemId !== sessionStore.active.focusItemId}
+								onSwap={(i) => (swapIndex = i)}
+							/>
+						{/if}
+					{/each}
+				{/if}
+			</div>
+
+			<div class="session-overlay__footer">
+				<button
+					class="session-overlay__finish"
+					class:session-overlay__finish--all-done={allDone}
+					onclick={handleFinishTap}
+					disabled={finishing}
+				>
+					{#if isEditing}
+						Save changes
+					{:else if allDone}
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<polygon
+								points="14.5 2 18.5 9.5 23 10.9 17.5 16.5 18.8 21.5 14.5 19 10.2 21.5 11.5 16.5 6 10.9 10.5 9.5 14.5 2"
+							/>
+						</svg>
+						Finish session
+					{:else}
+						Finish early · {doneSets}/{totalSets} sets
+					{/if}
+				</button>
+			</div>
 		</div>
 
 		{#if showFinishConfirm}
@@ -544,7 +554,10 @@
 					onconfirm={handleFinishConfirm}
 					oncancel={() => (showFinishConfirm = false)}
 				>
-					Finish with {doneSets} of {totalSets} sets? The {formatCountWithWord(openSets, 'open set')}
+					Finish with {doneSets} of {totalSets} sets? The {formatCountWithWord(
+						openSets,
+						'open set',
+					)}
 					will not be saved.
 				</ConfirmDialog>
 			{/if}
@@ -724,6 +737,15 @@
 		}
 	}
 
+	/* Holds the list and the footer, so the rest timer can cover both. */
+	.session-overlay__body {
+		position: relative;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		min-block-size: 0;
+	}
+
 	.session-overlay__exercises {
 		position: relative;
 		flex: 1;
@@ -754,8 +776,6 @@
 
 	.session-overlay__footer {
 		flex-shrink: 0;
-		/* Holds its height when the rest timer swaps in for Finish, so the list does not jump. */
-		min-block-size: calc(var(--safe-bottom) + 104px);
 		padding: var(--space-4) calc(var(--space-4) + var(--press-offset))
 			calc(var(--safe-bottom) + var(--space-4)) var(--space-4);
 		border-block-start: var(--rule) solid var(--color-paper);

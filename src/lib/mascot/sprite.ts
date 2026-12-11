@@ -128,6 +128,57 @@ const RUN_B: BodyMap = [
 	'................',
 ];
 
+/**
+ * Lying on a bench, seen from the side: the head point to the left, the pressing arm
+ * straight up, the legs bent down so the feet are flat on the floor.
+ */
+const LIE_HIGH: BodyMap = [
+	'......X.........',
+	'......XX........',
+	'.....XXX........',
+	'.....XXXX.......',
+	'....XXXXXX......',
+	'..XXXXXXXXXXX...',
+	'XXXXXXXXXXXXXX..',
+	'XXXXXXXXXXXXXXX.',
+	'..XXXXXXXXXXXXXX',
+	'.............XXX',
+	'.............XX.',
+	'.............XX.',
+	'.............XX.',
+	'............XXX.',
+	'................',
+];
+
+/** Lying on a bench, the bar down on the chest: the pressing arm folded away. */
+const LIE_LOW: BodyMap = [
+	'................',
+	'................',
+	'................',
+	'................',
+	'.....XXXX.......',
+	...LIE_HIGH.slice(5),
+];
+
+/** The bottom of a deep squat: the whole top half two pixels lower, the feet wide. */
+const SQUAT: BodyMap = [
+	'................',
+	'................',
+	'................',
+	'.......XX.......',
+	'......XXXX......',
+	'......XXXX......',
+	'XXXXXXXXXXXXXXXX',
+	'.XXXXXXXXXXXXXX.',
+	'..XXXXXXXXXXXX..',
+	'..XXXXXXXXXXXX..',
+	'.XXXXXXXXXXXXXX.',
+	'XXXXXX....XXXXXX',
+	'XXXX........XXXX',
+	'XXX..........XXX',
+	'................',
+];
+
 /** The right arm, high and mid; the left is its mirror. */
 const RIGHT_HIGH = ['X.......', 'X......X', 'XX....XX', 'XX...XX.', 'XXXXXX..', 'XXXXXX..'];
 const RIGHT_MID = ['X.......', 'X.......', 'XX......', 'XX....XX', 'XXXXXXX.', 'XXXXXX..'];
@@ -165,6 +216,9 @@ const BODIES = {
 	skid: lean(STAND, -1),
 	swayR: lean(STAND, 1),
 	toeUp: TOE_UP,
+	lieLow: LIE_LOW,
+	lieHigh: LIE_HIGH,
+	squat: SQUAT,
 } satisfies Record<string, BodyMap>;
 
 export type BodyName = keyof typeof BODIES;
@@ -320,6 +374,9 @@ export type FaceName = keyof typeof FACES;
 /** Where each body's face sits, in whole pixels. */
 const FACE_AT: Partial<Record<BodyName, readonly [number, number]>> = {
 	crouch: [0, 2],
+	lieLow: [-1, 0],
+	lieHigh: [-1, 0],
+	squat: [0, 2],
 	cheerL: [-1, 0],
 	cheerR: [1, 0],
 	runA: [1, 0],
@@ -327,6 +384,97 @@ const FACE_AT: Partial<Record<BodyName, readonly [number, number]>> = {
 	skid: [-1, 0],
 	swayR: [1, 0],
 };
+
+/**
+ * Props (US-075 rest screen): gym kit the star works out with, drawn as small pixel
+ * maps in their own colours. Like the star, a prop is never rotated: a bottle at a
+ * slant is its own drawing. `.` is empty.
+ */
+const PROPS = {
+	/** A short barbell, pressed from the bench. */
+	benchBar: ['II........II', 'IIGGGGGGGGII', 'II........II'],
+	/** A barbell seen from the front, for the back squat: plates at both ends. */
+	barbell: [
+		'LI..................IL',
+		'II..................II',
+		'IIGGGGGGGGGGGGGGGGGGII',
+		'II..................II',
+		'II..................II',
+	],
+	/** A flat bench, side on. */
+	bench: [
+		'PPPPPPPPPPPPP',
+		'FFFFFFFFFFFFF',
+		'.FF.......FF.',
+		'.FF.......FF.',
+		'.FF.......FF.',
+		'.FF.......FF.',
+	],
+	/** A dumbbell held upright, the handle in the fist. */
+	dumbbell: ['III', '.G.', '.G.', 'III'],
+	/** Speed lines behind a sprint. */
+	speed: ['LLLL', '....', '.LLL', '....', 'LLLL'],
+	/** A drop of sweat. */
+	sweat: ['.L', 'LL', 'LL'],
+	/** A water bottle standing up. */
+	bottle: ['.L.', 'LLL', 'OOO', 'OLO', 'OOO', 'OOO'],
+	/** The bottle at the mouth, tipped up. */
+	bottleSip: ['.....OO', '..OOOOO', 'LLOOO..'],
+	/** A towel hanging from a hand. */
+	towel: ['TTT', 'TTT', 'RRR', 'TTT', 'TTT', '.T.'],
+	/** A towel held across the eyes in both hands. */
+	towelWipe: ['TTTTTTTTTT', 'RRRRRRRRRR'],
+	/** A towel over the shoulders, the ends hanging down. */
+	towelNeck: ['TTTTTTTTTTTT', 'TT........TT', 'RR........RR', 'TT........TT', 'TT........TT'],
+} satisfies Record<string, readonly string[]>;
+
+export type PropName = keyof typeof PROPS;
+
+/** A prop in a frame, at whole star pixels; it moves with the star's offset. */
+export type PropAt = {
+	p: PropName;
+	x: number;
+	y: number;
+	/** Drawn over the star, as a held weight is; otherwise behind it, as a bench is. */
+	front?: boolean;
+};
+
+/** The props' colours: iron, steel grey, light, bench pad and frame, bottle orange, towel and its stripe. */
+export const PROP_PALETTE = {
+	I: '#1f222b',
+	G: '#8a93a3',
+	L: '#f4f6f9',
+	P: 'oklch(0.45 0.13 25)',
+	F: '#3a3f4b',
+	O: 'oklch(0.72 0.17 55)',
+	T: '#fbfaf5',
+	R: 'oklch(0.6 0.2 25)',
+} as const;
+
+type PropColor = keyof typeof PROP_PALETTE;
+export type PropPixel = readonly [x: number, y: number, fill: string];
+
+/**
+ * The pixels of a frame's props, behind the star and in front of it. Mirrored with the
+ * star when it faces left.
+ */
+export function propPixels(frame: Frame, flip = false): { back: PropPixel[]; front: PropPixel[] } {
+	const back: PropPixel[] = [];
+	const front: PropPixel[] = [];
+	for (const prop of frame.props ?? []) {
+		const rows = PROPS[prop.p];
+		const w = rows[0].length;
+		const ox = flip ? BODY_W - prop.x - w : prop.x;
+		const out = prop.front ? front : back;
+		rows.forEach((row, y) => {
+			for (let x = 0; x < w; x++) {
+				const c = (flip ? row[w - 1 - x] : row[x]) as PropColor | '.';
+				if (c !== '.') out.push([ox + x, prop.y + y, PROP_PALETTE[c]]);
+			}
+		});
+	}
+	return { back, front };
+}
 
 /**
  * The colours. X: star yellow, the `--field-health` token. H: light from the top
@@ -363,6 +511,10 @@ export type Frame = {
 	dust?: boolean | 'both';
 	/** Face the other way from the component, for a frame that runs back. */
 	turn?: boolean;
+	/** Gym kit in this frame (the rest screen's workouts). */
+	props?: readonly PropAt[];
+	/** A sleepy Z floats up on this frame. */
+	zz?: boolean;
 };
 
 export const STANDING: Frame = { b: 'stand', f: 'open', t: 0 };
@@ -394,6 +546,8 @@ export function framePixels(frame: Frame, flip = false): Pixel[] {
 	if (!frame.back) {
 		const [dx, dy] = FACE_AT[frame.b] ?? [0, 0];
 		for (const [x, y, c] of FACES[frame.f ?? 'open']) {
+			// A blush that falls off a narrow pose's edge is left out, not drawn in the air.
+			if (c === 'C' && !at(flip ? w - 1 - (x + dx) : x + dx, y + dy)) continue;
 			out.push([flip ? w - 1 - (x + dx) : x + dx, y + dy, c]);
 		}
 	}
@@ -414,6 +568,13 @@ export const ENTRANCES = ['runIn', 'hopIn', 'peekIn', 'dashIn', 'dropIn'] as con
 /** The moves that take it away again. Each ends out of sight. */
 export const EXITS = ['jumpOff', 'runOff', 'runBack', 'rocketUp', 'waveBye'] as const;
 
+/** The workouts the star does on the rest screen (US-075), one after another. */
+export const WORKOUT_MOVES = ['benchPress', 'armCurls', 'sprints', 'backSquats'] as const;
+/** The breaks it takes between them, in turn. */
+export const REST_MOVES = ['waterBreak', 'towelNap'] as const;
+export type WorkoutMove = (typeof WORKOUT_MOVES)[number];
+export type RestMove = (typeof REST_MOVES)[number];
+
 export type EntranceName = (typeof ENTRANCES)[number];
 export type ExitName = (typeof EXITS)[number];
 export type ActionName =
@@ -424,6 +585,8 @@ export type ActionName =
 	| 'wrapFinale'
 	| 'auditMarch'
 	| 'shrug'
+	| WorkoutMove
+	| RestMove
 	| EntranceName
 	| ExitName;
 
@@ -603,6 +766,150 @@ export function waveBye(): Frame[] {
  * The actions of Phase 1 (decision 17) that play once. Idle and talk are played by the
  * component (IDLE, TALK_FRAMES).
  */
+const at = (p: PropName, x: number, y: number, front = true): PropAt => ({ p, x, y, front });
+
+/** Onto the bench, five presses (the last a grind), the bar racked, and up again. */
+function benchPress(): Frame[] {
+	const bench = at('bench', 0, 8, false);
+	const bar = (y: number) => [bench, at('benchBar', 1, y)];
+	const press = (t: number, strain = false): Frame[] => [
+		{ b: 'lieLow', f: 'squint', props: bar(2), t },
+		{ b: 'lieHigh', f: 'squint', props: bar(0), t: strain ? 600 : 120 },
+		{
+			b: 'lieHigh',
+			f: strain ? 'squint' : 'open',
+			props: strain ? [...bar(-2), at('sweat', 13, 2)] : bar(-2),
+			t: 380,
+			spark: strain,
+		},
+	];
+	return [
+		{ b: 'stand', f: 'lookL', props: [bench], t: 400 },
+		{ b: 'crouch', f: 'squint', props: [bench], t: 180 },
+		{ b: 'lieHigh', f: 'open', props: [bench], t: 350 },
+		{ b: 'lieHigh', f: 'open', props: bar(-2), t: 450 },
+		...rep(4, press(450)),
+		...press(600, true),
+		{ b: 'lieHigh', f: 'blink', props: bar(-2), t: 300 },
+		{ b: 'lieHigh', f: 'open', props: [bench], t: 500 },
+		{ b: 'crouch', f: 'happy', props: [bench], t: 180 },
+		{ b: 'stand', f: 'happy', props: [bench], t: 600 },
+	];
+}
+
+/** Alternating curls: a dumbbell in each hand, the right curls up, then the left. */
+function armCurls(): Frame[] {
+	/** A dumbbell in the fist at each arm's tip: x from the side, y from the arm's height. */
+	const r = (tip: number) => at('dumbbell', 14, tip - 2);
+	const l = (tip: number) => at('dumbbell', -1, tip - 2);
+	const curl = (side: 'r' | 'l'): Frame[] => {
+		const [mid, high] =
+			side === 'r' ? (['waveMid', 'waveHigh'] as const) : (['leftMid', 'leftHigh'] as const);
+		const up = (tip: number) => (side === 'r' ? [l(4), r(tip)] : [l(tip), r(4)]);
+		return [
+			{ b: mid, f: 'squint', props: up(3), t: 170 },
+			{ b: high, f: 'squint', props: up(1), t: 320 },
+			{ b: mid, f: 'open', props: up(3), t: 150 },
+			{ b: 'stand', f: 'open', props: up(4), t: 180 },
+		];
+	};
+	return [
+		{ b: 'stand', f: 'open', props: [l(4), r(4)], t: 400 },
+		...rep(4, [...curl('r'), ...curl('l')]),
+		{ b: 'stand', f: 'happy', props: [l(4), r(4), at('sweat', 13, 0)], t: 600 },
+	];
+}
+
+/** Into a sprinter's crouch, off the right edge, back across from the left, and again; then a skid and a pant. */
+function sprints(): Frame[] {
+	const fast = (x: number, steps: number[]): Frame[] =>
+		runSteps(x, steps, false, 2).map((f, i) =>
+			i < 2 ? f : { ...f, f: 'squint', props: [at('speed', -6, 4, false)] },
+		);
+	const lap = Array.from({ length: 28 }, () => 5);
+	return [
+		{ b: 'stand', f: 'lookR', t: 350 },
+		{ b: 'crouch', f: 'squint', t: 450 },
+		{ b: 'crouch', f: 'squint', x: -1, t: 350 },
+		...fast(0, [2, 3, 4, ...Array.from({ length: 13 }, () => 5)]),
+		...fast(-70, lap),
+		...fast(-70, [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 3, 2, 1]),
+		...SKID_STOP.slice(0, 3),
+		...rep(3, [
+			{ b: 'stand', f: 'oh', props: [at('sweat', 13, 0)], t: 220 },
+			{ b: 'breathe', f: 'oh', props: [at('sweat', 13, 1)], t: 220 },
+		]),
+		{ b: 'stand', f: 'happy', t: 500 },
+	];
+}
+
+/** A barbell on the back: five deep squats, down slow, up strong; the last one a grind. */
+function backSquats(): Frame[] {
+	const top = [at('barbell', -3, 1, false)];
+	const bottom = [at('barbell', -3, 3, false)];
+	const squat = (t: number, strain = false): Frame[] => [
+		{ b: 'squat', f: 'open', y: -1, props: bottom, t: 140 },
+		{ b: 'squat', f: 'squint', props: strain ? [...bottom, at('sweat', 13, 2)] : bottom, t },
+		{ b: 'squat', f: 'squint', y: -1, props: bottom, t: strain ? 450 : 110 },
+		{ b: 'stand', f: 'open', props: top, t: 320, spark: strain },
+	];
+	return [
+		{ b: 'stand', f: 'open', props: top, t: 450 },
+		...rep(4, squat(480)),
+		...squat(650, true),
+		{ b: 'stand', f: 'happy', props: top, t: 400 },
+		{ b: 'stand', f: 'happy', t: 400 },
+	];
+}
+
+/** Rest: pick the bottle up off the floor, a few long gulps with eyes closed, "ahh", put it back. */
+function waterBreak(): Frame[] {
+	const floor = [at('bottle', 16, 8, false)];
+	const held = [at('bottle', 14, 2)];
+	const sip = [at('bottleSip', 9, 6)];
+	return [
+		{ b: 'stand', f: 'lookR', props: floor, t: 600 },
+		{ b: 'crouch', f: 'lookR', props: floor, t: 250 },
+		{ b: 'stand', f: 'happy', props: held, t: 400 },
+		{ b: 'stand', f: 'oh', props: sip, t: 300 },
+		...rep(4, [
+			{ b: 'stand', f: 'sleep', props: sip, t: 380 },
+			{ b: 'breathe', f: 'sleep', props: sip, t: 380 },
+		]),
+		{ b: 'stand', f: 'oh', props: held, t: 250 },
+		{ b: 'stand', f: 'happy', props: held, t: 800, spark: true },
+		{ b: 'crouch', f: 'happy', props: floor, t: 250 },
+		{ b: 'stand', f: 'happy', props: floor, t: 900 },
+	];
+}
+
+/** Rest: mop the face with a towel, drape it on the shoulders, sit, and nod off until a start wakes it. */
+function towelNap(): Frame[] {
+	const neck = [at('towelNeck', 2, 3)];
+	const wipe = (x: number): Frame => ({
+		b: 'shrug',
+		f: 'oh',
+		props: [at('towelWipe', x, 5)],
+		t: 140,
+	});
+	return [
+		{ b: 'stand', f: 'open', props: [at('towel', 14, 4)], t: 500 },
+		...rep(3, [wipe(2), wipe(4)]),
+		wipe(3),
+		{ b: 'stand', f: 'happy', props: neck, t: 600 },
+		{ b: 'crouch', f: 'meh', props: neck, t: 500 },
+		{ b: 'crouch', f: 'blink', props: neck, t: 400 },
+		...rep(3, [
+			{ b: 'crouch', f: 'sleep', props: neck, t: 900, zz: true },
+			{ b: 'crouch', f: 'sleep', props: neck, y: 1, t: 900 },
+		]),
+		{ b: 'crouch', f: 'oh', props: neck, t: 220 },
+		{ b: 'stand', f: 'oh', y: -3, props: neck, t: 120 },
+		{ b: 'stand', f: 'oh', props: neck, t: 200 },
+		{ b: 'stand', f: 'happy', props: neck, t: 900 },
+	];
+}
+
 export const ACTIONS: Record<ActionName, Frame[]> = {
 	wave: [
 		{ b: 'stand', t: 120 },
@@ -744,6 +1051,12 @@ export const ACTIONS: Record<ActionName, Frame[]> = {
 	runBack: runBack(),
 	rocketUp: rocketUp(),
 	waveBye: waveBye(),
+	benchPress: benchPress(),
+	armCurls: armCurls(),
+	sprints: sprints(),
+	backSquats: backSquats(),
+	waterBreak: waterBreak(),
+	towelNap: towelNap(),
 	shrug: [
 		{ b: 'stand', f: 'lookL', t: 300 },
 		{ b: 'shrug', f: 'meh', t: 120 },

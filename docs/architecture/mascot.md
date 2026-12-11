@@ -17,23 +17,27 @@ The app records well, but nothing in it used to be glad that you came back. The 
 
 ## Drawn frames only
 
-Each pose and each face is a pixel map in `src/lib/mascot/sprite.ts`, drawn as SVG with square pixels. It moves only by changing frames and by whole pixels of its grid; it is never rotated, stretched, or slid by a tween. `npm run icons` draws the icons from the same maps. **Settings › Personalization › Mascot gallery** loops every action with the same component.
+Each pose and each face is a pixel map in `src/lib/mascot/sprite.ts`, drawn as SVG with square pixels. It moves only by changing frames and by whole pixels of its grid; it is never rotated, stretched, or slid by a tween. `npm run icons` draws the icons from the same maps.
+
+**Props** (the rest timer's workouts) are drawn the same way: small pixel maps in their own colours — a barbell, a bench, dumbbells, speed lines, a sweat drop, a water bottle, a towel. A frame lists its props and whether each sits behind the star (the bench) or in front (a held weight); they move with the star and mirror with it. A prop at a slant, such as the bottle at the mouth, is its own drawing, never a rotation. Lying on the bench and the bottom of a squat are their own body maps too. **Settings › Personalization › Mascot gallery** loops every action with the same component.
 
 ## Actions
 
-| Action      | When                                         | Frames                                                   |
-| ----------- | -------------------------------------------- | -------------------------------------------------------- |
-| Idle        | Always, in the Overview header               | A slow breath, and a bit of personality every 3 to 7 s   |
-| Wave        | The first open of each day                   | An arm up and down, three times                          |
-| Talk        | A line types in, after a badge tap           | The mouth opens and closes                               |
-| Shrug       | A badge at 0                                 | Both arms up                                             |
-| Happy hop   | A habit reaches its daily goal               | Crouch, jump, land                                       |
-| Dance       | A session is done, or a plan goal is reached | Jumps, a turn, sways, sparkles                           |
-| Wrap dance  | December, until you open Year wrap           | Arms overhead in turn, side steps, a spin, a bow         |
-| Wrap finale | Last slide of Year wrap                      | Triple leap with sparks, a spin, confetti sway, big hold |
-| Audit march | January, until you open Year audit           | A march in place, a look up, a salute, a leap            |
-| Ways in     | Before a hop or a dance                      | Run in, hop in, peek in, dash in, drop in from the sky   |
-| Ways out    | After the habit hop                          | Jump off, run off, run back, blast off, wave bye and hop |
+| Action      | When                                         | Frames                                                     |
+| ----------- | -------------------------------------------- | ---------------------------------------------------------- |
+| Idle        | Always, in the Overview header               | A slow breath, and a bit of personality every 3 to 7 s     |
+| Wave        | The first open of each day                   | An arm up and down, three times                            |
+| Talk        | A line types in, after a badge tap           | The mouth opens and closes                                 |
+| Shrug       | A badge at 0                                 | Both arms up                                               |
+| Happy hop   | A habit reaches its daily goal               | Crouch, jump, land                                         |
+| Dance       | A session is done, or a plan goal is reached | Jumps, a turn, sways, sparkles                             |
+| Wrap dance  | December, until you open Year wrap           | Arms overhead in turn, side steps, a spin, a bow           |
+| Wrap finale | Last slide of Year wrap                      | Triple leap with sparks, a spin, confetti sway, big hold   |
+| Audit march | January, until you open Year audit           | A march in place, a look up, a salute, a leap              |
+| Workout     | While the rest timer runs                    | Bench press, arm curls, sprints, or squats, with gym props |
+| Rest break  | Between two rest-timer workouts, in turn     | A water break, or a towel wipe and a nap with Zs           |
+| Ways in     | Before a hop or a dance                      | Run in, hop in, peek in, dash in, drop in from the sky     |
+| Ways out    | After the habit hop                          | Jump off, run off, run back, blast off, wave bye and hop   |
 
 ## Idle and the celebrations
 
