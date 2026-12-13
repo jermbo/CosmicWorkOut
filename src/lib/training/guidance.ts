@@ -4,8 +4,9 @@
  * docs/architecture/training-guidelines.md.
  */
 import type { ExerciseType } from '../db/types.ts';
+import { STORAGE_KEYS } from '../storageKeys.ts';
 
-export const TRAINING_NOTE_KEY = 'cwout:trainingNoteSeen';
+export const TRAINING_NOTE_KEY = STORAGE_KEYS.trainingNoteSeen;
 
 const WARM_UP_SECONDS = 5 * 60;
 const SECONDS_PER_REP = 3;

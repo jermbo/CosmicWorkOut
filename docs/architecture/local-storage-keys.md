@@ -12,7 +12,7 @@ parent: storage.md
 
 # localStorage keys
 
-The app keeps a few small values in localStorage, because it must read them before the first screen. Each key starts with `cwout:`. This page is the contract for those keys.
+The app keeps a few small values in localStorage, because it must read them before the first screen. Each key starts with `cwout:`. This page is the contract for those keys. The names are defined once, in `src/lib/storageKeys.ts` (`STORAGE_KEYS`); code reads that object and never types a key. A test fails if a `cwout:` name appears anywhere else.
 
 ## The keys
 

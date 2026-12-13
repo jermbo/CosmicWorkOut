@@ -5,10 +5,12 @@
  * docs/architecture/data-and-backup.md.
  */
 
-export const LAST_FILE_BACKUP_KEY = 'cwout:lastFileBackupAt';
-export const REMINDER_SNOOZE_KEY = 'cwout:backupReminderSnoozedUntil';
+import { STORAGE_KEYS } from './storageKeys.ts';
+
+export const LAST_FILE_BACKUP_KEY = STORAGE_KEYS.lastFileBackupAt;
+export const REMINDER_SNOOZE_KEY = STORAGE_KEYS.backupReminderSnoozedUntil;
 /** Written by Send by QR (sendPrefs.ts); read here so both kinds of backup count. */
-const LAST_QR_BACKUP_KEY = 'cwout:lastQrBackupAt';
+const LAST_QR_BACKUP_KEY = STORAGE_KEYS.lastQrBackupAt;
 
 export const REMINDER_GAPS = [7, 14, 30, 60] as const;
 export type ReminderGap = (typeof REMINDER_GAPS)[number];

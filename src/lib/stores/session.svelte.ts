@@ -12,13 +12,14 @@ import type {
 } from '#lib/db/types';
 import { db } from '#lib/db/database';
 import { generateId } from '#lib/utils';
+import { STORAGE_KEYS } from '#lib/storageKeys';
 import { todayIso } from '#lib/date';
 import { effectiveSections } from '#lib/discipline';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { suggestOverload } from '#lib/training/overload';
 import { recordSwap } from '#lib/training/swap';
 
-const ACTIVE_SESSION_KEY = 'cwout:activeSession';
+const ACTIVE_SESSION_KEY = STORAGE_KEYS.activeSession;
 
 /**
  * Optional per-item weekly targets a plan engine (e.g. lift plans)

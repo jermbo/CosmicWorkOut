@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
+import { STORAGE_KEYS } from '../storageKeys.ts';
 import {
 	BACKUP_FORMAT,
 	BACKUP_LOCAL_KEYS,
@@ -38,19 +39,21 @@ test('every IndexedDB store the app creates is backed up', () => {
 	assert.deepEqual([...created].sort(), [...DB_STORES].sort());
 });
 
-test('every cwout: storage key is either backed up or marked device-only', () => {
+test('every storage key is either backed up or marked device-only', () => {
 	const decided = new Set<string>([...BACKUP_LOCAL_KEYS, ...DEVICE_ONLY_KEYS]);
-	const used = new Set<string>();
-	for (const file of sourceFiles(SRC)) {
-		for (const m of readFileSync(file, 'utf8').matchAll(/['"`](cwout:[A-Za-z]+)['"`]/g)) {
-			used.add(m[1]);
-		}
-	}
-	const undecided = [...used].filter((key) => !decided.has(key));
+	const undecided = Object.values(STORAGE_KEYS).filter((key) => !decided.has(key));
 	assert.deepEqual(undecided, [], 'add each key to BACKUP_LOCAL_KEYS or DEVICE_ONLY_KEYS');
 	for (const key of BACKUP_LOCAL_KEYS) {
 		assert.ok(!(DEVICE_ONLY_KEYS as readonly string[]).includes(key), `${key} is in both lists`);
 	}
+});
+
+test('no storage key name is written outside storageKeys.ts, comments included', () => {
+	const registry = join(SRC, 'lib', 'storageKeys.ts');
+	const stray = sourceFiles(SRC)
+		.filter((file) => file !== registry && /cwout:[A-Za-z]/.test(readFileSync(file, 'utf8')))
+		.map((file) => relative(SRC, file));
+	assert.deepEqual(stray, [], 'use STORAGE_KEYS instead of typing a cwout: key');
 });
 
 test('every store has a label for restore warnings', () => {

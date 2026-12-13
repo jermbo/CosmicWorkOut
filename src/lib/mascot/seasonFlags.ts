@@ -1,11 +1,12 @@
 /*
  * The "opened this season" flags (US-073 4a): on this device only, never in a backup,
- * like `cwout:lastWelcome`. Each holds the year whose flow was opened in its window.
+ * like `STORAGE_KEYS.lastWelcome`. Each holds the year whose flow was opened in its window.
  */
 import { countsForSeason, type SeasonKind } from './season.ts';
+import { STORAGE_KEYS } from '../storageKeys.ts';
 
-export const WRAP_OPENED_KEY = 'cwout:wrapOpened';
-export const AUDIT_OPENED_KEY = 'cwout:auditOpened';
+export const WRAP_OPENED_KEY = STORAGE_KEYS.wrapOpened;
+export const AUDIT_OPENED_KEY = STORAGE_KEYS.auditOpened;
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 

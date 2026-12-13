@@ -26,6 +26,7 @@
 	import type { DatedStore } from '#lib/db/backupPayload';
 	import { formatShortDate } from '#lib/date';
 	import { requestPersistentStorage } from '#lib/db/persistence';
+	import { STORAGE_KEYS } from '#lib/storageKeys';
 	import { feedback } from '#lib/feedback';
 	import {
 		cameraErrorMessage,
@@ -45,7 +46,7 @@
 	import SettingsSubHeader from '#lib/components/SettingsSubHeader.svelte';
 
 	/** Toast shown on Data & backup after the reload that follows a successful receive. */
-	const FLASH_KEY = 'cwout:qrReceived';
+	const FLASH_KEY = STORAGE_KEYS.qrReceived;
 
 	type Phase = 'idle' | 'starting' | 'scanning' | 'checking' | 'ready';
 

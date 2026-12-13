@@ -1,8 +1,9 @@
 import type { UserPrefs, Density, HealthChartView } from '#lib/db/types';
 import { DEFAULT_HOME_CARD_ORDER, resolveHomeCardOrder, type HomeCardId } from '#lib/homeCards';
 import { DEFAULT_REMINDER_GAP, isReminderGap, type ReminderGap } from '#lib/backupReminder';
+import { STORAGE_KEYS } from '#lib/storageKeys';
 
-const PREFS_KEY = 'cwout:prefs';
+const PREFS_KEY = STORAGE_KEYS.prefs;
 
 const DEFAULTS: UserPrefs = {
 	density: 'comfortable',

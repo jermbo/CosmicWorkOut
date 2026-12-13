@@ -9,6 +9,7 @@ import {
 	shouldShowBackupReminder,
 	type ReminderInput,
 } from './backupReminder.ts';
+import { STORAGE_KEYS } from './storageKeys.ts';
 
 const base: ReminderInput = {
 	lastBackup: '2026-11-25',
@@ -81,12 +82,15 @@ test('the last backup is the later of a file export and a QR send', () => {
 	});
 	assert.equal(lastBackupDate(store({})), null);
 	assert.equal(
-		lastBackupDate(store({ 'cwout:lastFileBackupAt': '2026-12-01T10:00:00.000Z' })),
+		lastBackupDate(store({ [STORAGE_KEYS.lastFileBackupAt]: '2026-12-01T10:00:00.000Z' })),
 		'2026-12-01',
 	);
 	assert.equal(
 		lastBackupDate(
-			store({ 'cwout:lastFileBackupAt': '2026-12-01', 'cwout:lastQrBackupAt': '2026-12-05' }),
+			store({
+				[STORAGE_KEYS.lastFileBackupAt]: '2026-12-01',
+				[STORAGE_KEYS.lastQrBackupAt]: '2026-12-05',
+			}),
 		),
 		'2026-12-05',
 	);

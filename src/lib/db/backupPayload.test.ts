@@ -32,6 +32,7 @@ import {
 } from './backupPayload.ts';
 import type { BackupEnvelope } from './backupPayload.ts';
 import { APP_NAME } from '../app.ts';
+import { STORAGE_KEYS } from '../storageKeys.ts';
 import type { ActivityLog, Habit, Item, Session } from './types.ts';
 
 const item: Item = {
@@ -106,7 +107,10 @@ function envelope(overrides: Partial<BackupEnvelope> = {}): BackupEnvelope {
 			baselineLogs: [],
 			yearAudits: [],
 		},
-		localStorage: { 'cwout:prefs': { theme: 'dark' }, 'cwout:activeProgramIds': ['p-1'] },
+		localStorage: {
+			[STORAGE_KEYS.prefs]: { theme: 'dark' },
+			[STORAGE_KEYS.activeProgramIds]: ['p-1'],
+		},
 		...overrides,
 	};
 }
@@ -115,8 +119,8 @@ function envelope(overrides: Partial<BackupEnvelope> = {}): BackupEnvelope {
 
 test('transient localStorage keys are not backed up', () => {
 	const keys: readonly string[] = BACKUP_LOCAL_KEYS;
-	assert.ok(!keys.includes('cwout:activeSession'));
-	assert.ok(!keys.includes('cwout:habitDay'));
+	assert.ok(!keys.includes(STORAGE_KEYS.activeSession));
+	assert.ok(!keys.includes(STORAGE_KEYS.habitDay));
 });
 
 // ── parseBackup ───────────────────────────────────────────────────────
@@ -277,8 +281,8 @@ test('toPlainEnvelope strips proxies so IndexedDB can structured-clone the paylo
 
 test('localStorage entries survive, and a missing or malformed map yields none', () => {
 	assert.deepEqual(localEntriesOf(envelope()), {
-		'cwout:prefs': { theme: 'dark' },
-		'cwout:activeProgramIds': ['p-1'],
+		[STORAGE_KEYS.prefs]: { theme: 'dark' },
+		[STORAGE_KEYS.activeProgramIds]: ['p-1'],
 	});
 
 	for (const bad of [undefined, null, 'nope', ['a']]) {
@@ -349,8 +353,8 @@ test('scopeEnvelope leaves prefs out of a window and keeps the active plan', () 
 		from: '2026-08-12',
 		to: '2026-09-01',
 	});
-	assert.ok(!('cwout:prefs' in win.localStorage));
-	assert.deepEqual(win.localStorage['cwout:activeProgramIds'], ['p-1']);
+	assert.ok(!(STORAGE_KEYS.prefs in win.localStorage));
+	assert.deepEqual(win.localStorage[STORAGE_KEYS.activeProgramIds], ['p-1']);
 	for (const key of Object.keys(win.localStorage)) {
 		assert.ok((WINDOW_LOCAL_KEYS as readonly string[]).includes(key));
 	}

@@ -15,7 +15,8 @@ import type { YearAudit } from '../year/audit.ts';
 import type { GoalPlan } from '#lib/goalPlans/types';
 import { isLegacyBaseline } from '../baselines/logic.ts';
 import { assignTypeIds, starterTypes } from '../activityTypes.ts';
-import { APP_NAME } from '../app.ts';
+import { APP_NAME, APP_SLUG } from '../app.ts';
+import { STORAGE_KEYS } from '../storageKeys.ts';
 
 /**
  * The pure half of backup/restore: the envelope shape, its validation, and the
@@ -26,33 +27,33 @@ import { APP_NAME } from '../app.ts';
  * testable without a browser. The transaction plumbing lives in `backup.ts`.
  */
 
-export const BACKUP_FORMAT = 'cosmic-workout-backup';
+export const BACKUP_FORMAT = `${APP_SLUG}-backup`;
 export const BACKUP_VERSION = 1;
 
 /** localStorage keys included in a backup. Transient keys (activeSession, habitDay) are excluded. */
 export const BACKUP_LOCAL_KEYS = [
-	'cwout:prefs',
-	'cwout:activeProgramIds',
-	'cwout:lastActivityType',
+	STORAGE_KEYS.prefs,
+	STORAGE_KEYS.activeProgramIds,
+	STORAGE_KEYS.lastActivityType,
 ] as const;
 
 /**
- * Storage keys deliberately left out of every backup. A test fails when the app uses a
- * `cwout:` key that is in neither list, so a new key can't be forgotten silently.
+ * Storage keys deliberately left out of every backup. A test fails when a key in
+ * `STORAGE_KEYS` is in neither list, so a new key can't be forgotten silently.
  */
 export const DEVICE_ONLY_KEYS = [
-	'cwout:activeSession', // in-progress workout — crash recovery for this device only
-	'cwout:habitDay', // vestigial; rewritten on load
-	'cwout:activeProgramId', // legacy single active program, replaced by activeProgramIds
-	'cwout:lastQrBackupAt', // when this device last sent a QR backup
-	'cwout:lastFileBackupAt', // when this device last exported a backup file (US-080)
-	'cwout:backupReminderSnoozedUntil', // the backup reminder stays hidden through this date (US-080)
-	'cwout:qrSendOptions', // this device's QR density and speed
-	'cwout:qrReceived', // sessionStorage flag for one toast after reload
-	'cwout:lastWelcome', // the date the Mascot last welcomed you on this device (US-067)
-	'cwout:wrapOpened', // the year whose Year wrap you opened in its December nudge window (US-073)
-	'cwout:auditOpened', // the year whose Year audit you opened in its January nudge window (US-073)
-	'cwout:trainingNoteSeen', // this device has shown the "Before you start" training note
+	STORAGE_KEYS.activeSession, // in-progress workout — crash recovery for this device only
+	STORAGE_KEYS.habitDay, // vestigial; rewritten on load
+	STORAGE_KEYS.activeProgramId, // legacy single active program, replaced by activeProgramIds
+	STORAGE_KEYS.lastQrBackupAt, // when this device last sent a QR backup
+	STORAGE_KEYS.lastFileBackupAt, // when this device last exported a backup file (US-080)
+	STORAGE_KEYS.backupReminderSnoozedUntil, // the backup reminder stays hidden through this date (US-080)
+	STORAGE_KEYS.qrSendOptions, // this device's QR density and speed
+	STORAGE_KEYS.qrReceived, // sessionStorage flag for one toast after reload
+	STORAGE_KEYS.lastWelcome, // the date the Mascot last welcomed you on this device (US-067)
+	STORAGE_KEYS.wrapOpened, // the year whose Year wrap you opened in its December nudge window (US-073)
+	STORAGE_KEYS.auditOpened, // the year whose Year audit you opened in its January nudge window (US-073)
+	STORAGE_KEYS.trainingNoteSeen, // this device has shown the "Before you start" training note
 ] as const;
 
 export interface BackupDb {
@@ -331,7 +332,10 @@ export const UPSERT_STORES = [
 ] as const satisfies readonly (keyof BackupDb)[];
 
 /** localStorage keys a window backup applies. Prefs stay per-device. */
-export const WINDOW_LOCAL_KEYS = ['cwout:activeProgramIds', 'cwout:lastActivityType'] as const;
+export const WINDOW_LOCAL_KEYS = [
+	STORAGE_KEYS.activeProgramIds,
+	STORAGE_KEYS.lastActivityType,
+] as const;
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

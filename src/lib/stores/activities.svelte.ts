@@ -2,6 +2,7 @@ import type { ActivityLog, ActivityType, ActivityIntensity } from '#lib/db/types
 import { db } from '#lib/db/database';
 import { generateId } from '#lib/utils';
 import { todayIso } from '#lib/date';
+import { STORAGE_KEYS } from '#lib/storageKeys';
 import { mascotStore } from './mascot.svelte';
 import {
 	findOrAddType,
@@ -13,7 +14,7 @@ import {
 import { SvelteMap } from 'svelte/reactivity';
 
 /** Holds a type id since v1.13.0 (US-061). An older value is a type name. */
-const LAST_TYPE_KEY = 'cwout:lastActivityType';
+const LAST_TYPE_KEY = STORAGE_KEYS.lastActivityType;
 
 /** What the log sheet picked: a type from the list, or Other with a typed name. */
 export type ActivityTypeChoice = { typeId: string } | { otherName: string };

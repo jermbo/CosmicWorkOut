@@ -11,6 +11,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { todayIso } from '#lib/date';
+	import { STORAGE_KEYS } from '#lib/storageKeys';
 	import { introStore } from '#lib/stores/intro.svelte';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import { streakStore, type TrackerStreak } from '#lib/stores/streaks.svelte';
@@ -21,7 +22,7 @@
 	import StreakBadge from './StreakBadge.svelte';
 
 	/** The date of the last welcome, on this device only (US-067 1e). */
-	const WELCOME_KEY = 'cwout:lastWelcome';
+	const WELCOME_KEY = STORAGE_KEYS.lastWelcome;
 	const TYPE_MS = 30;
 	const SHOW_MS = 2600;
 

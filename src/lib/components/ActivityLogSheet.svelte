@@ -381,7 +381,7 @@
 		border-radius: var(--radius-full);
 		background: transparent;
 		border: var(--rule-thin) solid var(--color-red);
-		color: #ef4444;
+		color: var(--color-red);
 		font-size: 0.9375rem;
 		font-weight: 600;
 		transition:
@@ -390,7 +390,7 @@
 	}
 
 	.act-sheet__delete-btn--confirm {
-		background: color-mix(in srgb, #ef4444 12%, transparent);
-		border-color: #ef4444;
+		background: color-mix(in srgb, var(--color-red) 12%, transparent);
+		border-color: var(--color-red);
 	}
 </style>

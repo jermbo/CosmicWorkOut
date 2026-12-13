@@ -17,6 +17,7 @@ import {
 	parseFrame,
 } from './frames.ts';
 import { frameMatrix } from './qrMatrix.ts';
+import { APP_SLUG } from '../app.ts';
 
 // ── Frames ────────────────────────────────────────────────────────────
 
@@ -102,7 +103,7 @@ function toPixels(matrix: boolean[][], scale: number) {
 
 test('a backup survives compress → QR codes → bundled reader → collector → inflate', async () => {
 	const payload = JSON.stringify({
-		format: 'cosmic-workout-backup',
+		format: `${APP_SLUG}-backup`,
 		sessions: Array.from({ length: 20 }, (_, i) => ({
 			id: crypto.randomUUID(),
 			date: `2026-09-${String(i + 1).padStart(2, '0')}`,

@@ -6,3 +6,10 @@
  * which are not TypeScript. See docs/architecture/code-names.md.
  */
 export const APP_NAME = 'Cosmic Workout';
+
+/**
+ * The app's code name: the IndexedDB databases and the backup file and format. These are
+ * stored data or downloaded files, so changing this value strands existing data. See
+ * docs/architecture/code-names.md before changing it.
+ */
+export const APP_SLUG = 'cosmic-workout';

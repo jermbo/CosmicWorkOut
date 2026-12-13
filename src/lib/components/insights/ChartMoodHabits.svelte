@@ -7,14 +7,15 @@
 	import ScrollChart from '#lib/charts/ScrollChart.svelte';
 	import { niceAxis } from '#lib/charts/scale';
 	import { chartGrid, PLOT_MARGIN, chartTooltip, longDate, shortDate } from '#lib/charts/theme';
+	import { TRACKER_COLORS } from '#lib/palette';
 
 	let { dates }: { dates: string[] } = $props();
 
 	type Row = { date: string; value: number };
 
-	const MOOD_COLOR = '#e879f9';
-	const COFFEE_COLOR = '#f59e0b';
-	const WATER_COLOR = '#60c6ff';
+	const MOOD_COLOR = TRACKER_COLORS.mood;
+	const COFFEE_COLOR = TRACKER_COLORS.coffee;
+	const WATER_COLOR = TRACKER_COLORS.water;
 
 	let moodHabit = $derived(habitStore.habits.find((h) => h.type === 'mood'));
 	let coffeeHabit = $derived(

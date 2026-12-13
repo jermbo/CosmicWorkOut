@@ -4,21 +4,6 @@
  */
 import { toLocalIso } from '#lib/date';
 
-export const ACTIVITY_PALETTE = [
-	'#60c6ff',
-	'#b2f042',
-	'#f472b6',
-	'#f59e0b',
-	'#818cf8',
-	'#e55733',
-	'#34d399',
-	'#b286fd',
-	'#4ade80',
-	'#fb923c',
-	'#e879f9',
-	'#94a3b8',
-];
-
 export type RangeKey = 'this-week' | 'last-7' | 'mtd' | 'ytd' | 'custom';
 
 export const RANGE_OPTIONS: { key: RangeKey; label: string }[] = [
