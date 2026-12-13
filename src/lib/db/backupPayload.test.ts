@@ -137,7 +137,7 @@ test('rejects JSON that is not an object', () => {
 test('rejects a JSON file from another app', () => {
 	const foreign = JSON.stringify({ format: 'some-other-app', version: 1, db: {} });
 	assert.throws(() => parseBackup(foreign), {
-		message: 'This file is not a CosmicWorkOut backup.',
+		message: 'This file is not a Cosmic Workout backup.',
 	});
 });
 

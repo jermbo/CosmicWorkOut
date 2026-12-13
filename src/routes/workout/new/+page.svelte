@@ -37,7 +37,7 @@
 </script>
 
 <svelte:head>
-	<title>New plan — CosmicWorkOut</title>
+	<title>New plan — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide plan-new">

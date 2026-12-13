@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-	<title>Activity — Settings — CosmicWorkOut</title>
+	<title>Activity — Settings — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide">

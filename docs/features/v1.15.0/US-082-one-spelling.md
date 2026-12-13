@@ -33,7 +33,7 @@ As a **fitness user**, I want the app's name spelled "Cosmic Workout" everywhere
    c. GIVEN a JSON file that is not a backup WHEN the user restores it in Data & backup THEN the error reads "This file is not a Cosmic Workout backup."
    d. GIVEN the app is installed fresh on a phone WHEN the user looks at the app in the phone's app settings THEN its name reads "Cosmic Workout".
    e. GIVEN `npm run icons` has run WHEN `static/icon.svg` is read THEN its label is "Cosmic Workout".
-   f. GIVEN the change is done WHEN the user searches `docs/` and `src/` for "CosmicWorkOut" and "CosmicWorkout" THEN only names in code from requirement 2 b remain.
+   f. GIVEN the change is done WHEN the user searches `docs/` and `src/` for "CosmicWorkOut" and "CosmicWorkout" THEN only names in code from requirement 2 b, and the records of past releases and initiatives, remain.
 2. What stays
    a. GIVEN the app is installed fresh WHEN the user looks at the home screen THEN the label under the icon reads "Cosmic".
    b. GIVEN a backup made before this change WHEN the user restores it THEN it restores as before.

@@ -20,12 +20,26 @@
 	import SessionOverlay from '#lib/components/SessionOverlay.svelte';
 	import SessionComplete from '#lib/components/SessionComplete.svelte';
 	import Toaster from '#lib/components/Toaster.svelte';
+	import AppIntro from '#lib/components/AppIntro.svelte';
+	import { introStore } from '#lib/stores/intro.svelte';
 
 	let { children } = $props();
 
 	let appReady = $state(false);
 	let loadError = $state(false);
-	let hasRecoverableSession = $state(false);
+	// A fresh load: settings and a waiting session are read from localStorage at once,
+	// so the intro knows whether to play before the stores load (US-081 1c, 4a).
+	let sessionWaits = false;
+	try {
+		prefsStore.load();
+		// Practice owns sessions — with it off, a leftover session must not resurface.
+		sessionWaits = prefsStore.practiceEnabled && sessionStore.checkForRecovery();
+	} catch (e) {
+		console.error('Startup failed:', e);
+		loadError = true;
+	}
+	let hasRecoverableSession = $state(sessionWaits);
+	introStore.playing = !sessionWaits && !prefersReducedMotion();
 
 	onMount(() => installPress());
 
@@ -45,7 +59,6 @@
 	onMount(async () => {
 		try {
 			await initDB();
-			prefsStore.load();
 			await Promise.all([
 				programStore.load(),
 				habitStore.load(),
@@ -55,11 +68,6 @@
 				baselineStore.load(),
 				yearAuditStore.load(),
 			]);
-
-			// Practice owns sessions — with it off, a leftover session must not resurface.
-			if (prefsStore.practiceEnabled && sessionStore.checkForRecovery()) {
-				hasRecoverableSession = true;
-			}
 		} catch (e) {
 			console.error('Startup failed:', e);
 			loadError = true;
@@ -81,6 +89,9 @@
 
 <div class="app">
 	<Toaster />
+	{#if introStore.playing}
+		<AppIntro ondone={() => (introStore.playing = false)} />
+	{/if}
 	{#if appReady && loadError}
 		<div
 			class="app-loading"
@@ -158,7 +169,7 @@
 		<div
 			class="app-loading"
 			aria-busy="true"
-			aria-label="Loading CosmicWorkOut"
+			aria-label="Loading Cosmic Workout"
 		>
 			<div
 				class="app-loading__spinner"

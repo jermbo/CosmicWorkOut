@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Health — Settings — CosmicWorkOut</title>
+	<title>Health — Settings — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide">

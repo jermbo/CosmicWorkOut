@@ -84,7 +84,7 @@
 </script>
 
 <svelte:head>
-	<title>Mascot gallery — Settings — CosmicWorkOut</title>
+	<title>Mascot gallery — Settings — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide">

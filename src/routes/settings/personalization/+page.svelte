@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-	<title>Personalization — CosmicWorkOut</title>
+	<title>Personalization — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide personalization">

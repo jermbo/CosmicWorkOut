@@ -232,7 +232,7 @@
 </script>
 
 <svelte:head>
-	<title>Receive by QR — CosmicWorkOut</title>
+	<title>Receive by QR — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide qr-receive">

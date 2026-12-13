@@ -108,7 +108,7 @@
 </script>
 
 <svelte:head>
-	<title>Overview — CosmicWorkOut</title>
+	<title>Overview — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide home-page">

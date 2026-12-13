@@ -73,7 +73,7 @@
 </script>
 
 <svelte:head>
-	<title>Baselines — CosmicWorkOut</title>
+	<title>Baselines — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide baselines-page">

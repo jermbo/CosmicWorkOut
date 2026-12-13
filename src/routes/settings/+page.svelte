@@ -24,7 +24,7 @@
 </script>
 
 <svelte:head>
-	<title>Settings — CosmicWorkOut</title>
+	<title>Settings — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide settings-hub">

@@ -27,7 +27,7 @@
 </script>
 
 <svelte:head>
-	<title>Year — CosmicWorkOut</title>
+	<title>Year — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page year-home">

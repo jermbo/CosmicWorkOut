@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Overview layout — CosmicWorkOut</title>
+	<title>Overview layout — Cosmic Workout</title>
 </svelte:head>
 
 <!-- Kept so old links work; the same editor lives on Settings → Personalization (US-046). -->

@@ -33,7 +33,7 @@
 </script>
 
 <svelte:head>
-	<title>Insights — Settings — CosmicWorkOut</title>
+	<title>Insights — Settings — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide">

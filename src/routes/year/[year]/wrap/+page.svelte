@@ -61,7 +61,7 @@
 <svelte:window onkeydown={onKey} />
 
 <svelte:head>
-	<title>{open ? `${year} Year wrap` : 'Year wrap'} — CosmicWorkOut</title>
+	<title>{open ? `${year} Year wrap` : 'Year wrap'} — Cosmic Workout</title>
 </svelte:head>
 
 {#if !open}

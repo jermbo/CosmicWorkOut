@@ -205,7 +205,7 @@
 </script>
 
 <svelte:head>
-	<title>Data &amp; backup — CosmicWorkOut</title>
+	<title>Data &amp; backup — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide">

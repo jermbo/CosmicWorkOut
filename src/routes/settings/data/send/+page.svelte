@@ -172,7 +172,7 @@
 </script>
 
 <svelte:head>
-	<title>Send by QR — CosmicWorkOut</title>
+	<title>Send by QR — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide qr-send">

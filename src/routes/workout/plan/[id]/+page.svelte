@@ -124,7 +124,7 @@
 </script>
 
 <svelte:head>
-	<title>{program?.name ?? 'Plan'} — CosmicWorkOut</title>
+	<title>{program?.name ?? 'Plan'} — Cosmic Workout</title>
 </svelte:head>
 
 {#if program}

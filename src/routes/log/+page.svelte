@@ -37,7 +37,7 @@
 </script>
 
 <svelte:head>
-	<title>Activity — CosmicWorkOut</title>
+	<title>Activity — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page log-page">

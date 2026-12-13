@@ -136,7 +136,7 @@
 </script>
 
 <svelte:head>
-	<title>{open ? `${year} Year audit` : 'Year audit'} — CosmicWorkOut</title>
+	<title>{open ? `${year} Year audit` : 'Year audit'} — Cosmic Workout</title>
 </svelte:head>
 
 {#if !open}

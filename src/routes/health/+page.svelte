@@ -35,7 +35,7 @@
 </script>
 
 <svelte:head>
-	<title>Health — CosmicWorkOut</title>
+	<title>Health — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page health-page">

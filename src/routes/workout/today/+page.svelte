@@ -142,7 +142,7 @@
 </script>
 
 <svelte:head>
-	<title>Workout — CosmicWorkOut</title>
+	<title>Workout — Cosmic Workout</title>
 </svelte:head>
 
 <div class="page page--wide workout-page">

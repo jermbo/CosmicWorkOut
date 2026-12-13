@@ -132,7 +132,7 @@ function svg(): string {
 		)
 		.join('');
 	// 26 star pixels across: the star fills ~60%, inside the 80% maskable circle.
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 26 26" shape-rendering="crispEdges" role="img" aria-label="CosmicWorkOut"><rect x="-5" y="-6" width="26" height="26" fill="${hex(BACKGROUND)}"/>${rects}</svg>\n`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 26 26" shape-rendering="crispEdges" role="img" aria-label="Cosmic Workout"><rect x="-5" y="-6" width="26" height="26" fill="${hex(BACKGROUND)}"/>${rects}</svg>\n`;
 }
 
 // ── Write ──────────────────────────────────────────────────────────────

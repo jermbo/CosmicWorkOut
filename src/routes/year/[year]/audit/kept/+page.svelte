@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-	<title>{audit ? `${year} kept Year audit` : 'Year audit'} — CosmicWorkOut</title>
+	<title>{audit ? `${year} kept Year audit` : 'Year audit'} — Cosmic Workout</title>
 </svelte:head>
 
 {#if !audit}
