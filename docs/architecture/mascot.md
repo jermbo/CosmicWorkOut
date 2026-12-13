@@ -51,7 +51,7 @@ A tap on a [streak](week-streak.md) badge makes the star say one line in a speec
 
 ## The daily welcome
 
-On the first open of each calendar day, the Overview star waves and names the longest streak that is going: "Morning! Habits: day 12", or "Morning!" with none. The date is kept in `cwout:lastWelcome`, so a second open that day shows nothing.
+On the first open of each calendar day, the Overview star waves and names the longest streak that is going: "Morning! Habits: day 12", or "Morning!" with none. The date is kept in `cwout:lastWelcome`, so a second open that day shows nothing. On a fresh load the welcome waits until the [intro](boot.md#the-intro-on-a-fresh-load) has ended, so the card does not hide the wave.
 
 ## Seasonal nudges
 
@@ -65,7 +65,7 @@ With **Mascot motion** off, or reduced motion on, the nudge keeps its bubble and
 
 ## Calm it down
 
-The **Mascot motion** switch in [Personalization](personalization.md) is on by default. Off, there is no welcome and no celebration; the star image, its idle, and its lines stay. A seasonal nudge still shows its bubble and a still star. With reduced motion on your device, the star stands still, a line shows at once, and nothing celebrates; a seasonal nudge shows its bubble and the still star.
+The **Mascot motion** switch in [Personalization](personalization.md) is on by default. Off, there is no welcome and no celebration; the star image, its idle, and its lines stay. The intro on a fresh load is the name, not the star, so this switch does not turn it off. A seasonal nudge still shows its bubble and a still star. With reduced motion on your device, the star stands still, a line shows at once, and nothing celebrates; a seasonal nudge shows its bubble and the still star.
 
 ### Example
 

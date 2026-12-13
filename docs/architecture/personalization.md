@@ -32,7 +32,7 @@ Sound is off by default. When it is on, each tap gives a short mechanical click 
 
 ## Mascot motion
 
-Mascot motion is on by default. Off, the star's [daily welcome](mascot.md) and its celebrations stop; the star still shows, breathes, and answers a badge tap. Below the switch, **Mascot gallery** opens a page that plays each move of the star on a loop.
+Mascot motion is on by default. Off, the star's [daily welcome](mascot.md) and its celebrations stop; the star still shows, breathes, and answers a badge tap. The [intro](boot.md#the-intro-on-a-fresh-load) on a fresh load still plays: only reduced motion on the device stops it. Below the switch, **Mascot gallery** opens a page that plays each move of the star on a loop.
 
 ## Overview card order
 

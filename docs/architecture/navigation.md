@@ -1,6 +1,6 @@
 ---
 name: Navigation
-description: 'How you move around CosmicWorkOut: the four tabs and the More flyout, the cards that open each tracker, and the overlays that a session uses.'
+description: 'How you move around Cosmic Workout: the four tabs and the More flyout, the cards that open each tracker, and the overlays that a session uses.'
 altitude: part
 tags:
   - navigation

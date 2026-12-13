@@ -1,6 +1,6 @@
 ---
 name: Tech stack
-description: 'The framework, the tools, and the few dependencies of CosmicWorkOut, and the reason for each choice.'
+description: 'The framework, the tools, and the few dependencies of Cosmic Workout, and the reason for each choice.'
 altitude: part
 tags:
   - architecture

@@ -1,6 +1,6 @@
 ---
 name: Tap feel
-description: 'How a tap feels in CosmicWorkOut: the press motion, the six kinds of feedback, haptics, sound, hold to repeat, and reduced motion.'
+description: 'How a tap feels in Cosmic Workout: the press motion, the six kinds of feedback, haptics, sound, hold to repeat, and reduced motion.'
 altitude: mechanism
 tags:
   - design
@@ -50,7 +50,7 @@ When an exercise is done, a stamp lands, and the blue plate behind the list slid
 
 ## Reduced motion
 
-When your device asks for reduced motion, the press motion, the page transitions, the count-ups, and every move of the star do not run, and each CSS animation ends at once. Haptics and sound still follow their switches.
+When your device asks for reduced motion, the press motion, the page transitions, the count-ups, the [intro](boot.md#the-intro-on-a-fresh-load), and every move of the star do not run, and each CSS animation ends at once. Haptics and sound still follow their switches.
 
 ### Example
 

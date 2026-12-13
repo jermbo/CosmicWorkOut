@@ -1,6 +1,6 @@
 ---
 name: Boot
-description: 'What the app does between the tap on its icon and the first screen, in order, and what occurs when a step fails.'
+description: 'What the app does between the tap on its icon and the first screen: the intro on a fresh load, the steps in order, and what occurs when a step fails.'
 altitude: mechanism
 tags:
   - system
@@ -16,7 +16,13 @@ Before the first screen, the app must have its database ready, your settings app
 
 ## The app waits until it is ready
 
-The app shows no screen until every step below is done. Then it draws the first screen in one pass, with every store loaded, so no screen shows half of its data.
+The app shows no screen of its own until every step below is done. Then it draws the first screen in one pass, with every store loaded, so no screen shows half of its data.
+
+## The intro on a fresh load
+
+On a fresh load (you closed the app, or the phone dropped it) the intro starts at once, and the steps run under it. The name Cosmic Workout stamps down as a yellow card, holds on the name, and fades: 2.25 s in all. A tap ends it at once. When the intro has ended and the steps are done, the first screen shows. If the steps are still running, the loading screen shows until they are done.
+
+There is no intro when a session waits to be resumed, so the banner of step 5 shows at once; the app reads that from localStorage before the intro starts. There is no intro when the device asks for reduced motion. A return from the background is not a boot, so nothing plays. The intro stores nothing.
 
 ## The steps
 
@@ -33,7 +39,7 @@ If a step throws an error, the app does not show a spinner that never stops. It 
 
 ## Example
 
-You close the browser in the middle of a session on Monday. On Tuesday you open the app. Steps 1 to 4 run. Step 5 finds Monday's session in localStorage and shows the banner. You tap Resume, and the session overlay opens with the sets that you logged on Monday. If Workout is off, step 5 does not run, and the old session stays hidden until you turn Workout on.
+You close the browser in the middle of a session on Monday. On Tuesday you open the app. A session waits, so no intro plays. Steps 1 to 4 run. Step 5 finds Monday's session in localStorage and shows the banner. You tap Resume, and the session overlay opens with the sets that you logged on Monday. If Workout is off, step 5 does not run, and the old session stays hidden until you turn Workout on.
 
 ## Further reading
 

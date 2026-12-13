@@ -1,6 +1,6 @@
 ---
 name: localStorage keys
-description: 'The exact list of localStorage keys in CosmicWorkOut, what each one holds, and whether a backup carries it.'
+description: 'The exact list of localStorage keys in Cosmic Workout, what each one holds, and whether a backup carries it.'
 altitude: exact
 tags:
   - storage

@@ -1,6 +1,6 @@
 ---
-name: CosmicWorkOut wiki
-description: 'What CosmicWorkOut is, the parts it has, and where to start reading.'
+name: Cosmic Workout wiki
+description: 'What Cosmic Workout is, the parts it has, and where to start reading.'
 altitude: overview
 tags:
   - home
@@ -8,9 +8,9 @@ tags:
 
 Wiki
 
-# CosmicWorkOut wiki
+# Cosmic Workout wiki
 
-CosmicWorkOut is a training notebook on your phone. You follow a strength plan and log the rest of your day, and every record stays on the device. This wiki tells how the app works, one page for each part.
+Cosmic Workout is a training notebook on your phone. You follow a strength plan and log the rest of your day, and every record stays on the device. This wiki tells how the app works, one page for each part.
 
 ## What the app is for
 

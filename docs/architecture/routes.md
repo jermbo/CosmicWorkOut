@@ -1,6 +1,6 @@
 ---
 name: Routes
-description: 'The exact list of addresses in CosmicWorkOut, what each screen does, and which feature toggle it needs.'
+description: 'The exact list of addresses in Cosmic Workout, what each screen does, and which feature toggle it needs.'
 altitude: exact
 tags:
   - navigation

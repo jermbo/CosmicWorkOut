@@ -1,6 +1,6 @@
 ---
 name: IndexedDB stores
-description: 'The exact list of IndexedDB stores in CosmicWorkOut: the database name and version, each store, its key, its indexes, and what it holds.'
+description: 'The exact list of IndexedDB stores in Cosmic Workout: the database name and version, each store, its key, its indexes, and what it holds.'
 altitude: exact
 tags:
   - storage

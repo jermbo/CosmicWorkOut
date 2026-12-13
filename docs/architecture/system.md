@@ -1,6 +1,6 @@
 ---
 name: System
-description: 'How the pieces of CosmicWorkOut connect: screens, app state, on-device storage, and the service worker, with no server.'
+description: 'How the pieces of Cosmic Workout connect: screens, app state, on-device storage, and the service worker, with no server.'
 altitude: part
 tags:
   - system
@@ -12,7 +12,7 @@ parent: ../README.md
 
 # System
 
-CosmicWorkOut is a web app with no server, no account, and no sync. After the first visit, all of it runs in the browser of your phone, and all of your data stays there.
+Cosmic Workout is a web app with no server, no account, and no sync. After the first visit, all of it runs in the browser of your phone, and all of your data stays there.
 
 ## Why there is no server
 

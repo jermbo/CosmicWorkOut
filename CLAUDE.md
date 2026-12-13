@@ -1,4 +1,4 @@
-# CosmicWorkOut
+# Cosmic Workout
 
 A client-only, offline-first SvelteKit fitness tracker. No backend, no accounts, no sync — all data lives on the device (IndexedDB + localStorage).
 

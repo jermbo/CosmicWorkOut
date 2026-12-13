@@ -1,6 +1,6 @@
 ---
 name: Storage
-description: 'Where CosmicWorkOut keeps each kind of data on the device, why it uses two kinds of storage, and when each write occurs.'
+description: 'Where Cosmic Workout keeps each kind of data on the device, why it uses two kinds of storage, and when each write occurs.'
 altitude: part
 tags:
   - storage

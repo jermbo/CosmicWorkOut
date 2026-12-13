@@ -1,6 +1,6 @@
 ---
 name: Design system
-description: 'How CosmicWorkOut looks and why: a dark grid, one solid colour field for each part, hard shadows on what you can press, and big figures.'
+description: 'How Cosmic Workout looks and why: a dark grid, one solid colour field for each part, hard shadows on what you can press, and big figures.'
 altitude: part
 tags:
   - design

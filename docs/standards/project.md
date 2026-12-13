@@ -17,7 +17,7 @@ This page holds the facts about the project that a contributor or a tool must kn
 
 | Fact                | Value                                                                                                                     |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Product             | CosmicWorkOut — an offline-first tracker for training and daily habits, one user per device                               |
+| Product             | Cosmic Workout — an offline-first tracker for training and daily habits, one user per device                              |
 | Stack               | Svelte 5, SvelteKit with the static adapter, TypeScript, Vite                                                             |
 | Server              | None. The app runs only in the browser                                                                                    |
 | Data                | IndexedDB and localStorage, on the device                                                                                 |

@@ -23,6 +23,7 @@ New stories follow the [user story standards](../standards/user-story-standards.
 | [v1.12.0](v1.12.0/README.md) | Color fields redesign (dark only), tap feel, QR backup                   | US-055 – US-058                       |
 | [v1.13.0](v1.13.0/README.md) | Insights cleanup, one Health card, custom activity types, Mascot Phase 1 | US-059 – US-068                       |
 | [v1.14.0](v1.14.0/README.md) | Year rituals, training helpers, and a safer backup                       | US-069 – US-080, plus US-053          |
+| [v1.15.0](v1.15.0/README.md) | App reopen: a fresh-load intro and one spelling of the name              | US-081, US-082                        |
 
 ## What was removed later
 

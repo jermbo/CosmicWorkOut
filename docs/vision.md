@@ -1,6 +1,6 @@
 ---
 name: Vision
-description: 'Why CosmicWorkOut exists, who it is for, and what it will never become.'
+description: 'Why Cosmic Workout exists, who it is for, and what it will never become.'
 altitude: overview
 tags:
   - vision
@@ -11,7 +11,7 @@ parent: README.md
 
 # Vision
 
-CosmicWorkOut is the simplest tool to follow a structured training plan on your phone. It works offline, and nothing gets between you and the record of what you did.
+Cosmic Workout is the simplest tool to follow a structured training plan on your phone. It works offline, and nothing gets between you and the record of what you did.
 
 ## The problem it solves
 

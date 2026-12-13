@@ -1,14 +1,14 @@
-# CosmicWorkOut
+# Cosmic Workout
 
 **A fast, offline-first tracker for following a structured strength plan — and logging the rest of your day — entirely on your own device.**
 
-CosmicWorkOut is a personal training notebook, not a fitness product. No account, no backend, no sync, no ads. You open it, log what you did in a couple of taps, and get on with your life. Everything you record stays on your device.
+Cosmic Workout is a personal training notebook, not a fitness product. No account, no backend, no sync, no ads. You open it, log what you did in a couple of taps, and get on with your life. Everything you record stays on your device.
 
 ---
 
 ## Why it exists
 
-Most fitness apps are either too simple (a notes app) or too complex (a gym-management platform), and almost all of them assume one kind of training and an always-on connection. CosmicWorkOut aims for the underserved middle: **structured, multi-week programs with real flexibility, that work offline, and treat each new movement type as configuration rather than a rewrite.**
+Most fitness apps are either too simple (a notes app) or too complex (a gym-management platform), and almost all of them assume one kind of training and an always-on connection. Cosmic Workout aims for the underserved middle: **structured, multi-week programs with real flexibility, that work offline, and treat each new movement type as configuration rather than a rewrite.**
 
 The one friction it refuses to add: logging what you just did should take **under five seconds, one-handed, without thinking.**
 
