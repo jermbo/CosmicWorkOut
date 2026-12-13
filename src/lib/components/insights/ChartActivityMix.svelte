@@ -81,25 +81,22 @@
 </div>
 
 <style>
+	/* Donut and legend sit side by side when the card has room, else stack. */
 	.activity-mix {
 		display: flex;
-		flex-direction: column;
+		flex-wrap: wrap;
+		align-items: center;
 		gap: var(--space-4);
 		color: var(--color-text-secondary);
 	}
 
-	@container app (inline-size >= 420px) {
-		.activity-mix {
-			flex-direction: row;
-			align-items: center;
-		}
-
-		.activity-mix__chart {
-			flex: 1 1 60%;
-		}
+	.activity-mix__chart {
+		flex: 1 1 12rem;
 	}
 
 	.activity-mix__legend {
+		flex: 1 1 8rem;
+		max-inline-size: 16rem;
 		list-style: none;
 		display: flex;
 		flex-direction: column;

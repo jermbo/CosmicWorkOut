@@ -38,6 +38,10 @@ Records lists the personal records set in the range, newest first, one line for 
 
 These seven cards are the ones that use showed to be helpful; trial charts that did not help were removed. A chart can carry an "Experimental" label while it is on trial, and none does now.
 
+## Layout
+
+The cards fit the space with no breakpoints. Each card asks for a width and grows to fill its row, so a row never has a gap. All Habits and Health Summary take a full row. This Week vs Last Week asks for about 30rem, and the others ask for about 20rem. Cards in one row have the same height. On a phone every card takes a full row.
+
 ## Hide a chart
 
 Each chart has a menu, ⋯, with **Hide chart**. Settings → Insights has a switch for each chart, to bring it back. A new chart is visible by default. If you hide every chart, the page says so and links to Settings, so it never looks empty by mistake.

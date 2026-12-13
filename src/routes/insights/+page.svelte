@@ -185,7 +185,7 @@
 <style>
 	.insights-page {
 		inline-size: 100%;
-		max-inline-size: 920px;
+		max-inline-size: 1120px;
 		padding-block-start: var(--space-6);
 		padding-block-end: calc(var(--nav-height) + var(--safe-bottom) + var(--space-8));
 	}
@@ -219,17 +219,15 @@
 		color: var(--color-text-secondary);
 	}
 
+	/*
+	 * Cards wrap by their own basis (InsightCard); no breakpoints. Cards that
+	 * share a row keep one height, so the row reads as one band.
+	 */
 	.charts {
-		display: grid;
-		grid-template-columns: 1fr;
+		display: flex;
+		flex-wrap: wrap;
 		gap: var(--space-6);
 		padding: 0 var(--page-gutter) var(--space-4);
-	}
-
-	@container app (inline-size >= 720px) {
-		.charts {
-			grid-template-columns: 1fr 1fr;
-		}
 	}
 
 	.empty-state {
