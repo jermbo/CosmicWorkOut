@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { page } from '$app/state';
 	import { onNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -169,7 +170,7 @@
 		<div
 			class="app-loading"
 			aria-busy="true"
-			aria-label="Loading Cosmic Workout"
+			aria-label={`Loading ${APP_NAME}`}
 		>
 			<div
 				class="app-loading__spinner"

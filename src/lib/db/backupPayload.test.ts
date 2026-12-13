@@ -31,6 +31,7 @@ import {
 	toPlainEnvelope,
 } from './backupPayload.ts';
 import type { BackupEnvelope } from './backupPayload.ts';
+import { APP_NAME } from '../app.ts';
 import type { ActivityLog, Habit, Item, Session } from './types.ts';
 
 const item: Item = {
@@ -137,7 +138,7 @@ test('rejects JSON that is not an object', () => {
 test('rejects a JSON file from another app', () => {
 	const foreign = JSON.stringify({ format: 'some-other-app', version: 1, db: {} });
 	assert.throws(() => parseBackup(foreign), {
-		message: 'This file is not a Cosmic Workout backup.',
+		message: `This file is not a ${APP_NAME} backup.`,
 	});
 });
 

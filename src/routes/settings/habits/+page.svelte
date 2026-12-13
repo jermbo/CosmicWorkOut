@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import type { Habit } from '#lib/db/types';
 	import { habitStore } from '#lib/stores/habits.svelte';
 	import HabitForm from '#lib/components/HabitForm.svelte';
@@ -88,7 +89,7 @@
 </script>
 
 <svelte:head>
-	<title>Habits — Cosmic Workout</title>
+	<title>Habits — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

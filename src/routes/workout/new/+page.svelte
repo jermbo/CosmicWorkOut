@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { programStore } from '#lib/stores/program.svelte';
@@ -37,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>New plan — Cosmic Workout</title>
+	<title>New plan — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide plan-new">

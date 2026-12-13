@@ -5,6 +5,7 @@ import { deflateSync, crc32 } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PALETTE, STANDING, framePixels, type ColorKey } from '../src/lib/mascot/sprite.ts';
+import { APP_NAME } from '../src/lib/app.ts';
 
 const STATIC = join(import.meta.dirname, '..', 'static');
 const BACKGROUND: RGB = [0x0a, 0x0a, 0x0a];
@@ -132,7 +133,7 @@ function svg(): string {
 		)
 		.join('');
 	// 26 star pixels across: the star fills ~60%, inside the 80% maskable circle.
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 26 26" shape-rendering="crispEdges" role="img" aria-label="Cosmic Workout"><rect x="-5" y="-6" width="26" height="26" fill="${hex(BACKGROUND)}"/>${rects}</svg>\n`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 26 26" shape-rendering="crispEdges" role="img" aria-label="${APP_NAME}"><rect x="-5" y="-6" width="26" height="26" fill="${hex(BACKGROUND)}"/>${rects}</svg>\n`;
 }
 
 // ── Write ──────────────────────────────────────────────────────────────

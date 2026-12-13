@@ -25,7 +25,7 @@ You read the code, a backup file, or the browser tools, and you find a name that
 
 ## The name of the app in code
 
-The app is Cosmic Workout wherever a person reads it. A few names in code keep an older form, and they stay: the package and the IndexedDB database `cosmic-workout`, the `cwout:` prefix of each localStorage key, the backup file name, and the repository folder `CosmicWorkOut`.
+The app is Cosmic Workout wherever a person reads it. The code reads that name from one constant, `APP_NAME` in `src/lib/app.ts`, so a rename changes that file and the two non-TypeScript places that hold the short name: `static/manifest.webmanifest` and `src/app.html`. A few names in code keep an older form, and they stay: the package and the IndexedDB database `cosmic-workout`, the `cwout:` prefix of each localStorage key, the backup file name, and the repository folder `CosmicWorkOut`.
 
 ## Words that prose does not use
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -108,7 +109,7 @@
 </script>
 
 <svelte:head>
-	<title>Overview — Cosmic Workout</title>
+	<title>Overview — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide home-page">

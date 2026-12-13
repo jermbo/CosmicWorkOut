@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import SettingsGroup from '#lib/components/SettingsGroup.svelte';
 	import SettingsRow from '#lib/components/SettingsRow.svelte';
@@ -7,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>Health — Settings — Cosmic Workout</title>
+	<title>Health — Settings — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

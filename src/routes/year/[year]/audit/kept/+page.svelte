@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -25,7 +26,7 @@
 </script>
 
 <svelte:head>
-	<title>{audit ? `${year} kept Year audit` : 'Year audit'} — Cosmic Workout</title>
+	<title>{audit ? `${year} kept Year audit` : 'Year audit'} — {APP_NAME}</title>
 </svelte:head>
 
 {#if !audit}

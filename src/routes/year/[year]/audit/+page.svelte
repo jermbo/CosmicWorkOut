@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -136,7 +137,7 @@
 </script>
 
 <svelte:head>
-	<title>{open ? `${year} Year audit` : 'Year audit'} — Cosmic Workout</title>
+	<title>{open ? `${year} Year audit` : 'Year audit'} — {APP_NAME}</title>
 </svelte:head>
 
 {#if !open}
@@ -190,7 +191,9 @@
 						/>
 					</SettingsGroup>
 				{:else}
-					<p class="audit__msg">Tap a habit to edit or remove it. Add one if you want. Then go on.</p>
+					<p class="audit__msg">
+						Tap a habit to edit or remove it. Add one if you want. Then go on.
+					</p>
 					{#if habits.length > 0}
 						<ul class="audit__list">
 							{#each habits as habit (habit.id)}
@@ -244,7 +247,9 @@
 						/>
 					</SettingsGroup>
 				{:else}
-					<p class="audit__msg">Tap a baseline to edit or remove it. Add one if you want. Then go on.</p>
+					<p class="audit__msg">
+						Tap a baseline to edit or remove it. Add one if you want. Then go on.
+					</p>
 					{#if baselines.length > 0}
 						<ul class="audit__list">
 							{#each baselines as baseline (baseline.id)}
@@ -438,9 +443,7 @@
 			habitFormOpen = false;
 			editingHabit = null;
 		}}
-		onremove={editingHabit
-			? () => habitStore.deleteHabit(editingHabit!.id)
-			: undefined}
+		onremove={editingHabit ? () => habitStore.deleteHabit(editingHabit!.id) : undefined}
 	/>
 {/if}
 
@@ -451,9 +454,7 @@
 			baselineFormOpen = false;
 			editingBaseline = null;
 		}}
-		onremove={editingBaseline
-			? () => baselineStore.deleteBaseline(editingBaseline!.id)
-			: undefined}
+		onremove={editingBaseline ? () => baselineStore.deleteBaseline(editingBaseline!.id) : undefined}
 	/>
 {/if}
 

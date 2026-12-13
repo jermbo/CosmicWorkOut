@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import type { HealthReading, BloodPressureValues } from '#lib/db/types';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -35,7 +36,7 @@
 </script>
 
 <svelte:head>
-	<title>Health — Cosmic Workout</title>
+	<title>Health — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page health-page">

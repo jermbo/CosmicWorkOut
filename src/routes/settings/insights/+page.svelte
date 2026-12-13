@@ -1,5 +1,6 @@
 <!-- Settings → Insights: show / hide each Insights chart (US-043). -->
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import {
 		INSIGHT_CHARTS,
@@ -33,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>Insights — Settings — Cosmic Workout</title>
+	<title>Insights — Settings — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

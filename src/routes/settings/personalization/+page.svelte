@@ -5,6 +5,7 @@
 	with fixed per-domain colors (docs/architecture/design-system.md).
 -->
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import type { Density } from '#lib/db/types';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import OverviewLayoutEditor from '#lib/components/OverviewLayoutEditor.svelte';
@@ -30,7 +31,7 @@
 </script>
 
 <svelte:head>
-	<title>Personalization — Cosmic Workout</title>
+	<title>Personalization — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide personalization">

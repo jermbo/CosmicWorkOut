@@ -4,6 +4,7 @@
 	truth for whatever it sends. Design: docs/roadmap/qr-backup.md.
 -->
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { exportQrBackup } from '#lib/db/backup';
@@ -172,7 +173,7 @@
 </script>
 
 <svelte:head>
-	<title>Send by QR — Cosmic Workout</title>
+	<title>Send by QR — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide qr-send">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import { habitStore } from '#lib/stores/habits.svelte';
 	import { baselineStore } from '#lib/stores/baselines.svelte';
@@ -24,7 +25,7 @@
 </script>
 
 <svelte:head>
-	<title>Settings — Cosmic Workout</title>
+	<title>Settings — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide settings-hub">

@@ -5,6 +5,7 @@
 	data like a file restore. Design: docs/roadmap/qr-backup.md.
 -->
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { onDestroy } from 'svelte';
 	import { resolve } from '$app/paths';
 	import {
@@ -232,7 +233,7 @@
 </script>
 
 <svelte:head>
-	<title>Receive by QR — Cosmic Workout</title>
+	<title>Receive by QR — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide qr-receive">

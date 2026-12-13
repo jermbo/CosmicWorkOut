@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import type { ActivityType } from '#lib/db/types';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import { activityStore } from '#lib/stores/activities.svelte';
@@ -12,7 +13,7 @@
 </script>
 
 <svelte:head>
-	<title>Activity — Settings — Cosmic Workout</title>
+	<title>Activity — Settings — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

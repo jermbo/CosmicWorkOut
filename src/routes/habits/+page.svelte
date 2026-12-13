@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { resolve } from '$app/paths';
 	import type { Habit } from '#lib/db/types';
 	import { MOOD_SCALE } from '#lib/db/types';
@@ -93,7 +94,7 @@
 </script>
 
 <svelte:head>
-	<title>Habits — Cosmic Workout</title>
+	<title>Habits — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide habits-page">

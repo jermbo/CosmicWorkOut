@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { todayIso } from '#lib/date';
 	import { yearStore } from '#lib/stores/year.svelte';
 	import { listWrapYears } from '#lib/year/wrap';
@@ -27,7 +28,7 @@
 </script>
 
 <svelte:head>
-	<title>Year — Cosmic Workout</title>
+	<title>Year — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page year-home">

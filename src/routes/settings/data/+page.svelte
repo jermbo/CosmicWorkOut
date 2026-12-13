@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import {
 		clearCustomExercises,
 		clearCustomPrograms,
@@ -205,7 +206,7 @@
 </script>
 
 <svelte:head>
-	<title>Data &amp; backup — Cosmic Workout</title>
+	<title>Data &amp; backup — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

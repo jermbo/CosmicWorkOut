@@ -15,6 +15,7 @@ import type { YearAudit } from '../year/audit.ts';
 import type { GoalPlan } from '#lib/goalPlans/types';
 import { isLegacyBaseline } from '../baselines/logic.ts';
 import { assignTypeIds, starterTypes } from '../activityTypes.ts';
+import { APP_NAME } from '../app.ts';
 
 /**
  * The pure half of backup/restore: the envelope shape, its validation, and the
@@ -136,7 +137,7 @@ export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
 /** Throws BackupValidationError when a file is too large to be a backup. Call before reading it. */
 export function assertBackupSize(bytes: number): void {
 	if (bytes > MAX_BACKUP_BYTES) {
-		throw new BackupValidationError('This file is too large to be a Cosmic Workout backup.');
+		throw new BackupValidationError(`This file is too large to be a ${APP_NAME} backup.`);
 	}
 }
 
@@ -150,12 +151,12 @@ export function parseBackup(text: string): BackupEnvelope {
 	}
 
 	if (typeof parsed !== 'object' || parsed === null) {
-		throw new BackupValidationError('This file is not a Cosmic Workout backup.');
+		throw new BackupValidationError(`This file is not a ${APP_NAME} backup.`);
 	}
 
 	const env = parsed as Partial<BackupEnvelope>;
 	if (env.format !== BACKUP_FORMAT) {
-		throw new BackupValidationError('This file is not a Cosmic Workout backup.');
+		throw new BackupValidationError(`This file is not a ${APP_NAME} backup.`);
 	}
 	if (typeof env.version !== 'number') {
 		throw new BackupValidationError('This backup is missing a version and cannot be restored.');
