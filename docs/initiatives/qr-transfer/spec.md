@@ -1,14 +1,14 @@
 ---
 name: QR transfer — spec
 description: 'Scope for pulling the QR transfer out of QR backup into a module with no framework, which any app can use, with a namespace, a content type, and a compression flag in the format.'
-status: draft
+status: agreed
 ---
 
 [Wiki](../../README.md) › [Backlog](../../features/backlog.md) › QR transfer › Spec
 
 # Spec: QR transfer
 
-Reasons are in the [decision log](decision-log.md). Words are in the [glossary](glossary.md). Decisions 7 to 16 are proposals and are not yet confirmed, so this spec is a draft.
+Reasons are in the [decision log](decision-log.md). Words are in the [glossary](glossary.md).
 
 ## The problem
 
@@ -28,6 +28,7 @@ You send your last two weeks from the phone to the laptop, as before: the same s
    - a. It covers the frame format, splitting and joining, the checksum, compression, the camera and reader, the scan loop, and drawing codes on a canvas
    - b. It is plain TypeScript, with no framework
    - c. It has no storage and no words for the user (decision 13)
+   - d. It ships the density and speed presets as defaults; an app may pass its own numbers instead (decision 17)
 2. The module lives in this repo, in `src/lib/qrTransfer/`, and imports nothing from the app (decisions 4, 15, 16)
    - a. A lint rule refuses an import of the app from inside the folder
    - b. A pure part, which the tests reach in Node, and a browser part

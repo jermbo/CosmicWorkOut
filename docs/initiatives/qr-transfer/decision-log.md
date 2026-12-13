@@ -6,17 +6,17 @@ Send by QR and Receive by QR ([QR Backup](../qr-backup/README.md), v1.12.0) move
 
 ## Today the transfer is mostly generic already
 
-| Part | Fact | Where |
-| ---- | ---- | ----- |
-| Frames | Deflate, base45, CRC-32, split into frames, and a collector that takes frames in any order. No DOM, no app types. Tested in Node | `src/lib/qrBackup/frames.ts`, `frames.test.ts` |
-| Frame prefix | `CW1` is fixed in a constant and again in the parse regex. Another app must use the same prefix or fork the file | `frames.ts` |
-| Payload type | None. A receiver assumes every transfer is a Cosmic Workout backup | `frames.ts`, receive page |
-| Compression | Always on. A tiny payload can come out larger after deflate | `frames.ts` |
-| Camera and reader | The browser's `BarcodeDetector` where it reads QR, else `jsqr` loaded on demand. Camera open, list, stop, mirror. Error messages are English copy for this app | `src/lib/qrBackup/camera.ts` |
-| Drawing | `uqr` makes the module grid; a Svelte component loops the frames on a canvas | `qrMatrix.ts`, `src/lib/components/AnimatedQr.svelte` |
-| Scan loop | Reads each video frame, feeds the collector, tracks progress, stops when complete. Written inside the page, so every app copies it | `src/routes/settings/data/receive/+page.svelte` |
-| Send settings | Density, speed, and the date of the last send, under `cwout:` keys | `src/lib/qrBackup/sendPrefs.ts` |
-| App data | What a backup holds, its checks, a date range, and how it is applied | `summary.ts`, `src/lib/db/backupPayload.ts`, `backup.ts`, `restore.ts` |
+| Part              | Fact                                                                                                                                                           | Where                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Frames            | Deflate, base45, CRC-32, split into frames, and a collector that takes frames in any order. No DOM, no app types. Tested in Node                               | `src/lib/qrBackup/frames.ts`, `frames.test.ts`                         |
+| Frame prefix      | `CW1` is fixed in a constant and again in the parse regex. Another app must use the same prefix or fork the file                                               | `frames.ts`                                                            |
+| Payload type      | None. A receiver assumes every transfer is a Cosmic Workout backup                                                                                             | `frames.ts`, receive page                                              |
+| Compression       | Always on. A tiny payload can come out larger after deflate                                                                                                    | `frames.ts`                                                            |
+| Camera and reader | The browser's `BarcodeDetector` where it reads QR, else `jsqr` loaded on demand. Camera open, list, stop, mirror. Error messages are English copy for this app | `src/lib/qrBackup/camera.ts`                                           |
+| Drawing           | `uqr` makes the module grid; a Svelte component loops the frames on a canvas                                                                                   | `qrMatrix.ts`, `src/lib/components/AnimatedQr.svelte`                  |
+| Scan loop         | Reads each video frame, feeds the collector, tracks progress, stops when complete. Written inside the page, so every app copies it                             | `src/routes/settings/data/receive/+page.svelte`                        |
+| Send settings     | Density, speed, and the date of the last send, under `cwout:` keys                                                                                             | `src/lib/qrBackup/sendPrefs.ts`                                        |
+| App data          | What a backup holds, its checks, a date range, and how it is applied                                                                                           | `summary.ts`, `src/lib/db/backupPayload.ts`, `backup.ts`, `restore.ts` |
 
 ## Decisions
 
@@ -32,9 +32,9 @@ Send by QR and Receive by QR ([QR Backup](../qr-backup/README.md), v1.12.0) move
 5. **It ships in v1.15.0, with App reopen.** Options that were rejected: its own v1.16.0. (Owner, 2026-12-13.)
 6. **The extraction, plus a better wire format; no new feature for the user.** The format gains a namespace for each app, a content type, and a flag for compression. Cosmic Workout still reads codes in the old `CW1` format. Options that were rejected: a pure move of the code, with `CW1` kept as the format; it leaves the copying problem for the second app. Sharing one routine or one habit by QR in the same release; a feature for later, once the format can carry it. (Owner, 2026-12-13.)
 
-## Choices that are not confirmed
+### The format and the module
 
-These are Claude's proposals, made while writing the spec. Each needs a yes from the owner before the build.
+Claude proposed these while writing the spec; the owner approved all of them on 2026-12-13.
 
 7. **The frame format is `QT1:<namespace>:<id>:<index>:<total>:<data>`.** `QT1` marks a QR transfer code, version 1, and is the same in every app. The namespace names the app: 1 to 8 characters, `A`–`Z` and `0`–`9`, since lowercase falls out of the QR alphanumeric set. `id`, `index`, `total`, and the base45 data work as they do today. The reason: a fixed marker lets a receiver tell a code for another app from a code that is not a transfer at all, and say so. An option that was rejected: `<namespace><version>:…`, like `CW1` today; a namespace that ends in a digit reads two ways.
 8. **The type and the compression flag go once, at the start of the payload, not on every frame.** The payload is one flags byte (bit 0: deflated; the other bits must be 0 in version 1), one byte for the length of the type, the type itself (1 to 32 characters, `a`–`z`, `0`–`9`, `-`, `.`), then the body. The CRC-32 covers all of it. The reason: every frame stays as small as it is today, and the checksum protects the header too.
@@ -47,6 +47,14 @@ These are Claude's proposals, made while writing the spec. Each needs a yes from
 15. **A lint rule keeps the folder apart.** ESLint refuses an import of `#lib`, `$lib`, `$app`, or `svelte` from inside it. The reason: nothing else stops an app import from creeping in, and one import would make the move out harder.
 16. **The folder is `src/lib/qrTransfer/`, in two parts.** A pure part (the format, frames, and collector), which the tests reach in Node, and a browser part (camera, reader, scan loop, and drawing to a canvas).
 
+### Defaults
+
+17. **The module ships the density and speed presets as defaults, and an app may pass its own numbers.** Density: low 250, medium 450, high 800 bytes per code. Speed: slow 500, normal 250, fast 150 ms per code. The presets are the numbers tested in QR backup, so another app gets them without copying. An app overrides one by passing a number where it would pass a preset; nothing more. The reason: the owner expects no app to change them, so the override must cost almost no logic. (Owner, 2026-12-13.)
+
+## Choices that are not confirmed
+
+_None._
+
 ## Grill status
 
-Opened 2026-12-13 from a talk about reusing QR backup in other apps. The owner confirmed decisions 1 to 6. Decisions 7 to 16 are proposals in the spec, waiting on the owner.
+Opened 2026-12-13 from a talk about reusing QR backup in other apps. The owner confirmed decisions 1 to 6. Decisions 7 to 16 were proposed in the spec, and the owner approved them the same day. Spec agreed. The owner then settled who owns the presets (decision 17). Next step: build US-083.

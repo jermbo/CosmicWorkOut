@@ -2,7 +2,7 @@
 
 # US-082 — One Spelling: Cosmic Workout
 
-> **Status:** Ready · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [App reopen spec](../../initiatives/app-reopen/spec.md), in scope 9. Reasons: [decision log](../../initiatives/app-reopen/decision-log.md), decision 7.
 

@@ -2,7 +2,7 @@
 
 # v1.15.0 — App reopen and QR transfer
 
-> **Status:** US-081 and US-082 Ready; US-083 Draft, waiting on decisions 7–16 of the QR transfer decision log. No story built yet.
+> **Status:** In progress — US-081 and US-082 built; US-083 and US-084 ready.
 
 A fresh load of the app stamps the name **Cosmic Workout** onto the screen, and the name is spelled one way everywhere. Scope: [App reopen spec](../../initiatives/app-reopen/spec.md). Reasons: [decision log](../../initiatives/app-reopen/decision-log.md). Words: [glossary](../../initiatives/app-reopen/glossary.md).
 
@@ -12,11 +12,12 @@ The QR transfer behind Send and Receive by QR becomes its own module, with no fr
 
 ## Stories
 
-| Story                                    | Title                             | Persona      | Depends on | Status |
-| ---------------------------------------- | --------------------------------- | ------------ | ---------- | ------ |
-| [US-081](./US-081-fresh-load-intro.md)   | Fresh-load Intro                  | Fitness user | —          | Ready  |
-| [US-082](./US-082-one-spelling.md)       | One Spelling: Cosmic Workout      | Fitness user | —          | Ready  |
-| [US-083](./US-083-shared-qr-transfer.md) | QR Backup on a Shared QR Transfer | Fitness user | —          | Draft  |
+| Story                                               | Title                             | Persona      | Depends on | Status |
+| --------------------------------------------------- | --------------------------------- | ------------ | ---------- | ------ |
+| [US-081](./US-081-fresh-load-intro.md)              | Fresh-load Intro                  | Fitness user | —          | Built  |
+| [US-082](./US-082-one-spelling.md)                  | One Spelling: Cosmic Workout      | Fitness user | —          | Built  |
+| [US-083](./US-083-shared-qr-transfer.md)            | QR Backup on a Shared QR Transfer | Fitness user | —          | Ready  |
+| [US-084](./US-084-codes-the-receiver-cannot-use.md) | Codes the Receiver Cannot Use     | Fitness user | US-083     | Ready  |
 
 In scope 10 and 11 of the spec (the logging date, and a workout past midnight) change nothing, so they have no story.
 
@@ -25,6 +26,7 @@ In scope 10 and 11 of the spec (the logging date, and a workout past midnight) c
 The stories of one step can be built at the same time. Each story changes its architecture pages before its code, per the [user story standards](../../standards/user-story-standards.md#the-page-comes-first).
 
 1. US-081, US-082, US-083. US-081 and US-082 share one line: the loading label in the root layout. US-082 and US-083 both touch the Send by QR and Receive by QR pages (US-082 their page titles). Built at the same time, expect small conflicts there.
+2. US-084. It needs the namespace and format version that US-083 puts on every code.
 
 ## Architecture pages to change
 
@@ -34,6 +36,6 @@ The stories of one step can be built at the same time. Each story changes its ar
 - [Glossary](../../glossary.md): Cosmic Workout, fresh load, return, intro (US-081, US-082)
 - Every docs page that names the app: "Cosmic Workout" (US-082)
 - QR transfer (new page, under [Data and backup](../../architecture/data-and-backup.md)): the module, its format, and how another app uses it (US-083)
-- [QR backup](../../architecture/qr-backup.md): what Cosmic Workout sends over the transfer, the old format, and the two messages (US-083)
+- [QR backup](../../architecture/qr-backup.md): what Cosmic Workout sends over the transfer, the old format (US-083); the two messages on Receive by QR (US-084)
 - [Tech stack](../../architecture/tech-stack.md): `uqr` and `jsqr` sit behind the transfer (US-083)
 - [Glossary](../../glossary.md): QR transfer (US-083)

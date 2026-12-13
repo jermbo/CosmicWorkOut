@@ -2,7 +2,7 @@
 
 # US-081 — Fresh-load Intro
 
-> **Status:** Ready · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [App reopen spec](../../initiatives/app-reopen/spec.md), in scope 1–8. Reasons: [decision log](../../initiatives/app-reopen/decision-log.md), decisions 1–6.
 
