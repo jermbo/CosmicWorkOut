@@ -60,6 +60,43 @@
 	--color-text-muted: #8e8c86;
 	--color-text-tertiary: #8e8c86;
 
+	/* Chart colors. Read by src/lib/palette.ts (run `npm run tokens` after editing). */
+	--chart-grid: #262625;
+	--chart-amber: #e5a14b;
+	--chart-pink: #e88fcb;
+	--chart-severe: #e8458b;
+	--chart-vermilion: #e55733;
+	--chart-green: #4ade80;
+
+	/* Habit color swatches: the picker presets, also used by Insights. */
+	--swatch-sky: #60c6ff;
+	--swatch-amber: #f59e0b;
+	--swatch-lavender: #b286fd;
+	--swatch-mint: #34d399;
+	--swatch-pink: #f472b6;
+	--swatch-lime: #b2f042;
+	--swatch-indigo: #818cf8;
+	--swatch-orange: #fb923c;
+	--swatch-teal: #2dd4bf;
+	--swatch-orchid: #e879f9;
+	--swatch-yellow: #facc15;
+	--swatch-slate: #94a3b8;
+
+	/* The Mascot star and the props it carries. */
+	--star-highlight: #fff8d0;
+	--star-shade: oklch(0.72 0.15 75);
+	--star-back: oklch(0.62 0.13 70);
+	--star-shine: #ffffff;
+	--star-blush: oklch(0.76 0.13 30);
+	--prop-ink: #1f222b;
+	--prop-grey: #8a93a3;
+	--prop-light: #f4f6f9;
+	--prop-plum: oklch(0.45 0.13 25);
+	--prop-slate: #3a3f4b;
+	--prop-orange: oklch(0.72 0.17 55);
+	--prop-cream: #fbfaf5;
+	--prop-red: oklch(0.6 0.2 25);
+
 	--font-display: 'Unbounded', sans-serif;
 	--font-body: 'JetBrains Mono', monospace;
 	--font-mono: 'JetBrains Mono', monospace;

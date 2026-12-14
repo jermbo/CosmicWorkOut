@@ -18,7 +18,10 @@
 		"test": "node --test \"src/**/*.test.ts\"",
 		"docs:links": "node scripts/check-doc-links.mjs",
 		"format": "prettier --write .",
-		"icons": "node scripts/build-icons.ts"
+		"icons": "node scripts/build-icons.ts",
+		"tokens": "node scripts/build-palette.ts",
+		"predev": "npm run tokens",
+		"prebuild": "npm run tokens"
 	},
 	"devDependencies": {
 		"@eslint/js": "10.0.1",

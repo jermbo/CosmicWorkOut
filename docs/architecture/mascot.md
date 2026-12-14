@@ -17,7 +17,7 @@ The app records well, but nothing in it used to be glad that you came back. The 
 
 ## Drawn frames only
 
-Each pose and each face is a pixel map in `src/lib/mascot/sprite.ts`, drawn as SVG with square pixels. It moves only by changing frames and by whole pixels of its grid; it is never rotated, stretched, or slid by a tween. `npm run icons` draws the icons from the same maps.
+Each pose and each face is a pixel map in `src/lib/mascot/sprite.ts`, drawn as SVG with square pixels. It moves only by changing frames and by whole pixels of its grid; it is never rotated, stretched, or slid by a tween. `npm run icons` draws the icons from the same maps. The star's and the props' colors are the `--star-*`, `--prop-*`, and `--field-health` tokens in `src/app.css`.
 
 **Props** (the rest timer's workouts) are drawn the same way: small pixel maps in their own colours — a barbell, a bench, dumbbells, speed lines, a sweat drop, a water bottle, a towel. A frame lists its props and whether each sits behind the star (the bench) or in front (a held weight); they move with the star and mirror with it. A prop at a slant, such as the bottle at the mouth, is its own drawing, never a rotation. Lying on the bench and the bottom of a squat are their own body maps too. **Settings › Personalization › Mascot gallery** loops every action with the same component.
 

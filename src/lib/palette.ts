@@ -1,67 +1,66 @@
 /**
- * The app's colors that code uses. This file is the one place to change them.
+ * The app's colors for code: charts, the habit picker, and the Mascot. Every value is a
+ * token from src/app.css, read through COLOR_TOKENS (generated into tokens.generated.ts).
+ * To change a color, edit its token in app.css, then run `npm run tokens`. Dev and build
+ * run it for you.
  *
- * Not here, on purpose:
- * - `src/app.css`: the CSS design tokens. CSS can't import TypeScript, so its `--color-*` and
- *   `--field-*` values must match the `FIELD` values below by hand. Keep them in step.
- * - `static/manifest.webmanifest`, `src/app.html`, and `scripts/build-icons.ts`: the icon and
- *   install colors, which are static files or a build script.
- *
- * Values are hex or oklch strings, used as-is by SVG, canvas, and inline styles.
+ * Not here: the icon and install colors (static/manifest.webmanifest, src/app.html, and
+ * the icon background in scripts/build-icons.ts). Those are static files or a build script.
  */
+import { COLOR_TOKENS } from './tokens.generated.ts';
 
-/** The four domain fields (Training, Habit, Base, Health) and the other named colors. */
+/** The domain fields (Training, Habit, Base, Health) and the other named colors. */
 export const FIELD = {
-	train: '#4ebdf7',
-	habit: '#f8907f',
-	base: '#be9df7',
-	health: '#eed059',
-	active: '#5aca94',
-	red: '#ff6557',
-	paper: '#f2f0ea',
+	train: COLOR_TOKENS['--field-train'],
+	habit: COLOR_TOKENS['--field-habit'],
+	base: COLOR_TOKENS['--field-base'],
+	health: COLOR_TOKENS['--field-health'],
+	active: COLOR_TOKENS['--field-active'],
+	red: COLOR_TOKENS['--color-red'],
+	paper: COLOR_TOKENS['--color-paper'],
 } as const;
 
 /** Chart plot colors: the grid, the ink outline, and the empty and neutral heat cells. */
 export const PLOT = {
-	grid: '#262625',
-	outline: '#0a0a0a',
-	heatEmpty: '#1c1c1b',
-	heatNeutral: '#3a3936',
+	grid: COLOR_TOKENS['--chart-grid'],
+	outline: COLOR_TOKENS['--color-ink'],
+	heatEmpty: COLOR_TOKENS['--color-surface-3'],
+	heatNeutral: COLOR_TOKENS['--color-border'],
 } as const;
 
 /** Extra series colors, beyond the fields. */
 export const SERIES_EXTRA = {
-	amber: '#e5a14b',
-	pink: '#e88fcb',
+	amber: COLOR_TOKENS['--chart-amber'],
+	pink: COLOR_TOKENS['--chart-pink'],
 } as const;
 
 /** Preset swatches offered in the habit color picker, in the order defaults are handed out. */
 export const HABIT_SWATCHES = [
-	{ hex: '#60c6ff', name: 'Sky' },
-	{ hex: '#f59e0b', name: 'Amber' },
-	{ hex: '#b286fd', name: 'Lavender' },
-	{ hex: '#34d399', name: 'Mint' },
-	{ hex: '#f472b6', name: 'Pink' },
-	{ hex: '#b2f042', name: 'Lime' },
-	{ hex: '#818cf8', name: 'Indigo' },
-	{ hex: '#fb923c', name: 'Orange' },
-	{ hex: '#2dd4bf', name: 'Teal' },
-	{ hex: '#e879f9', name: 'Orchid' },
-	{ hex: '#facc15', name: 'Yellow' },
-	{ hex: '#94a3b8', name: 'Slate' },
+	{ hex: COLOR_TOKENS['--swatch-sky'], name: 'Sky' },
+	{ hex: COLOR_TOKENS['--swatch-amber'], name: 'Amber' },
+	{ hex: COLOR_TOKENS['--swatch-lavender'], name: 'Lavender' },
+	{ hex: COLOR_TOKENS['--swatch-mint'], name: 'Mint' },
+	{ hex: COLOR_TOKENS['--swatch-pink'], name: 'Pink' },
+	{ hex: COLOR_TOKENS['--swatch-lime'], name: 'Lime' },
+	{ hex: COLOR_TOKENS['--swatch-indigo'], name: 'Indigo' },
+	{ hex: COLOR_TOKENS['--swatch-orange'], name: 'Orange' },
+	{ hex: COLOR_TOKENS['--swatch-teal'], name: 'Teal' },
+	{ hex: COLOR_TOKENS['--swatch-orchid'], name: 'Orchid' },
+	{ hex: COLOR_TOKENS['--swatch-yellow'], name: 'Yellow' },
+	{ hex: COLOR_TOKENS['--swatch-slate'], name: 'Slate' },
 ] as const;
 
 /** Mood's colors for a good day and a bad day. */
 export const MOOD_COLORS = {
-	good: '#34d399',
-	bad: '#fb923c',
+	good: COLOR_TOKENS['--swatch-mint'],
+	bad: COLOR_TOKENS['--swatch-orange'],
 } as const;
 
 /** Colors for Insights' mood and habit chart series. */
 export const TRACKER_COLORS = {
-	mood: '#e879f9',
-	coffee: '#f59e0b',
-	water: '#60c6ff',
+	mood: COLOR_TOKENS['--swatch-orchid'],
+	coffee: COLOR_TOKENS['--swatch-amber'],
+	water: COLOR_TOKENS['--swatch-sky'],
 } as const;
 
 /** Blood-pressure zone colors, from normal to severe. */
@@ -70,44 +69,44 @@ export const BP_ZONE_COLORS = {
 	elevated: FIELD.health,
 	stage1: SERIES_EXTRA.amber,
 	stage2: FIELD.red,
-	severe: '#e8458b',
+	severe: COLOR_TOKENS['--chart-severe'],
 } as const;
 
 /** The activity chart's palette, in the order activities are given colors. */
 export const ACTIVITY_PALETTE = [
-	'#60c6ff',
-	'#b2f042',
-	'#f472b6',
-	'#f59e0b',
-	'#818cf8',
-	'#e55733',
-	'#34d399',
-	'#b286fd',
-	'#4ade80',
-	'#fb923c',
-	'#e879f9',
-	'#94a3b8',
+	COLOR_TOKENS['--swatch-sky'],
+	COLOR_TOKENS['--swatch-lime'],
+	COLOR_TOKENS['--swatch-pink'],
+	COLOR_TOKENS['--swatch-amber'],
+	COLOR_TOKENS['--swatch-indigo'],
+	COLOR_TOKENS['--chart-vermilion'],
+	COLOR_TOKENS['--swatch-mint'],
+	COLOR_TOKENS['--swatch-lavender'],
+	COLOR_TOKENS['--chart-green'],
+	COLOR_TOKENS['--swatch-orange'],
+	COLOR_TOKENS['--swatch-orchid'],
+	COLOR_TOKENS['--swatch-slate'],
 ] as const;
 
-/** The star's own pixel colors (`--field-health` for the star yellow). Read by the Mascot and the icons. */
+/** The star's own pixel colors. X is the star yellow, the `--field-health` token. */
 export const STAR_PALETTE = {
-	X: 'oklch(0.86 0.14 95)',
-	H: '#fff8d0',
-	S: 'oklch(0.72 0.15 75)',
-	K: 'oklch(0.62 0.13 70)',
-	E: '#0a0a0a',
-	W: '#ffffff',
-	C: 'oklch(0.76 0.13 30)',
+	X: COLOR_TOKENS['--field-health'],
+	H: COLOR_TOKENS['--star-highlight'],
+	S: COLOR_TOKENS['--star-shade'],
+	K: COLOR_TOKENS['--star-back'],
+	E: COLOR_TOKENS['--color-ink'],
+	W: COLOR_TOKENS['--star-shine'],
+	C: COLOR_TOKENS['--star-blush'],
 } as const;
 
 /** The colors of the props the star carries (the Mascot's pixel props). */
 export const PROP_PALETTE = {
-	I: '#1f222b',
-	G: '#8a93a3',
-	L: '#f4f6f9',
-	P: 'oklch(0.45 0.13 25)',
-	F: '#3a3f4b',
-	O: 'oklch(0.72 0.17 55)',
-	T: '#fbfaf5',
-	R: 'oklch(0.6 0.2 25)',
+	I: COLOR_TOKENS['--prop-ink'],
+	G: COLOR_TOKENS['--prop-grey'],
+	L: COLOR_TOKENS['--prop-light'],
+	P: COLOR_TOKENS['--prop-plum'],
+	F: COLOR_TOKENS['--prop-slate'],
+	O: COLOR_TOKENS['--prop-orange'],
+	T: COLOR_TOKENS['--prop-cream'],
+	R: COLOR_TOKENS['--prop-red'],
 } as const;

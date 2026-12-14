@@ -75,6 +75,7 @@ npm run dev    # http://localhost:5678 — also on your LAN for phone testing
 | `npm run build`      | Static production build                  |
 | `npm run preview`    | Serve the production build               |
 | `npm test`           | Pure-logic unit tests (Node test runner) |
+| `npm run tokens`     | Copy the colors in `app.css` into code   |
 | `npm run check`      | TypeScript + Svelte type check           |
 | `npm run lint`       | Prettier + ESLint (writes fixes)         |
 | `npm run docs:links` | Check the wiki's links and anchors       |

@@ -58,7 +58,7 @@ You can make the spacing compact, comfortable, or spacious. Each setting scales 
 
 ## How the patterns are built
 
-Tokens — colours, rules, shadows, timing, fonts — are global. A pattern, such as a colour field or a row of progress blocks, is a small component, as [styling layers](../standards/styling-layers.md) tells. The motion that goes with these rules is in [tap feel](tap-feel.md). The original mockups are in the [inspiration folder](../_inspiration).
+Tokens — colours, rules, shadows, timing, fonts — are global. The colour tokens in `src/app.css` are the source of truth. `npm run tokens` (run by dev and build) copies them, as hex, into `src/lib/tokens.generated.ts`. `src/lib/palette.ts` gives code its colors from that file, so SVG and canvas use the same values as the CSS. A test fails when the generated file is out of date. The exceptions are the manifest, `src/app.html`, and the icon background in `scripts/build-icons.ts`, which can't read the tokens. A pattern, such as a colour field or a row of progress blocks, is a small component, as [styling layers](../standards/styling-layers.md) tells. The motion that goes with these rules is in [tap feel](tap-feel.md). The original mockups are in the [inspiration folder](../_inspiration).
 
 ### Example
 

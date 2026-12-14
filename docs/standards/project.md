@@ -15,27 +15,29 @@ This page holds the facts about the project that a contributor or a tool must kn
 
 ## The facts
 
-| Fact                | Value                                                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Product             | Cosmic Workout — an offline-first tracker for training and daily habits, one user per device                              |
-| Stack               | Svelte 5, SvelteKit with the static adapter, TypeScript, Vite                                                             |
-| Server              | None. The app runs only in the browser                                                                                    |
-| Data                | IndexedDB and localStorage, on the device                                                                                 |
-| Install             | `npm install`                                                                                                             |
-| Run                 | `npm run dev` — port 5678, also on the local network for a phone                                                          |
-| Build               | `npm run build`, then `npm run preview`                                                                                   |
-| Test                | `npm test` — Node's own test runner, pure modules only; runs every `src/**/*.test.ts`                                     |
-| Type check          | `npm run check`                                                                                                           |
-| Lint and format     | `npm run lint` (writes fixes), `npm run format`                                                                           |
-| Docs check          | `npm run docs:links` — links, anchors, page parts, and settings coverage. It fails on an error                            |
-| App icons           | `npm run icons` — draws the icon files in `static/` from the Mascot's pixel maps. Run it after a change to the star       |
-| Inspect data        | Browser tools → Application → IndexedDB → `cosmic-workout`; localStorage keys start with `cwout:`                         |
-| Docs root           | `docs/`                                                                                                                   |
-| Wiki pages          | `docs/README.md`, `docs/vision.md`, `docs/principles.md`, `docs/glossary.md`, `docs/architecture/`, `docs/standards/`     |
-| Not wiki pages      | `docs/features/` (stories, release lists, backlog), `docs/initiatives/` (work notes), `docs/_inspiration/` (design files) |
-| Page rules          | [Page rules](page-rules.md)                                                                                               |
-| Story rules         | [User story standards](user-story-standards.md)                                                                           |
-| How code is written | [Working agreement](working-agreement.md)                                                                                 |
+| Fact                | Value                                                                                                                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product             | Cosmic Workout — an offline-first tracker for training and daily habits, one user per device                                                                                                   |
+| Stack               | Svelte 5, SvelteKit with the static adapter, TypeScript, Vite                                                                                                                                  |
+| Server              | None. The app runs only in the browser                                                                                                                                                         |
+| Data                | IndexedDB and localStorage, on the device                                                                                                                                                      |
+| Install             | `npm install`                                                                                                                                                                                  |
+| Run                 | `npm run dev` — port 5678, also on the local network for a phone                                                                                                                               |
+| Build               | `npm run build`, then `npm run preview`                                                                                                                                                        |
+| Test                | `npm test` — Node's own test runner, pure modules only; runs every `src/**/*.test.ts`                                                                                                          |
+| Type check          | `npm run check`                                                                                                                                                                                |
+| Lint and format     | `npm run lint` (writes fixes), `npm run format`                                                                                                                                                |
+| Docs check          | `npm run docs:links` — links, anchors, page parts, and settings coverage. It fails on an error                                                                                                 |
+| App icons           | `npm run icons` — draws the icon files in `static/` from the Mascot's pixel maps. Run it after a change to the star                                                                            |
+| Colors              | `npm run tokens` — copies the color tokens in `src/app.css` into `src/lib/tokens.generated.ts`. Dev and build run it. Edit colors in `app.css` only; `npm test` fails when the output is stale |
+| Where values live   | App name and slug: `src/lib/app.ts`. localStorage keys: `src/lib/storageKeys.ts`. Colors: `src/app.css`. The manifest and `src/app.html` are static files, set by hand                         |
+| Inspect data        | Browser tools → Application → IndexedDB → `cosmic-workout`; localStorage keys start with `cwout:`                                                                                              |
+| Docs root           | `docs/`                                                                                                                                                                                        |
+| Wiki pages          | `docs/README.md`, `docs/vision.md`, `docs/principles.md`, `docs/glossary.md`, `docs/architecture/`, `docs/standards/`                                                                          |
+| Not wiki pages      | `docs/features/` (stories, release lists, backlog), `docs/initiatives/` (work notes), `docs/_inspiration/` (design files)                                                                      |
+| Page rules          | [Page rules](page-rules.md)                                                                                                                                                                    |
+| Story rules         | [User story standards](user-story-standards.md)                                                                                                                                                |
+| How code is written | [Working agreement](working-agreement.md)                                                                                                                                                      |
 
 ## Why the docs are the memory
 

@@ -43,7 +43,7 @@ An older `cwout:lastActivityType` holds a type name, such as `Run`, not an id. T
 
 ## The rule that keeps the list complete
 
-The backup code has two lists: keys that a backup carries, and keys that it never carries. A unit test fails when the app uses a `cwout:` key that is in neither list. So you cannot add a key and forget to decide about it. When you add a key, add it to one list and to this page.
+The backup code has two lists: keys that a backup carries, and keys that it never carries. A unit test fails when a key in `STORAGE_KEYS` is in neither list, so you cannot add a key and forget to decide about it. A second test fails when a `cwout:` name is written anywhere except `src/lib/storageKeys.ts`. When you add a key: add it to `STORAGE_KEYS`, add it to one backup list, and add a row to this page.
 
 The fields inside `cwout:prefs` are in the [settings object](settings-object.md).
 
