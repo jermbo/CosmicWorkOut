@@ -2,7 +2,7 @@
 
 # US-083 — QR Backup on a Shared QR Transfer
 
-> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** —
+> **Status:** Built · **Persona:** Fitness user · **Depends on:** —
 >
 > **Scope:** [QR transfer spec](../../initiatives/qr-transfer/spec.md), in scope 1–7, 9, 10. Reasons: [decision log](../../initiatives/qr-transfer/decision-log.md), decisions 1–11, 13–17. The messages for codes it cannot use: [US-084](./US-084-codes-the-receiver-cannot-use.md). As built: `src/lib/qrTransfer/` (`core.ts` pure, `browser.ts` camera, reader, scan loop, drawing), `src/lib/qrBackup/transfer.ts` (namespace, type, the `CW1` reader), and `messages.ts` (the words). Checked in the browser with a fake camera fed from a canvas: the send loop decodes as `QT1:CW:`; new codes and `CW1` codes of the same 30 days both reach the confirm with the same counts. Sending and receiving today: [US-057](../v1.12.0/US-057-send-backup-by-qr.md), [US-058](../v1.12.0/US-058-receive-backup-by-qr.md).
 

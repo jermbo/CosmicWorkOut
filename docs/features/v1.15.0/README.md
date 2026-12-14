@@ -2,7 +2,7 @@
 
 # v1.15.0 — App reopen and QR transfer
 
-> **Status:** Built — US-083 and US-084 waiting on hands-on testing, phone to laptop.
+> **Status:** Built — all four stories, tested phone to laptop.
 
 A fresh load of the app stamps the name **Cosmic Workout** onto the screen, and the name is spelled one way everywhere. Scope: [App reopen spec](../../initiatives/app-reopen/spec.md). Reasons: [decision log](../../initiatives/app-reopen/decision-log.md). Words: [glossary](../../initiatives/app-reopen/glossary.md).
 

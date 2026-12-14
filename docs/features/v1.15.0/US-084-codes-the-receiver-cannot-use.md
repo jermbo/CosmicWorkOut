@@ -2,7 +2,7 @@
 
 # US-084 — Codes the Receiver Cannot Use
 
-> **Status:** Built — waiting on hands-on testing · **Persona:** Fitness user · **Depends on:** [US-083](./US-083-shared-qr-transfer.md) — every code must carry its namespace and format version before the receiver can tell why it cannot use one.
+> **Status:** Built · **Persona:** Fitness user · **Depends on:** [US-083](./US-083-shared-qr-transfer.md) — every code must carry its namespace and format version before the receiver can tell why it cannot use one.
 >
 > **As built:** checked in the browser with a fake camera: `QT1:XY:` shows the another-app message, `QT2:CW:` and a `routine` transfer show the newer-version message with no confirm, the camera keeps running, and the phone's codes clear the message and count up.
 >
