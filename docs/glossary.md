@@ -73,6 +73,7 @@ Ask one question: do you want the app to guide you through a routine that repeat
 | Fresh load           | The app starts from nothing: you closed it, or the phone dropped it. The only time the intro plays                   |
 | Return               | The app comes back from the background with no new start. Nothing plays                                              |
 | Intro                | The stamp of the name Cosmic Workout on a fresh load. Not the daily welcome, which is the star's                     |
+| QR transfer          | The module that moves bytes from one screen to a camera as a loop of QR codes, for any app. QR backup runs on it     |
 | Built-in             | Content that ships with the app and comes back on each start                                                         |
 | Custom               | Content that you make. The app never changes it                                                                      |
 

@@ -1,7 +1,7 @@
 <!--
 	Settings → Data & backup → Send by QR (US-057). Shows a backup as a looping
 	sequence of QR codes for another device to scan. This device is the source of
-	truth for whatever it sends. Design: docs/roadmap/qr-backup.md.
+	truth for whatever it sends. Runs on the QR transfer (US-083). Docs: docs/architecture/qr-backup.md.
 -->
 <script lang="ts">
 	import { APP_NAME } from '#lib/app';
@@ -11,15 +11,9 @@
 	import type { BackupScope } from '#lib/db/backup';
 	import { datedCounts } from '#lib/db/backupPayload';
 	import { addDays, formatShortDate, todayIso } from '#lib/date';
-	import {
-		DENSITIES,
-		SPEEDS,
-		buildFrames,
-		deflate,
-		frameCount,
-		loopSeconds,
-	} from '#lib/qrBackup/frames';
-	import type { Density, Speed } from '#lib/qrBackup/frames';
+	import { SPEEDS, buildCodes, encodePayload, loopSeconds } from '#lib/qrTransfer/core';
+	import type { Density, Speed } from '#lib/qrTransfer/core';
+	import { BACKUP_TYPE, QR_NAMESPACE } from '#lib/qrBackup/transfer';
 	import {
 		lastQrBackupDate,
 		loadSendOptions,
@@ -77,8 +71,8 @@
 		}
 	});
 
-	/** The compressed backup for the chosen scope, and what's in it. */
-	let packed = $state.raw<{ bytes: Uint8Array; summary: string } | null>(null);
+	/** The transfer payload for the chosen scope (header + compressed backup), and what's in it. */
+	let packed = $state.raw<{ payload: Uint8Array; summary: string } | null>(null);
 	let prepareError = $state<string | null>(null);
 
 	$effect(() => {
@@ -89,8 +83,8 @@
 		(async () => {
 			try {
 				const envelope = await exportQrBackup(target);
-				const bytes = await deflate(JSON.stringify(envelope));
-				if (!stale) packed = { bytes, summary: describeCounts(datedCounts(envelope)) };
+				const payload = await encodePayload(BACKUP_TYPE, JSON.stringify(envelope));
+				if (!stale) packed = { payload, summary: describeCounts(datedCounts(envelope)) };
 			} catch (err) {
 				console.error('[qr-send] could not build the backup', err);
 				if (!stale) prepareError = 'Could not build the backup. Please try again.';
@@ -101,12 +95,12 @@
 		};
 	});
 
-	let frames = $derived(packed ? buildFrames(packed.bytes, DENSITIES[density]) : []);
+	let codes = $derived(packed ? buildCodes(QR_NAMESPACE, packed.payload, density) : []);
 	let estimate = $derived.by(() => {
 		if (!packed) return null;
-		const codes = frameCount(packed.bytes.length, density);
-		const seconds = Math.max(1, Math.round(loopSeconds(codes, speed)));
-		return `${codes} ${codes === 1 ? 'code' : 'codes'} · about ${seconds} s per loop`;
+		const count = codes.length;
+		const seconds = Math.max(1, Math.round(loopSeconds(count, speed)));
+		return `${count} ${count === 1 ? 'code' : 'codes'} · about ${seconds} s per loop`;
 	});
 
 	let rangeLabel = $derived(
@@ -282,7 +276,7 @@
 		<div class="qr-send__stage">
 			<div class="qr-send__code">
 				<AnimatedQr
-					{frames}
+					{codes}
 					intervalMs={SPEEDS[speed]}
 					bind:current
 				/>
@@ -291,7 +285,7 @@
 				class="qr-send__counter"
 				aria-live="off"
 			>
-				Code {current + 1} / {frames.length}
+				Code {current + 1} / {codes.length}
 			</p>
 			<p class="qr-send__tip">
 				{rangeLabel} · Turn your screen brightness up and hold the phone steady, filling about half the

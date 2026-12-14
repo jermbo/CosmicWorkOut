@@ -2,7 +2,7 @@
 	Settings → Data & backup → Receive by QR (US-058). Scans the looping QR codes from
 	Send by QR, checks the result, and — after a confirm — writes it. A date-range
 	backup replaces only this device's records in that range; Everything replaces all
-	data like a file restore. Design: docs/roadmap/qr-backup.md.
+	data like a file restore. Runs on the QR transfer (US-083, US-084). Docs: docs/architecture/qr-backup.md.
 -->
 <script lang="ts">
 	import { APP_NAME } from '#lib/app';
@@ -29,16 +29,25 @@
 	import { STORAGE_KEYS } from '#lib/storageKeys';
 	import { feedback } from '#lib/feedback';
 	import {
-		cameraErrorMessage,
-		cameraUnavailableReason,
+		cameraProblem,
+		cameraUnavailable,
 		createQrReader,
 		listCameras,
 		openCamera,
 		shouldMirror,
+		startScanner,
 		stopCamera,
-	} from '#lib/qrBackup/camera';
-	import type { QrReader } from '#lib/qrBackup/camera';
-	import { FrameCollector, inflate } from '#lib/qrBackup/frames';
+	} from '#lib/qrTransfer/browser';
+	import type { QrReader } from '#lib/qrTransfer/browser';
+	import { decodeText } from '#lib/qrTransfer/core';
+	import type { ReceiveReport, Transfer } from '#lib/qrTransfer/core';
+	import {
+		FOREIGN_CODES,
+		NEWER_CODES,
+		cameraProblemMessage,
+		cameraUnavailableMessage,
+	} from '#lib/qrBackup/messages';
+	import { createBackupReceiver } from '#lib/qrBackup/transfer';
 	import { countLabel } from '#lib/qrBackup/summary';
 	import { sessionStore } from '#lib/stores/session.svelte';
 	import Button from '#lib/components/Button.svelte';
@@ -73,7 +82,7 @@
 	let cameras = $state<MediaDeviceInfo[]>([]);
 	let cameraId = $state('');
 
-	const collector = new FrameCollector();
+	const receiver = createBackupReceiver();
 	let received = $state(0);
 	let total = $state(0);
 	let have = $state<boolean[]>([]);
@@ -82,17 +91,29 @@
 	let applying = $state(false);
 	let applyError = $state<string | null>(null);
 
-	/** Bumped to end the current scan loop. */
-	let loopToken = 0;
+	/** Why the codes in view can't be used: another app's, or a newer version's (US-084). */
+	let notice = $state<string | null>(null);
+
+	/** Ends the current scan loop. */
+	let stopLoop: (() => void) | null = null;
 
 	function syncProgress() {
-		received = collector.received;
-		total = collector.total;
-		have = Array.from({ length: collector.total }, (_, i) => collector.has(i));
+		received = receiver.received;
+		total = receiver.total;
+		have = Array.from({ length: receiver.total }, (_, i) => receiver.has(i));
+	}
+
+	function handleReport(report: ReceiveReport) {
+		if (report === 'foreign') notice = FOREIGN_CODES;
+		else if (report === 'newer') notice = NEWER_CODES;
+		else notice = null;
+		// A newer-type transfer resets the receiver, so progress changes then too.
+		if (report !== 'duplicate' && report !== 'foreign') syncProgress();
 	}
 
 	async function startCamera(deviceId?: string) {
-		error = cameraUnavailableReason();
+		const unavailable = cameraUnavailable();
+		error = unavailable ? cameraUnavailableMessage(unavailable) : null;
 		if (error || !video) return;
 		void requestPersistentStorage();
 		phase = 'starting';
@@ -109,56 +130,40 @@
 		} catch (err) {
 			console.error('[qr-receive] camera failed', err);
 			stopScanning();
-			error = cameraErrorMessage(err);
+			error = cameraProblemMessage(cameraProblem(err));
 			phase = 'idle';
 			return;
 		}
 		phase = 'scanning';
-		void scanLoop(++loopToken);
+		stopLoop = startScanner({
+			video,
+			reader,
+			receiver,
+			onReport: handleReport,
+			onComplete: (transfer) => void finish(transfer),
+			onError: (err) => {
+				console.error('[qr-receive] transfer failed', err);
+				stopScanning();
+				error = 'Some codes were misread, so nothing was saved. Start the camera to scan again.';
+				resetTransfer();
+			},
+		});
 	}
 
 	function stopScanning() {
-		loopToken++;
+		stopLoop?.();
+		stopLoop = null;
+		notice = null;
 		stopCamera(stream);
 		stream = null;
 		if (video) video.srcObject = null;
 	}
 
-	function nextVideoFrame(el: HTMLVideoElement): Promise<void> {
-		return new Promise((done) => {
-			if ('requestVideoFrameCallback' in el) el.requestVideoFrameCallback(() => done());
-			else requestAnimationFrame(() => done());
-		});
-	}
-
-	async function scanLoop(token: number) {
-		while (token === loopToken && video && reader) {
-			if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-				let texts: string[] = [];
-				try {
-					texts = await reader.read(video);
-				} catch (err) {
-					console.warn('[qr-receive] read failed', err);
-				}
-				if (token !== loopToken) return;
-				for (const text of texts) {
-					const result = collector.add(text);
-					if (result === 'added' || result === 'restarted') syncProgress();
-				}
-				if (collector.complete) {
-					void finish();
-					return;
-				}
-			}
-			await nextVideoFrame(video);
-		}
-	}
-
-	async function finish() {
+	async function finish(transfer: Transfer) {
 		phase = 'checking';
 		stopScanning();
 		try {
-			const text = await inflate(collector.assemble());
+			const text = decodeText(transfer.body);
 			const envelope = parseBackup(text);
 			const scope = scopeOf(envelope);
 			let replacing: Received['replacing'] = null;
@@ -187,7 +192,7 @@
 	}
 
 	function resetTransfer() {
-		collector.reset();
+		receiver.reset();
 		syncProgress();
 		pending = null;
 		applyError = null;
@@ -286,6 +291,8 @@
 			>
 				{#if phase === 'starting'}
 					Starting camera…
+				{:else if notice}
+					{notice}
 				{:else if total === 0}
 					Looking for codes…
 				{:else}

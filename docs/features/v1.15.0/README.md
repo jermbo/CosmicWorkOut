@@ -2,7 +2,7 @@
 
 # v1.15.0 — App reopen and QR transfer
 
-> **Status:** In progress — US-081 and US-082 built; US-083 and US-084 ready.
+> **Status:** Built — US-083 and US-084 waiting on hands-on testing, phone to laptop.
 
 A fresh load of the app stamps the name **Cosmic Workout** onto the screen, and the name is spelled one way everywhere. Scope: [App reopen spec](../../initiatives/app-reopen/spec.md). Reasons: [decision log](../../initiatives/app-reopen/decision-log.md). Words: [glossary](../../initiatives/app-reopen/glossary.md).
 
@@ -16,8 +16,8 @@ The QR transfer behind Send and Receive by QR becomes its own module, with no fr
 | --------------------------------------------------- | --------------------------------- | ------------ | ---------- | ------ |
 | [US-081](./US-081-fresh-load-intro.md)              | Fresh-load Intro                  | Fitness user | —          | Built  |
 | [US-082](./US-082-one-spelling.md)                  | One Spelling: Cosmic Workout      | Fitness user | —          | Built  |
-| [US-083](./US-083-shared-qr-transfer.md)            | QR Backup on a Shared QR Transfer | Fitness user | —          | Ready  |
-| [US-084](./US-084-codes-the-receiver-cannot-use.md) | Codes the Receiver Cannot Use     | Fitness user | US-083     | Ready  |
+| [US-083](./US-083-shared-qr-transfer.md)            | QR Backup on a Shared QR Transfer | Fitness user | —          | Built  |
+| [US-084](./US-084-codes-the-receiver-cannot-use.md) | Codes the Receiver Cannot Use     | Fitness user | US-083     | Built  |
 
 In scope 10 and 11 of the spec (the logging date, and a workout past midnight) change nothing, so they have no story.
 

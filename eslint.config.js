@@ -34,6 +34,25 @@ export default defineConfig(
 		},
 	},
 	{
+		// The QR transfer is a module for any app, so it imports nothing from this one
+		// (docs/architecture/qr-transfer.md).
+		files: ['src/lib/qrTransfer/**'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						{
+							// A regex, because `#` starts a comment in gitignore-style groups.
+							regex: '^(#lib|\\$lib|\\$app|svelte)(/|$)|^\\.\\./',
+							message: 'The QR transfer imports nothing from the app.',
+						},
+					],
+				},
+			],
+		},
+	},
+	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {},
