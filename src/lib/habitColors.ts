@@ -1,44 +1,22 @@
 import type { Habit } from '#lib/db/types';
+import { HABIT_SWATCHES, MOOD_COLORS } from './palette.ts';
 
 /*
  * Habit colors (v1.10.0, US-042). Pure — tested in src/lib/habitColors.test.ts.
  * Each habit has one base color; Mood also has a color for bad days.
+ * The swatch hex values and names live in src/lib/palette.ts.
  */
 
 /** Preset swatches offered in the picker, and the order defaults are handed out in. */
-export const HABIT_COLOR_PALETTE = [
-	'#60c6ff',
-	'#f59e0b',
-	'#b286fd',
-	'#34d399',
-	'#f472b6',
-	'#b2f042',
-	'#818cf8',
-	'#fb923c',
-	'#2dd4bf',
-	'#e879f9',
-	'#facc15',
-	'#94a3b8',
-] as const;
+export const HABIT_COLOR_PALETTE: string[] = HABIT_SWATCHES.map((s) => s.hex);
 
 /** Spoken names for swatches (screen readers). */
-export const COLOR_NAMES: Record<string, string> = {
-	'#60c6ff': 'Sky',
-	'#f59e0b': 'Amber',
-	'#b286fd': 'Lavender',
-	'#34d399': 'Mint',
-	'#f472b6': 'Pink',
-	'#b2f042': 'Lime',
-	'#818cf8': 'Indigo',
-	'#fb923c': 'Orange',
-	'#2dd4bf': 'Teal',
-	'#e879f9': 'Orchid',
-	'#facc15': 'Yellow',
-	'#94a3b8': 'Slate',
-};
+export const COLOR_NAMES: Record<string, string> = Object.fromEntries(
+	HABIT_SWATCHES.map((s) => [s.hex, s.name]),
+);
 
-export const MOOD_DEFAULT_GOOD = '#34d399';
-export const MOOD_DEFAULT_BAD = '#fb923c';
+export const MOOD_DEFAULT_GOOD = MOOD_COLORS.good;
+export const MOOD_DEFAULT_BAD = MOOD_COLORS.bad;
 
 /**
  * First palette color no other habit uses, so the first several habits are

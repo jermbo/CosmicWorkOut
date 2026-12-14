@@ -1,6 +1,7 @@
 import type { Habit, HabitLog } from '#lib/db/types';
 import { withAlpha } from '../charts/color.ts';
 import { habitColor, moodBadColor } from '../habitColors.ts';
+import { PLOT } from '../palette.ts';
 
 /*
  * All-habits heat chart shading (v1.10.0, US-041). Pure — tested in
@@ -11,9 +12,9 @@ import { habitColor, moodBadColor } from '../habitColors.ts';
  */
 
 /** Painted when a day has nothing logged — distinct from the lightest 10% step. */
-export const HEAT_EMPTY = '#1c1c1b';
+export const HEAT_EMPTY = PLOT.heatEmpty;
 /** Mood logged as exactly 0 — "logged, neutral". */
-export const HEAT_NEUTRAL = '#3a3936';
+export const HEAT_NEUTRAL = PLOT.heatNeutral;
 
 export type HeatKind = 'empty' | 'level' | 'neutral' | 'positive' | 'negative';
 

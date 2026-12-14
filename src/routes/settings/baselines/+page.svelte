@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import type { Baseline } from '#lib/db/types';
 	import { baselineStore } from '#lib/stores/baselines.svelte';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
@@ -82,7 +83,7 @@
 </script>
 
 <svelte:head>
-	<title>Baselines — CosmicWorkOut</title>
+	<title>Baselines — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

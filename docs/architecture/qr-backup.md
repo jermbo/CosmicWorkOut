@@ -34,19 +34,15 @@ sequenceDiagram
   R->>R: ask, then apply
 ```
 
-The sender compresses the JSON and splits the bytes into frames. Each frame is one QR code with this form:
+The backup travels over the [QR transfer](qr-transfer.md), with the namespace `CW` and the type `backup`: each code starts `QT1:CW:`. Each code holds 250, 450, or 800 bytes (low, medium, or high density), and shows for 500, 250, or 150 ms (slow, normal, or fast). A lower density makes a code that a weak camera reads more easily.
 
-```text
-CW1:<id>:<index>:<total>:<data in base45>
-```
-
-- `id` is the CRC-32 of the whole compressed backup, as 8 hex digits. It names the transfer and is the checksum.
-- Every character is in the QR alphanumeric set, which packs about 30% more data into a code than byte mode.
-- Each frame holds 250, 450, or 800 bytes (low, medium, or high density), and shows for 500, 250, or 150 ms (slow, normal, or fast). A lower density makes a code that a weak camera reads more easily.
+The receiver also reads the app's older codes, `CW1:<id>:<index>:<total>:<data>`, so a phone that has not updated can still send. An older receiver does not read the new codes.
 
 ## The receiver
 
 The receiver keeps each frame that it has not seen, in any order, so a missed frame comes round again in the next loop. A frame with a new id, or the same id with a new total, starts a new transfer. When every frame is in, the receiver joins them, checks the CRC against the id, and unpacks. It then shows what it will change and asks first.
+
+Codes it cannot use change nothing, and the camera keeps running. Another app's codes show "These codes are from another app." A newer format, or a type other than `backup`, shows "These codes were made by a newer version. Update the app, then scan again." The message clears when this app's codes come into view.
 
 ## How each range applies
 

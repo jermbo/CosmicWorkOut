@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { activityStore } from '#lib/stores/activities.svelte';
 	import { loggingContext } from '#lib/stores/loggingContext.svelte';
 	import ActivityLogSheet from '#lib/components/ActivityLogSheet.svelte';
@@ -37,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>Activity — CosmicWorkOut</title>
+	<title>Activity — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page log-page">

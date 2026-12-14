@@ -6,19 +6,19 @@ Two separate seasonal experiences — Year wrap (what you logged) and Year audit
 
 ## The state of today
 
-| Part | Fact | Where |
-| ---- | ---- | ----- |
-| Look-back UI | Insights has six charts, one shared range (This week, Last 7d, MTD, **YTD**, Custom). No narrative or slideshow | [Insights](../../architecture/insights.md), `src/lib/chart-utils.ts` |
-| Headline stats | **This month** card (workouts, streak, habit days, new records) is designed but not built | [US-054](../../features/v1.10.0/US-054-this-month-card.md) |
-| Personal bests | **Personal records** (strength) are designed but not built | [US-053](../../features/v1.10.0/US-053-personal-records.md) |
-| Streaks | One streak per tracker (T/H/A/P/B), shown on Overview only; star can talk about them | [Streaks](../../architecture/week-streak.md) |
-| Daily hook | First Overview open of the day: in-place Mascot wave + one line; no full-screen takeover | [Mascot](../../architecture/mascot.md), US-067 |
-| Bottom bar | Four tabs: Overview, Workout (while on), Insights, Settings. Trackers open from Overview cards | [Navigation](../../architecture/navigation.md) |
-| "Goal" in the glossary | A **goal** is a focus lift on a workout plan, not a life resolution | [Glossary](../../glossary.md) |
-| Habit targets | Each habit may have an optional **daily goal** (counter or toggle) | [Glossary](../../glossary.md), [Habits](../../architecture/habits.md) |
-| Year boundaries | Streak math uses ISO weeks across year boundaries (tested) | `src/lib/streak.test.ts` |
-| Data scope | All records stay on the device; no accounts, no feed, no server | [Vision](../../vision.md) |
-| Product shape | Small surface area: remove before you add; logging must stay under five seconds | [Principles](../../principles.md) |
+| Part                   | Fact                                                                                                            | Where                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Look-back UI           | Insights has six charts, one shared range (This week, Last 7d, MTD, **YTD**, Custom). No narrative or slideshow | [Insights](../../architecture/insights.md), `src/lib/chart-utils.ts`  |
+| Headline stats         | **This month** card (workouts, streak, habit days, new records) is designed but not built                       | [US-054](../../features/v1.10.0/US-054-this-month-card.md)            |
+| Personal bests         | **Personal records** (strength) are designed but not built                                                      | [US-053](../../features/v1.10.0/US-053-personal-records.md)           |
+| Streaks                | One streak per tracker (T/H/A/P/B), shown on Overview only; star can talk about them                            | [Streaks](../../architecture/week-streak.md)                          |
+| Daily hook             | First Overview open of the day: in-place Mascot wave + one line; no full-screen takeover                        | [Mascot](../../architecture/mascot.md), US-067                        |
+| Bottom bar             | Four tabs: Overview, Workout (while on), Insights, Settings. Trackers open from Overview cards                  | [Navigation](../../architecture/navigation.md)                        |
+| "Goal" in the glossary | A **goal** is a focus lift on a workout plan, not a life resolution                                             | [Glossary](../../glossary.md)                                         |
+| Habit targets          | Each habit may have an optional **daily goal** (counter or toggle)                                              | [Glossary](../../glossary.md), [Habits](../../architecture/habits.md) |
+| Year boundaries        | Streak math uses ISO weeks across year boundaries (tested)                                                      | `src/lib/streak.test.ts`                                              |
+| Data scope             | All records stay on the device; no accounts, no feed, no server                                                 | [Vision](../../vision.md)                                             |
+| Product shape          | Small surface area: remove before you add; logging must stay under five seconds                                 | [Principles](../../principles.md)                                     |
 
 ## Decisions
 
@@ -94,3 +94,5 @@ Owner confirmed the decision list and scope (decision 27) on 2026-12-05. Holes H
 34. **The last Year wrap slide plays a unique Mascot action, wrapFinale** (triple leap, spin, confetti sway), after a random way in, with floating field-colour sparks around the star. Not the session-done dance and not the December invite wrapDance. With Mascot motion off or reduced motion, the star stands idle. The reason: the owner wants a fun year's-end beat inspired by workout complete, but its own move.
 35. **Year audit has no Keep / Tweak / Add toggle.** Each step is review + edit/add in place, then Next. Keep this snapshots the live habits, baselines, and goal as they are. This changes decision 14's keep/tweak/add choices as a UI. The reason: with inline edit, the toggle duplicated the action and confused the flow.
 36. **Year audit can remove a habit or baseline in place.** The list is tap-to-open; Remove lives in the edit sheet (with a Keep it / Remove confirm). Logs stay on the device as today. The reason: the owner needs to drop things during the yearly check, and row-level Edit/Remove/Sure buttons were confusing on a phone.
+37. **Insights gets no "Last year" range.** To look at a past year in charts, you use Custom (1 January to 31 December). The reason: Custom already covers it, and the range bar stays at five choices. An option that was rejected: a "Last year" preset, raised because YTD is almost empty in early January.
+38. **The year boundary needs no rollover step.** Every record keeps its own local date, and Year home, Year wrap, and kept audits read those dates each time. On 1 January nothing is moved, copied, or cleared. A kept audit is one record per year, so a 2027 Keep this leaves 2026 as it was. To check it by hand, fake the device date in a private window (so no fake-dated logs reach real data) and step through December, early January, March, and the next December. The reason: the owner has users now and wants to be sure that 2026 stays whole and apart in 2027. What happens when the app returns across a day boundary is in [App reopen](../app-reopen/decision-log.md).

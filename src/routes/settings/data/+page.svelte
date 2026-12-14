@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import {
 		clearCustomExercises,
 		clearCustomPrograms,
@@ -24,6 +25,7 @@
 	import { programStore } from '#lib/stores/program.svelte';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import { toastStore } from '#lib/stores/toast.svelte';
+	import { STORAGE_KEYS } from '#lib/storageKeys';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import SettingsSubHeader from '#lib/components/SettingsSubHeader.svelte';
 	import SettingsGroup from '#lib/components/SettingsGroup.svelte';
@@ -96,8 +98,8 @@
 
 	// Receive by QR reloads into this page after writing; say it worked (US-058).
 	onMount(() => {
-		if (sessionStorage.getItem('cwout:qrReceived')) {
-			sessionStorage.removeItem('cwout:qrReceived');
+		if (sessionStorage.getItem(STORAGE_KEYS.qrReceived)) {
+			sessionStorage.removeItem(STORAGE_KEYS.qrReceived);
 			toastStore.show('Backup received.');
 		}
 	});
@@ -205,7 +207,7 @@
 </script>
 
 <svelte:head>
-	<title>Data &amp; backup — CosmicWorkOut</title>
+	<title>Data &amp; backup — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

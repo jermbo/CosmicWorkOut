@@ -3,7 +3,7 @@
 	import { pie, polar, radialArc } from '@tanstack/charts/polar';
 	import { Chart } from '@tanstack/charts/svelte';
 	import { activityStore } from '#lib/stores/activities.svelte';
-	import { ACTIVITY_PALETTE } from '#lib/chart-utils';
+	import { ACTIVITY_PALETTE } from '#lib/palette';
 	import { chartTooltip } from '#lib/charts/theme';
 	import { countByType } from '#lib/activityTypes';
 

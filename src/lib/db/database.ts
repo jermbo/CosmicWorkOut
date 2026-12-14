@@ -19,13 +19,15 @@ import { generateGoalPlanSampleData } from '#lib/goalPlans/sampleData';
 import { toastStore } from '#lib/stores/toast.svelte';
 import { assignTypeIds, mergeDuplicateNames, starterTypes } from '#lib/activityTypes';
 import { generateId } from '#lib/utils';
+import { APP_SLUG } from '#lib/app';
+import { STORAGE_KEYS } from '#lib/storageKeys';
 
 function reportWriteError(error: unknown): void {
 	console.error('IndexedDB write failed:', error);
 	toastStore.error("Couldn't save your changes. Please try again.");
 }
 
-const DB_NAME = 'cosmic-workout';
+const DB_NAME = APP_SLUG;
 const DB_VERSION = 13;
 
 /** Every IndexedDB object store — keep in sync with onupgradeneeded. */
@@ -450,7 +452,7 @@ async function pausePlansSupersededBySeed(seeded: GoalPlan[]): Promise<void> {
 
 /** Make the seeded program the one active plan — exactly one is ever active (US-052). */
 function activateSeededProgram(programId: string): void {
-	localStorage.setItem('cwout:activeProgramIds', JSON.stringify([programId]));
+	localStorage.setItem(STORAGE_KEYS.activeProgramIds, JSON.stringify([programId]));
 }
 
 export async function clearCustomExercises(): Promise<void> {
@@ -485,16 +487,16 @@ export async function clearCustomPrograms(): Promise<void> {
 
 export async function clearWorkoutSessions(): Promise<void> {
 	await clearStores(['sessions', 'itemLastUsed']);
-	localStorage.removeItem('cwout:activeSession');
-	localStorage.removeItem('cwout:activeProgramId');
-	localStorage.removeItem('cwout:activeProgramIds');
+	localStorage.removeItem(STORAGE_KEYS.activeSession);
+	localStorage.removeItem(STORAGE_KEYS.activeProgramId);
+	localStorage.removeItem(STORAGE_KEYS.activeProgramIds);
 	location.reload();
 }
 
 export async function clearActivityLog(): Promise<void> {
 	// The list of types resets with the log (US-062); initDB writes the starter types.
 	await clearStores(['activities', 'activityTypes']);
-	localStorage.removeItem('cwout:lastActivityType');
+	localStorage.removeItem(STORAGE_KEYS.lastActivityType);
 	location.reload();
 }
 
@@ -539,12 +541,12 @@ export async function clearGoalPlansData(): Promise<void> {
 	});
 	// Drop backing programs from the active list if they were running.
 	try {
-		const raw = localStorage.getItem('cwout:activeProgramIds');
+		const raw = localStorage.getItem(STORAGE_KEYS.activeProgramIds);
 		const ids: string[] = raw ? (JSON.parse(raw) as string[]) : [];
 		if (Array.isArray(ids) && programIds.length > 0) {
 			const drop = new Set(programIds);
 			localStorage.setItem(
-				'cwout:activeProgramIds',
+				STORAGE_KEYS.activeProgramIds,
 				JSON.stringify(ids.filter((id) => !drop.has(id))),
 			);
 		}
@@ -556,9 +558,9 @@ export async function clearGoalPlansData(): Promise<void> {
 
 export async function clearEverything(): Promise<void> {
 	await clearWorkoutData();
-	localStorage.removeItem('cwout:activeSession');
-	localStorage.removeItem('cwout:activeProgramId');
-	localStorage.removeItem('cwout:activeProgramIds');
+	localStorage.removeItem(STORAGE_KEYS.activeSession);
+	localStorage.removeItem(STORAGE_KEYS.activeProgramId);
+	localStorage.removeItem(STORAGE_KEYS.activeProgramIds);
 	location.reload();
 }
 

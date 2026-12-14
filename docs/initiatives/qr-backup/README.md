@@ -4,7 +4,8 @@
 
 > **Status:** Built in **[v1.12.0](../../features/v1.12.0/README.md)** — [US-057](../../features/v1.12.0/US-057-send-backup-by-qr.md) (send) and [US-058](../../features/v1.12.0/US-058-receive-backup-by-qr.md) (receive). Waiting on a real phone-to-webcam test.  
 > **Origin:** [US-028 Phase 2](../../features/v1.7.0/US-028-data-export-backup.md)  
-> **Depends on:** Phase 1 file export/import (shipped on Settings → Data)
+> **Depends on:** Phase 1 file export/import (shipped on Settings → Data)  
+> **Later:** From v1.15.0 the frames, camera, and scan loop are the shared [QR transfer](../qr-transfer/spec.md), and the frame format below is the old one.
 
 Back up data from one device to another by pointing a camera at a screen. The sending device shows an **animated QR code**; the receiving device scans it and writes the data. No file, no network, no pairing.
 

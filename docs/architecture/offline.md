@@ -37,7 +37,7 @@ Each build has its own version, and the name of the saved copy holds that versio
 
 ## Install on a phone
 
-The app has a manifest and icons, so a phone can add it to the home screen. It then opens like an app, with no browser bar. Install and the service worker need a secure origin: HTTPS, or `localhost`. The dev server on the local network is plain HTTP, so a phone that uses it gets no offline copy. On iPhone, you install by hand: Share, then Add to Home Screen.
+The app has a manifest and icons, so a phone can add it to the home screen. The manifest names the app Cosmic Workout, and the label under the icon is the short name, Cosmic. It then opens like an app, with no browser bar. Install and the service worker need a secure origin: HTTPS, or `localhost`. The dev server on the local network is plain HTTP, so a phone that uses it gets no offline copy. On iPhone, you install by hand: Share, then Add to Home Screen.
 
 ### Example
 

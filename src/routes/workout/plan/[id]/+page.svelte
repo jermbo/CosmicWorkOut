@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -124,7 +125,7 @@
 </script>
 
 <svelte:head>
-	<title>{program?.name ?? 'Plan'} — CosmicWorkOut</title>
+	<title>{program?.name ?? 'Plan'} — {APP_NAME}</title>
 </svelte:head>
 
 {#if program}

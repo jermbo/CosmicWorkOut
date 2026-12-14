@@ -5,6 +5,8 @@
  * drawn from the same maps (scripts/build-icons.ts). Pure: no DOM.
  */
 
+import { PROP_PALETTE, STAR_PALETTE } from '../palette.ts';
+
 /** A 16×15 body map. `X` is star. */
 type BodyMap = readonly string[];
 
@@ -440,17 +442,6 @@ export type PropAt = {
 };
 
 /** The props' colours: iron, steel grey, light, bench pad and frame, bottle orange, towel and its stripe. */
-export const PROP_PALETTE = {
-	I: '#1f222b',
-	G: '#8a93a3',
-	L: '#f4f6f9',
-	P: 'oklch(0.45 0.13 25)',
-	F: '#3a3f4b',
-	O: 'oklch(0.72 0.17 55)',
-	T: '#fbfaf5',
-	R: 'oklch(0.6 0.2 25)',
-} as const;
-
 type PropColor = keyof typeof PROP_PALETTE;
 export type PropPixel = readonly [x: number, y: number, fill: string];
 
@@ -480,15 +471,8 @@ export function propPixels(frame: Frame, flip = false): { back: PropPixel[]; fro
  * The colours. X: star yellow, the `--field-health` token. H: light from the top
  * left. S: shade. K: the back of the star. E: eye and mouth. W: eye shine. C: blush.
  */
-export const PALETTE = {
-	X: 'oklch(0.86 0.14 95)',
-	H: '#fff8d0',
-	S: 'oklch(0.72 0.15 75)',
-	K: 'oklch(0.62 0.13 70)',
-	E: '#0a0a0a',
-	W: '#ffffff',
-	C: 'oklch(0.76 0.13 30)',
-} as const;
+/** The star's colors. Defined in src/lib/palette.ts. */
+export const PALETTE = STAR_PALETTE;
 
 export type ColorKey = keyof typeof PALETTE;
 

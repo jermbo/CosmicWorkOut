@@ -1,6 +1,6 @@
 ---
 name: Tech stack
-description: 'The framework, the tools, and the few dependencies of CosmicWorkOut, and the reason for each choice.'
+description: 'The framework, the tools, and the few dependencies of Cosmic Workout, and the reason for each choice.'
 altitude: part
 tags:
   - architecture
@@ -38,7 +38,7 @@ Each package must earn its place. The app has a handful of runtime packages: the
 
 ### Example
 
-The QR backup needs to draw a QR code and to read one from a camera. A browser cannot draw a QR code, and not every browser can read one, so two small libraries earn their place. The custom range in Insights needs a date picker, but the date input of the browser does the job. So no date library ships.
+The QR backup needs to draw a QR code and to read one from a camera. A browser cannot draw a QR code, and not every browser can read one, so two small libraries earn their place. Only the [QR transfer](qr-transfer.md) module imports them. The custom range in Insights needs a date picker, but the date input of the browser does the job. So no date library ships.
 
 ## Motion
 

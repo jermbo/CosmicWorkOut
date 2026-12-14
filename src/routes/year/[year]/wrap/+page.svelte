@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { todayIso } from '#lib/date';
@@ -61,7 +62,7 @@
 <svelte:window onkeydown={onKey} />
 
 <svelte:head>
-	<title>{open ? `${year} Year wrap` : 'Year wrap'} — CosmicWorkOut</title>
+	<title>{open ? `${year} Year wrap` : 'Year wrap'} — {APP_NAME}</title>
 </svelte:head>
 
 {#if !open}

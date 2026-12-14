@@ -5,46 +5,14 @@ import { deflateSync, crc32 } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PALETTE, STANDING, framePixels, type ColorKey } from '../src/lib/mascot/sprite.ts';
+import { APP_NAME } from '../src/lib/app.ts';
+import { toRgb, type RGB } from './color-convert.ts';
 
 const STATIC = join(import.meta.dirname, '..', 'static');
 const BACKGROUND: RGB = [0x0a, 0x0a, 0x0a];
 /** The star's own grid: 16 wide, 14 tall (the last row of each map is empty). */
 const STAR_W = 16;
 const STAR_H = 14;
-
-type RGB = [number, number, number];
-
-// ── Colour: oklch() and #hex to sRGB ────────────────────────────────────
-
-function oklchToRgb(l: number, c: number, hDeg: number): RGB {
-	const h = (hDeg * Math.PI) / 180;
-	const a = c * Math.cos(h);
-	const b = c * Math.sin(h);
-	const l_ = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-	const m_ = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-	const s_ = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-	const linear = [
-		4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
-		-1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
-		-0.0041960863 * l_ - 0.7034186147 * m_ + 1.707614701 * s_,
-	];
-	return linear.map((v) => {
-		const x = Math.max(0, Math.min(1, v));
-		const srgb = x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
-		return Math.round(srgb * 255);
-	}) as RGB;
-}
-
-function toRgb(color: string): RGB {
-	const ok = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(color);
-	if (ok) return oklchToRgb(Number(ok[1]), Number(ok[2]), Number(ok[3]));
-	const hex = /^#([0-9a-f]{6})$/i.exec(color);
-	if (hex) {
-		const n = parseInt(hex[1], 16);
-		return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-	}
-	throw new Error(`Unknown colour ${color}`);
-}
 
 const RGB_OF = Object.fromEntries(Object.entries(PALETTE).map(([k, v]) => [k, toRgb(v)])) as Record<
 	ColorKey,
@@ -132,7 +100,7 @@ function svg(): string {
 		)
 		.join('');
 	// 26 star pixels across: the star fills ~60%, inside the 80% maskable circle.
-	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 26 26" shape-rendering="crispEdges" role="img" aria-label="CosmicWorkOut"><rect x="-5" y="-6" width="26" height="26" fill="${hex(BACKGROUND)}"/>${rects}</svg>\n`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 26 26" shape-rendering="crispEdges" role="img" aria-label="${APP_NAME}"><rect x="-5" y="-6" width="26" height="26" fill="${hex(BACKGROUND)}"/>${rects}</svg>\n`;
 }
 
 // ── Write ──────────────────────────────────────────────────────────────

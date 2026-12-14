@@ -36,7 +36,12 @@
 	/** A key for a week's content, so weeks that read the same are shown once. */
 	function weekKey(routines: Routine[]): string {
 		return routines
-			.map((r) => `${r.name}:${slotsOf(r).map((s) => `${s.itemId} ${s.dose}`).join(',')}`)
+			.map(
+				(r) =>
+					`${r.name}:${slotsOf(r)
+						.map((s) => `${s.itemId} ${s.dose}`)
+						.join(',')}`,
+			)
 			.join('|');
 	}
 

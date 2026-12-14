@@ -4,6 +4,7 @@
 	Under reduced motion every star stands still.
 -->
 <script lang="ts">
+	import { APP_NAME } from '#lib/app';
 	import { onMount } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { ENTRANCES, type ActionName } from '#lib/mascot/sprite';
@@ -84,7 +85,7 @@
 </script>
 
 <svelte:head>
-	<title>Mascot gallery — Settings — CosmicWorkOut</title>
+	<title>Mascot gallery — Settings — {APP_NAME}</title>
 </svelte:head>
 
 <div class="page page--wide">

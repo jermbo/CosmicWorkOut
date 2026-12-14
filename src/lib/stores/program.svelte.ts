@@ -1,13 +1,14 @@
 import type { Program, Item, Routine, RoutineItem, Session, RoutineColor } from '#lib/db/types';
 import { db } from '#lib/db/database';
 import { generateId } from '#lib/utils';
+import { STORAGE_KEYS } from '#lib/storageKeys';
 import { todayIso } from '#lib/date';
 import { STRENGTH_DISCIPLINE_ID, flattenItems, singleSection, disciplines } from '#lib/discipline';
 import { SvelteMap } from 'svelte/reactivity';
 import { findRecords } from '#lib/training/records';
 
-const ACTIVE_PROGRAMS_KEY = 'cwout:activeProgramIds';
-const LEGACY_ACTIVE_PROGRAM_KEY = 'cwout:activeProgramId';
+const ACTIVE_PROGRAMS_KEY = STORAGE_KEYS.activeProgramIds;
+const LEGACY_ACTIVE_PROGRAM_KEY = STORAGE_KEYS.activeProgramId;
 
 class ProgramStore {
 	programs = $state<Program[]>([]);

@@ -1,6 +1,9 @@
 import { tooltip } from '@tanstack/charts/tooltip';
 import { portal } from '@tanstack/charts/tooltip/portal';
 import type { ChartPoint, ChartTooltipContent } from '@tanstack/charts';
+import { FIELD, PLOT, SERIES_EXTRA } from '../palette.ts';
+
+export { FIELD };
 
 export { withAlpha } from './color';
 
@@ -10,37 +13,21 @@ export const COLUMN_WIDTH = 48;
 /** Plot margins shared by the scrolling plot and its pinned value rails. */
 export const PLOT_MARGIN = { top: 12, bottom: 28, left: 0, right: 0 } as const;
 
-/**
- * Chart colors that can't be CSS variables — SVG presentation attributes don't resolve
- * `var()`. The app is dark only (v1.12.0), so there is one palette. These hex values
- * match the `--field-*` tokens in app.css. Axis text uses `currentColor`.
+/*
+ * Chart colors come from src/lib/palette.ts. SVG presentation attributes don't resolve
+ * `var()`, so charts take hex values; the app is dark only, so there is one palette.
+ * Axis text uses `currentColor`.
  */
-export const FIELD = {
-	train: '#4ebdf7',
-	habit: '#f8907f',
-	base: '#be9df7',
-	health: '#eed059',
-	active: '#5aca94',
-	red: '#ff6557',
-	paper: '#f2f0ea',
-} as const;
 
 /** The accent (Training field) as a hex, for charts. */
 export const CHART_ACCENT = FIELD.train;
 
-const PALETTE = {
-	grid: '#262625',
-	outline: '#0a0a0a',
-	heatEmpty: '#1c1c1b',
-	heatNeutral: '#3a3936',
-} as const;
-
 export function chartPalette() {
-	return PALETTE;
+	return PLOT;
 }
 
 export function chartGrid(): string {
-	return PALETTE.grid;
+	return PLOT.grid;
 }
 
 /** Series colors used across Insights when nothing more specific applies. */
@@ -50,8 +37,8 @@ export const SERIES_COLORS = [
 	FIELD.habit,
 	FIELD.active,
 	FIELD.base,
-	'#e5a14b',
-	'#e88fcb',
+	SERIES_EXTRA.amber,
+	SERIES_EXTRA.pink,
 	FIELD.paper,
 ];
 

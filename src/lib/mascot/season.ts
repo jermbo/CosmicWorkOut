@@ -20,11 +20,11 @@ export type OpenAction =
 export type OpenInput = {
 	/** Today, as `YYYY-MM-DD`. */
 	today: string;
-	/** The date of the last welcome on this device (`cwout:lastWelcome`). */
+	/** The date of the last welcome on this device (`STORAGE_KEYS.lastWelcome`). */
 	lastWelcome: string | null;
-	/** The year whose Year wrap was opened in its window (`cwout:wrapOpened`). */
+	/** The year whose Year wrap was opened in its window (`STORAGE_KEYS.wrapOpened`). */
 	wrapOpened: string | null;
-	/** The year whose Year audit was opened in its window (`cwout:auditOpened`). */
+	/** The year whose Year audit was opened in its window (`STORAGE_KEYS.auditOpened`). */
 	auditOpened: string | null;
 	/** The Mascot motion switch. Off keeps the nudge's bubble but never the morning wave. */
 	motion: boolean;

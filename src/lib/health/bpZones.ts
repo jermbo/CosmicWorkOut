@@ -4,6 +4,7 @@
  * tested in src/lib/health/bpZones.test.ts. See docs/architecture/health-card.md.
  */
 import type { BloodPressureValues, HealthReading, WeightValues } from '#lib/db/types';
+import { BP_ZONE_COLORS } from '../palette.ts';
 
 export type BpZoneId = 'normal' | 'elevated' | 'stage1' | 'stage2' | 'severe';
 
@@ -16,11 +17,11 @@ export interface BpZoneDef {
 
 /** American Heart Association categories, lowest first. */
 export const BP_ZONES: readonly BpZoneDef[] = [
-	{ id: 'normal', label: 'Normal', color: '#5aca94' },
-	{ id: 'elevated', label: 'Elevated', color: '#eed059' },
-	{ id: 'stage1', label: 'Stage 1', color: '#e5a14b' },
-	{ id: 'stage2', label: 'Stage 2', color: '#ff6557' },
-	{ id: 'severe', label: 'Severe', color: '#e8458b' },
+	{ id: 'normal', label: 'Normal', color: BP_ZONE_COLORS.normal },
+	{ id: 'elevated', label: 'Elevated', color: BP_ZONE_COLORS.elevated },
+	{ id: 'stage1', label: 'Stage 1', color: BP_ZONE_COLORS.stage1 },
+	{ id: 'stage2', label: 'Stage 2', color: BP_ZONE_COLORS.stage2 },
+	{ id: 'severe', label: 'Severe', color: BP_ZONE_COLORS.severe },
 ];
 
 /** The top of Normal, drawn as dashed guide lines. */

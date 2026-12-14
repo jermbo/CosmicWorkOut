@@ -23,7 +23,7 @@ Your data lives only on your device. That is good for speed and privacy, but a l
 
 A **file backup** is a JSON file. On a phone, Export opens the share sheet, so you can save it to Files, mail it, or AirDrop it; on a computer, it downloads. Restore reads a file and replaces every record on the device. The app proves that the file can be written before it touches your data, as [file backup](file-backup.md) tells.
 
-A **QR backup** needs no network and no file. One device shows an animated QR code; the other reads it with its camera. You can send all data or only the days since the last send. The [QR backup](qr-backup.md) page tells how the frames work.
+A **QR backup** needs no network and no file. One device shows an animated QR code; the other reads it with its camera. You can send all data or only the days since the last send. The [QR backup](qr-backup.md) page tells what it sends, and the [QR transfer](qr-transfer.md) page tells how the codes work, in a module that other apps can use too.
 
 ## The file is the real safety
 

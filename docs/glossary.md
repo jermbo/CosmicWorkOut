@@ -1,6 +1,6 @@
 ---
 name: Glossary
-description: 'The one word for each thing in CosmicWorkOut, and the test that sorts a new movement type.'
+description: 'The one word for each thing in Cosmic Workout, and the test that sorts a new movement type.'
 altitude: overview
 tags:
   - glossary
@@ -69,6 +69,11 @@ Ask one question: do you want the app to guide you through a routine that repeat
 | Year audit           | A guided walk through your habits, baselines, and workout goal, for this year. A helper: it enforces nothing         |
 | Keep this            | The optional last step of Year audit. It saves a snapshot of the three steps, one for each calendar year             |
 | Mascot               | The pixel star that is the face of the app: the icon, the Overview header, and the celebrations                      |
+| Cosmic Workout       | The name of the app, as a person reads it: two words, a capital C and W. "Cosmic" is the label under the icon        |
+| Fresh load           | The app starts from nothing: you closed it, or the phone dropped it. The only time the intro plays                   |
+| Return               | The app comes back from the background with no new start. Nothing plays                                              |
+| Intro                | The stamp of the name Cosmic Workout on a fresh load. Not the daily welcome, which is the star's                     |
+| QR transfer          | The module that moves bytes from one screen to a camera as a loop of QR codes, for any app. QR backup runs on it     |
 | Built-in             | Content that ships with the app and comes back on each start                                                         |
 | Custom               | Content that you make. The app never changes it                                                                      |
 

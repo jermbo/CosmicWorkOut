@@ -1,12 +1,13 @@
 /**
- * Per-device settings for Send by QR (US-057). Kept out of `cwout:prefs` on purpose:
+ * Per-device settings for Send by QR (US-057). Kept out of `STORAGE_KEYS.prefs` on purpose:
  * they describe this device and its camera partner, so they never travel in a backup.
  */
-import { DENSITIES, SPEEDS } from './frames';
-import type { Density, Speed } from './frames';
+import { DENSITIES, SPEEDS } from '../qrTransfer/core.ts';
+import type { Density, Speed } from '../qrTransfer/core.ts';
+import { STORAGE_KEYS } from '../storageKeys.ts';
 
-const LAST_BACKUP_KEY = 'cwout:lastQrBackupAt';
-const OPTIONS_KEY = 'cwout:qrSendOptions';
+const LAST_BACKUP_KEY = STORAGE_KEYS.lastQrBackupAt;
+const OPTIONS_KEY = STORAGE_KEYS.qrSendOptions;
 
 export interface SendOptions {
 	density: Density;

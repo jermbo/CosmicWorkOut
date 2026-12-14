@@ -6,11 +6,13 @@
 	nudge (US-073): its bubble and the star are buttons that open Year wrap or Year audit.
 -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { todayIso } from '#lib/date';
+	import { STORAGE_KEYS } from '#lib/storageKeys';
+	import { introStore } from '#lib/stores/intro.svelte';
 	import { prefsStore } from '#lib/stores/prefs.svelte';
 	import { streakStore, type TrackerStreak } from '#lib/stores/streaks.svelte';
 	import { streakLine, welcomeLine } from '#lib/mascot/lines';
@@ -20,7 +22,7 @@
 	import StreakBadge from './StreakBadge.svelte';
 
 	/** The date of the last welcome, on this device only (US-067 1e). */
-	const WELCOME_KEY = 'cwout:lastWelcome';
+	const WELCOME_KEY = STORAGE_KEYS.lastWelcome;
 	const TYPE_MS = 30;
 	const SHOW_MS = 2600;
 
@@ -106,8 +108,8 @@
 		hide();
 	}
 
-	onMount(() => {
-		// What the star does on an open (US-067 daily welcome, US-073 seasonal nudge).
+	/** What the star does on an open (US-067 daily welcome, US-073 seasonal nudge). */
+	function greet(): void {
 		const today = todayIso();
 		let last: string | null = null;
 		try {
@@ -137,7 +139,17 @@
 			// Motion off or reduced motion: the bubble and the still star, no dance.
 			if (prefsStore.mascotMotion) void mascot?.play(kind === 'wrap' ? 'wrapDance' : 'auditMarch');
 		}
+	}
 
+	// The greeting waits until the intro of a fresh load has ended (US-081 5a).
+	let greeted = false;
+	$effect(() => {
+		if (greeted || introStore.playing) return;
+		greeted = true;
+		untrack(greet);
+	});
+
+	onMount(() => {
 		// Keep "today" in the counts right when the app stays open past midnight.
 		streakStore.refreshToday();
 		const refresh = () => {

@@ -8,6 +8,8 @@ import {
 	initDB,
 } from './database';
 import { generateId } from '#lib/utils';
+import { APP_SLUG } from '#lib/app';
+import { STORAGE_KEYS } from '#lib/storageKeys';
 import {
 	BACKUP_FORMAT,
 	BACKUP_VERSION,
@@ -29,7 +31,7 @@ export { BackupValidationError, assertBackupSize, parseBackup } from './backupPa
 export type { BackupEnvelope, BackupScope } from './backupPayload';
 
 /** Temporary IndexedDB used to prove a backup is writable before touching live data. */
-const STAGING_DB_NAME = 'cosmic-workout-restore';
+const STAGING_DB_NAME = `${APP_SLUG}-restore`;
 const STAGING_DB_VERSION = 1;
 
 /** Read a localStorage value, parsing JSON when possible, else keeping the raw string. */
@@ -123,7 +125,7 @@ export type BackupExportResult = { method: 'share' | 'download' | 'cancelled' };
 
 function backupFileName(): string {
 	const today = new Date().toISOString().slice(0, 10);
-	return `cosmic-workout-backup-${today}.json`;
+	return `${APP_SLUG}-backup-${today}.json`;
 }
 
 function triggerDownload(blob: Blob, fileName: string): void {
@@ -285,9 +287,9 @@ export async function importBackup(envelope: BackupEnvelope): Promise<void> {
 
 	await stageAndCommit(plain, indexedDbTarget);
 
-	localStorage.removeItem('cwout:activeSession');
-	localStorage.removeItem('cwout:habitDay');
-	localStorage.removeItem('cwout:activeProgramId');
+	localStorage.removeItem(STORAGE_KEYS.activeSession);
+	localStorage.removeItem(STORAGE_KEYS.habitDay);
+	localStorage.removeItem(STORAGE_KEYS.activeProgramId);
 
 	const localEntries = localEntriesOf(plain);
 	for (const key of BACKUP_LOCAL_KEYS) {
