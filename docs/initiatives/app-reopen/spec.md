@@ -61,28 +61,28 @@ You swipe the app away at night. In the morning you tap the icon: a yellow card 
 
 ## What changes in the system
 
-| Page | The change |
-| ---- | ---------- |
-| [Boot](../../architecture/boot.md) | The intro plays from the start of a fresh load, over the steps; "the app shows no screen until every step is done" becomes "no screen of the app". With a session to resume, or reduced motion, no intro |
-| [Mascot](../../architecture/mascot.md) | The daily welcome comes after the intro; the intro is not a star action, so "Calm it down" does not turn it off |
-| [Personalization](../../architecture/personalization.md) | Mascot motion does not change the intro |
-| [Glossary](../../glossary.md) | Cosmic Workout, fresh load, return, intro |
-| Every docs page that names the app | "CosmicWorkOut" becomes "Cosmic Workout" |
+| Page                                                     | The change                                                                                                                                                                                               |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Boot](../../architecture/boot.md)                       | The intro plays from the start of a fresh load, over the steps; "the app shows no screen until every step is done" becomes "no screen of the app". With a session to resume, or reduced motion, no intro |
+| [Mascot](../../architecture/mascot.md)                   | The daily welcome comes after the intro; the intro is not a star action, so "Calm it down" does not turn it off                                                                                          |
+| [Personalization](../../architecture/personalization.md) | Mascot motion does not change the intro                                                                                                                                                                  |
+| [Glossary](../../glossary.md)                            | Cosmic Workout, fresh load, return, intro                                                                                                                                                                |
+| Every docs page that names the app                       | "CosmicWorkOut" becomes "Cosmic Workout"                                                                                                                                                                 |
 
 **Stored data.** None changes. The intro stores nothing: no localStorage key, no IndexedDB store, and no field. Nothing goes in a backup.
 
 ## How you test it
 
-| Scope | How you know that it works |
-| ----- | -------------------------- |
-| 1, 4, 5, 7 | Swipe the installed app away and open it: the yellow card stamps down, holds on the name, and fades into Overview |
-| 2 | Open the app, switch to another app, and come back: nothing plays |
-| 3 | First fresh load of the day: the intro plays, then the star waves on Overview |
-| 6 | Start a session, close the app, and open it: the resume banner shows with no intro |
-| 7 a | Tap during the intro: it ends at once |
-| 7 b | The app is ready when the intro ends, with no blank wait after it |
-| 8 | Turn on reduced motion on the device and reload: no intro. Turn Mascot motion off with reduced motion off: the intro plays |
-| 9 | Page titles read "… — Cosmic Workout"; the installed app's name reads "Cosmic Workout"; the label under the icon reads "Cosmic"; a search of the docs finds no "CosmicWorkOut" |
-| 10, 11 | No change: log on a date and finish a session past midnight as today |
+| Scope      | How you know that it works                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1, 4, 5, 7 | Swipe the installed app away and open it: the yellow card stamps down, holds on the name, and fades into Overview                                                              |
+| 2          | Open the app, switch to another app, and come back: nothing plays                                                                                                              |
+| 3          | First fresh load of the day: the intro plays, then the star waves on Overview                                                                                                  |
+| 6          | Start a session, close the app, and open it: the resume banner shows with no intro                                                                                             |
+| 7 a        | Tap during the intro: it ends at once                                                                                                                                          |
+| 7 b        | The app is ready when the intro ends, with no blank wait after it                                                                                                              |
+| 8          | Turn on reduced motion on the device and reload: no intro. Turn Mascot motion off with reduced motion off: the intro plays                                                     |
+| 9          | Page titles read "… — Cosmic Workout"; the installed app's name reads "Cosmic Workout"; the label under the icon reads "Cosmic"; a search of the docs finds no "CosmicWorkOut" |
+| 10, 11     | No change: log on a date and finish a session past midnight as today                                                                                                           |
 
 **Worth an automatic test:** none. The intro shows on screen the moment it is wrong, it touches no stored data, and its rules (fresh load, a session to resume, reduced motion) are visible on each open; [Testing](../../standards/testing.md) keeps tests for what a user would not see.

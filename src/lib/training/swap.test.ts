@@ -83,7 +83,10 @@ function plan(): Program {
 }
 
 test('rest of the plan changes this week and later, keeping sets and reps', () => {
-	const updated = applySwapToPlan(plan(), 'p-w2-a', { fromItemId: 'leg-press', toItemId: 'goblet' });
+	const updated = applySwapToPlan(plan(), 'p-w2-a', {
+		fromItemId: 'leg-press',
+		toItemId: 'goblet',
+	});
 	assert.ok(updated);
 	const ids = updated.weeks.map((w) => w.routines[0].sections[0].items[0]);
 	assert.deepEqual(ids, [
@@ -94,5 +97,8 @@ test('rest of the plan changes this week and later, keeping sets and reps', () =
 });
 
 test('a plan without the exercise is left alone', () => {
-	assert.equal(applySwapToPlan(plan(), 'p-w1-a', { fromItemId: 'bench', toItemId: 'goblet' }), null);
+	assert.equal(
+		applySwapToPlan(plan(), 'p-w1-a', { fromItemId: 'bench', toItemId: 'goblet' }),
+		null,
+	);
 });

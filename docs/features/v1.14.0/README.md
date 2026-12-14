@@ -26,8 +26,8 @@ Two parts ship in this release.
 
 ### Part 2 — Training helpers and a safer backup
 
-| Story                                           | Title                   | Persona      | Depends on | Status    |
-| ----------------------------------------------- | ----------------------- | ------------ | ---------- | --------- |
+| Story                                           | Title                   | Persona      | Depends on | Status                              |
+| ----------------------------------------------- | ----------------------- | ------------ | ---------- | ----------------------------------- |
 | [US-074](./US-074-confirm-early-finish.md)      | Confirm an Early Finish | Fitness user | —          | Built — waiting on hands-on testing |
 | [US-075](./US-075-rest-timer.md)                | Rest Timer              | Fitness user | —          | Built — waiting on hands-on testing |
 | [US-076](./US-076-overload-suggestions.md)      | Overload Suggestions    | Fitness user | —          | Built — waiting on hands-on testing |

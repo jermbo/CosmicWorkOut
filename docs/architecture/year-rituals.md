@@ -54,12 +54,12 @@ Year audit is its own flow, apart from Year wrap. Year home has a Year audit gro
 
 The flow has four steps, and each step has its own address query (`?step=habits`, `baselines`, `goal`, `keep`):
 
-| Step         | You see                                      | What you do                                              |
-| ------------ | -------------------------------------------- | -------------------------------------------------------- |
-| Habits       | Your habits, with a daily goal where set     | Tap a row to edit or remove; Add below; then Next        |
-| Baselines    | Your baselines, with each metric and its floor | Tap a row to edit or remove; Add below; then Next      |
-| Workout goal | The goal of the active plan, or none         | Open the plan / make one if you want, then Next          |
-| Keep this    | A snapshot of habits, baselines, and goal    | Keep this, or leave                                      |
+| Step         | You see                                        | What you do                                       |
+| ------------ | ---------------------------------------------- | ------------------------------------------------- |
+| Habits       | Your habits, with a daily goal where set       | Tap a row to edit or remove; Add below; then Next |
+| Baselines    | Your baselines, with each metric and its floor | Tap a row to edit or remove; Add below; then Next |
+| Workout goal | The goal of the active plan, or none           | Open the plan / make one if you want, then Next   |
+| Keep this    | A snapshot of habits, baselines, and goal      | Keep this, or leave                               |
 
 There is no Keep / Tweak / Add toggle: editing is the action. A step whose tracker is off offers its toggle on this screen. The audit enforces nothing: Overview and Insights never read it. Habit and baseline edits stick whether or not you keep the audit. The mood habit is not listed, because it is not one that you choose.
 

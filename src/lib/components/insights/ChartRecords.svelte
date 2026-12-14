@@ -30,7 +30,9 @@
 			<li class="records__line">
 				<span class="records__date">{line.date}</span>
 				<span class="records__name">{line.name}</span>
-				<span class="records__set">{line.set} <span class="records__was">(was {line.was})</span></span>
+				<span class="records__set">
+					{line.set} <span class="records__was">(was {line.was})</span>
+				</span>
 			</li>
 		{/each}
 	</ul>

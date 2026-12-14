@@ -55,7 +55,9 @@ test('the six bench examples', () => {
 		[[115, 8], false],
 	];
 	for (const [set, expected] of cases) {
-		const records = onDay(findRecords([...history(), session('2026-09-18', 'bench', set)], weighted));
+		const records = onDay(
+			findRecords([...history(), session('2026-09-18', 'bench', set)], weighted),
+		);
 		assert.equal(records.length > 0, expected, `${set[0]} × ${set[1]}`);
 	}
 });

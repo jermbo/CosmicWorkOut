@@ -6,19 +6,19 @@ Two separate seasonal experiences — Year wrap (what you logged) and Year audit
 
 ## The state of today
 
-| Part | Fact | Where |
-| ---- | ---- | ----- |
-| Look-back UI | Insights has six charts, one shared range (This week, Last 7d, MTD, **YTD**, Custom). No narrative or slideshow | [Insights](../../architecture/insights.md), `src/lib/chart-utils.ts` |
-| Headline stats | **This month** card (workouts, streak, habit days, new records) is designed but not built | [US-054](../../features/v1.10.0/US-054-this-month-card.md) |
-| Personal bests | **Personal records** (strength) are designed but not built | [US-053](../../features/v1.10.0/US-053-personal-records.md) |
-| Streaks | One streak per tracker (T/H/A/P/B), shown on Overview only; star can talk about them | [Streaks](../../architecture/week-streak.md) |
-| Daily hook | First Overview open of the day: in-place Mascot wave + one line; no full-screen takeover | [Mascot](../../architecture/mascot.md), US-067 |
-| Bottom bar | Four tabs: Overview, Workout (while on), Insights, Settings. Trackers open from Overview cards | [Navigation](../../architecture/navigation.md) |
-| "Goal" in the glossary | A **goal** is a focus lift on a workout plan, not a life resolution | [Glossary](../../glossary.md) |
-| Habit targets | Each habit may have an optional **daily goal** (counter or toggle) | [Glossary](../../glossary.md), [Habits](../../architecture/habits.md) |
-| Year boundaries | Streak math uses ISO weeks across year boundaries (tested) | `src/lib/streak.test.ts` |
-| Data scope | All records stay on the device; no accounts, no feed, no server | [Vision](../../vision.md) |
-| Product shape | Small surface area: remove before you add; logging must stay under five seconds | [Principles](../../principles.md) |
+| Part                   | Fact                                                                                                            | Where                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Look-back UI           | Insights has six charts, one shared range (This week, Last 7d, MTD, **YTD**, Custom). No narrative or slideshow | [Insights](../../architecture/insights.md), `src/lib/chart-utils.ts`  |
+| Headline stats         | **This month** card (workouts, streak, habit days, new records) is designed but not built                       | [US-054](../../features/v1.10.0/US-054-this-month-card.md)            |
+| Personal bests         | **Personal records** (strength) are designed but not built                                                      | [US-053](../../features/v1.10.0/US-053-personal-records.md)           |
+| Streaks                | One streak per tracker (T/H/A/P/B), shown on Overview only; star can talk about them                            | [Streaks](../../architecture/week-streak.md)                          |
+| Daily hook             | First Overview open of the day: in-place Mascot wave + one line; no full-screen takeover                        | [Mascot](../../architecture/mascot.md), US-067                        |
+| Bottom bar             | Four tabs: Overview, Workout (while on), Insights, Settings. Trackers open from Overview cards                  | [Navigation](../../architecture/navigation.md)                        |
+| "Goal" in the glossary | A **goal** is a focus lift on a workout plan, not a life resolution                                             | [Glossary](../../glossary.md)                                         |
+| Habit targets          | Each habit may have an optional **daily goal** (counter or toggle)                                              | [Glossary](../../glossary.md), [Habits](../../architecture/habits.md) |
+| Year boundaries        | Streak math uses ISO weeks across year boundaries (tested)                                                      | `src/lib/streak.test.ts`                                              |
+| Data scope             | All records stay on the device; no accounts, no feed, no server                                                 | [Vision](../../vision.md)                                             |
+| Product shape          | Small surface area: remove before you add; logging must stay under five seconds                                 | [Principles](../../principles.md)                                     |
 
 ## Decisions
 
