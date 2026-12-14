@@ -21,6 +21,14 @@ The QR transfer behind Send and Receive by QR becomes its own module, with no fr
 
 In scope 10 and 11 of the spec (the logging date, and a workout past midnight) change nothing, so they have no story.
 
+## Also in this release
+
+Three changes with no story, made while building, so that each value lives in one place:
+
+- The app's name and code slug come from one file, `src/lib/app.ts`. [Code names](../../architecture/code-names.md)
+- Each localStorage key is defined once, in `src/lib/storageKeys.ts`, and a test fails on a key typed anywhere else. [localStorage keys](../../architecture/local-storage-keys.md)
+- `npm run tokens` copies the color tokens in `src/app.css` into a file that code reads, so SVG and canvas use the same colors as the CSS. [Design system](../../architecture/design-system.md)
+
 ## Steps of the work
 
 The stories of one step can be built at the same time. Each story changes its architecture pages before its code, per the [user story standards](../../standards/user-story-standards.md#the-page-comes-first).

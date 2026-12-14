@@ -4,19 +4,21 @@
 
 Send by QR and Receive by QR ([QR Backup](../qr-backup/README.md), v1.12.0) move data between two screens with no network. The owner added the same code to another app and found that they were copying it. This page records the decisions about pulling the transfer out into one module that any app can use, while each app keeps its own data. The words are in the [glossary](glossary.md), and the scope in the [spec](spec.md).
 
-## Today the transfer is mostly generic already
+## Before v1.15.0 the transfer was mostly generic already
 
-| Part              | Fact                                                                                                                                                           | Where                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Frames            | Deflate, base45, CRC-32, split into frames, and a collector that takes frames in any order. No DOM, no app types. Tested in Node                               | `src/lib/qrBackup/frames.ts`, `frames.test.ts`                         |
-| Frame prefix      | `CW1` is fixed in a constant and again in the parse regex. Another app must use the same prefix or fork the file                                               | `frames.ts`                                                            |
-| Payload type      | None. A receiver assumes every transfer is a Cosmic Workout backup                                                                                             | `frames.ts`, receive page                                              |
-| Compression       | Always on. A tiny payload can come out larger after deflate                                                                                                    | `frames.ts`                                                            |
-| Camera and reader | The browser's `BarcodeDetector` where it reads QR, else `jsqr` loaded on demand. Camera open, list, stop, mirror. Error messages are English copy for this app | `src/lib/qrBackup/camera.ts`                                           |
-| Drawing           | `uqr` makes the module grid; a Svelte component loops the frames on a canvas                                                                                   | `qrMatrix.ts`, `src/lib/components/AnimatedQr.svelte`                  |
-| Scan loop         | Reads each video frame, feeds the collector, tracks progress, stops when complete. Written inside the page, so every app copies it                             | `src/routes/settings/data/receive/+page.svelte`                        |
-| Send settings     | Density, speed, and the date of the last send, under `cwout:` keys                                                                                             | `src/lib/qrBackup/sendPrefs.ts`                                        |
-| App data          | What a backup holds, its checks, a date range, and how it is applied                                                                                           | `summary.ts`, `src/lib/db/backupPayload.ts`, `backup.ts`, `restore.ts` |
+This table is the state that the decisions started from. The last column says where each part is since [v1.15.0](../../features/v1.15.0/README.md).
+
+| Part              | Fact before v1.15.0                                                                                                                                            | Where it was                                                           | Where it is now                                                                                       |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Frames            | Deflate, base45, CRC-32, split into frames, and a collector that takes frames in any order. No DOM, no app types. Tested in Node                               | `src/lib/qrBackup/frames.ts`, `frames.test.ts` (removed)               | `src/lib/qrTransfer/core.ts`, `core.test.ts`                                                          |
+| Frame prefix      | `CW1` is fixed in a constant and again in the parse regex. Another app must use the same prefix or fork the file                                               | `frames.ts` (removed)                                                  | `QT1:<namespace>:` in `core.ts`; the `CW1` reader in `src/lib/qrBackup/transfer.ts`                   |
+| Payload type      | None. A receiver assumes every transfer is a Cosmic Workout backup                                                                                             | `frames.ts`, receive page                                              | The payload header in `core.ts`; `backup` in `transfer.ts`                                            |
+| Compression       | Always on. A tiny payload can come out larger after deflate                                                                                                    | `frames.ts` (removed)                                                  | Only when smaller, in `core.ts`                                                                       |
+| Camera and reader | The browser's `BarcodeDetector` where it reads QR, else `jsqr` loaded on demand. Camera open, list, stop, mirror. Error messages are English copy for this app | `src/lib/qrBackup/camera.ts` (removed)                                 | `src/lib/qrTransfer/browser.ts`; the words in `src/lib/qrBackup/messages.ts`                          |
+| Drawing           | `uqr` makes the module grid; a Svelte component loops the frames on a canvas                                                                                   | `qrMatrix.ts` (removed), `src/lib/components/AnimatedQr.svelte`        | `codeMatrix` in `core.ts`, `drawCode` and `playCodes` in `browser.ts`; `AnimatedQr.svelte` wraps them |
+| Scan loop         | Reads each video frame, feeds the collector, tracks progress, stops when complete. Written inside the page, so every app copies it                             | `src/routes/settings/data/receive/+page.svelte`                        | `startScanner` in `browser.ts`                                                                        |
+| Send settings     | Density, speed, and the date of the last send, under `cwout:` keys                                                                                             | `src/lib/qrBackup/sendPrefs.ts`                                        | Unchanged; the presets come from `core.ts`                                                            |
+| App data          | What a backup holds, its checks, a date range, and how it is applied                                                                                           | `summary.ts`, `src/lib/db/backupPayload.ts`, `backup.ts`, `restore.ts` | Unchanged                                                                                             |
 
 ## Decisions
 
@@ -51,10 +53,17 @@ Claude proposed these while writing the spec; the owner approved all of them on 
 
 17. **The module ships the density and speed presets as defaults, and an app may pass its own numbers.** Density: low 250, medium 450, high 800 bytes per code. Speed: slow 500, normal 250, fast 150 ms per code. The presets are the numbers tested in QR backup, so another app gets them without copying. An app overrides one by passing a number where it would pass a preset; nothing more. The reason: the owner expects no app to change them, so the override must cost almost no logic. (Owner, 2026-12-13.)
 
+### Build choices
+
+Recorded at the reconcile of v1.15.0, 2026-12-13. Each one adds to an earlier decision, which stays as written.
+
+18. **The lint rule also refuses a relative import out of the folder, and it is written as a regex.** Changes decision 15. Besides `#lib`, `$lib`, `$app`, and `svelte`, an import that starts with `../` fails, since that is the other way to reach the app. The rule uses a regex, because in the simpler pattern form `#` starts a comment, so `#lib` was never matched. The reason: found while checking the rule; without it the rule passed an import of `#lib/app`.
+19. **Camera problems have a fifth kind, `unknown`, for any error that is not one of the other four.** Changes decision 13. Cosmic Workout shows it as "Could not start the camera." The reason: a browser can fail with an error that has no known name, and the app still needs a message for it.
+
 ## Choices that are not confirmed
 
 _None._
 
 ## Grill status
 
-Opened 2026-12-13 from a talk about reusing QR backup in other apps. The owner confirmed decisions 1 to 6. Decisions 7 to 16 were proposed in the spec, and the owner approved them the same day. Spec agreed. The owner then settled who owns the presets (decision 17). Next step: build US-083.
+Opened 2026-12-13 from a talk about reusing QR backup in other apps. The owner confirmed decisions 1 to 6. Decisions 7 to 16 were proposed in the spec, and the owner approved them the same day. Spec agreed. The owner then settled who owns the presets (decision 17). [US-083](../../features/v1.15.0/US-083-shared-qr-transfer.md) and [US-084](../../features/v1.15.0/US-084-codes-the-receiver-cannot-use.md) were built and tested in v1.15.0. Closed.

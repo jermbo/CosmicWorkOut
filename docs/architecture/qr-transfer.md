@@ -63,16 +63,16 @@ An app may pass its own number in place of either preset.
 
 A receiver is made with its app's namespace and the types that it knows. For each code that the camera sees, it reports one of these:
 
-| Report      | When                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------- |
-| `added`     | A new code of the current transfer                                                           |
-| `duplicate` | A code that it already has                                                                   |
-| `restarted` | A code of a new transfer, or of the same one at a new density                                |
-| `foreign`   | A QR transfer code with another namespace. Nothing is kept                                   |
-| `newer`     | A newer format version, or a whole transfer of a type that it does not know. Nothing is kept |
-| `ignored`   | Not a QR transfer code at all                                                                |
+| Report      | When                                                          |
+| ----------- | ------------------------------------------------------------- |
+| `added`     | A new code of the current transfer                            |
+| `duplicate` | A code that it already has                                    |
+| `restarted` | A code of a new transfer, or of the same one at a new density |
+| `foreign`   | A QR transfer code with another namespace. Nothing is kept    |
+| `newer`     | A code of a newer format version. Nothing is kept             |
+| `ignored`   | Not a QR transfer code at all                                 |
 
-When every code is in, it joins them, checks the CRC-32, reads the header, and hands back the type and the body. An app can also give the receiver a reader for an older format of its own; Cosmic Workout gives it one for its `CW1` codes.
+When every code is in, it joins them, checks the CRC-32, reads the header, and hands back the type and the body. A type that the app does not handle is refused as `unknown-type`; the scan loop reports that as `newer` too, starts over, and keeps scanning. An app can also give the receiver a reader for an older format of its own; Cosmic Workout gives it one for its `CW1` codes.
 
 ## Further reading
 
