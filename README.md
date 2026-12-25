@@ -64,21 +64,40 @@ How the switches work, and exactly what each one hides: **[Feature toggles](docs
 
 ## Get it running
 
+You need [Docker](https://www.docker.com/products/docker-desktop/). Packages run only inside it, never on your computer.
+
 ```sh
-npm install
-npm run dev    # http://localhost:5678 — also on your LAN for phone testing
+docker compose up --build -d    # http://localhost:5678 — this computer only
 ```
 
-| Command              | What it does                             |
-| -------------------- | ---------------------------------------- |
-| `npm run dev`        | Dev server on port 5678 (with `--host`)  |
-| `npm run build`      | Static production build                  |
-| `npm run preview`    | Serve the production build               |
-| `npm test`           | Pure-logic unit tests (Node test runner) |
-| `npm run tokens`     | Copy the colors in `app.css` into code   |
-| `npm run check`      | TypeScript + Svelte type check           |
-| `npm run lint`       | Prettier + ESLint (writes fixes)         |
-| `npm run docs:links` | Check the wiki's links and anchors       |
+It keeps running after you close the terminal, and each file you save shows in the browser. Run the same command again after you change `package.json` or another file in the project root.
+
+| Command                                          | What it does                             |
+| ------------------------------------------------ | ---------------------------------------- |
+| `docker compose up --build -d`                   | Start, or apply new packages             |
+| `docker compose stop`                            | Stop                                     |
+| `docker compose logs -f app`                     | Read the log (Ctrl+C to leave)           |
+| `docker compose exec app npm test`               | Pure-logic unit tests (Node test runner) |
+| `docker compose exec app npm run check`          | TypeScript + Svelte type check           |
+| `docker compose exec app npm run build`          | Static production build                  |
+| `docker compose exec app npm run docs:links`     | Check the wiki's links and anchors       |
+| `docker compose run --rm packages add <name>`    | Add a package (`-D` for a dev package)   |
+| `docker compose run --rm packages remove <name>` | Remove a package                         |
+
+**Lint and format** write fixes, and the container can't change your files. So run it, copy the result out, and check it with `git diff`:
+
+```sh
+docker compose exec app npm run lint
+docker compose cp app:/app/src/. src
+```
+
+**Try the production build**, with its offline mode, on http://localhost:4173:
+
+```sh
+docker compose run --rm -p 127.0.0.1:4173:4173 app sh -c "npm run build && npm run preview -- --host"
+```
+
+How it works, and what it protects against: **[Docker setup](docs/standards/docker.md)**.
 
 **Tip:** Settings → Data & backup → **Load debug data** fills in ~6 months of history. It doesn't turn any tracker on, so switch on the ones you want to see.
 

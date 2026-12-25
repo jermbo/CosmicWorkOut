@@ -1,0 +1,17 @@
+# Nothing enters the image unless it is listed here, so .git, .env and node_modules stay out.
+*
+!docker/entrypoint.mjs
+!docker/packages.sh
+!package.json
+!package-lock.json
+!.npmrc
+!.gitignore
+!.prettierignore
+!.prettierrc
+!eslint.config.js
+!tsconfig.json
+!vercel.json
+!vite.config.ts
+!compose.yaml
+!README.md
+!CLAUDE.md

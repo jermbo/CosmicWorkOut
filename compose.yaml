@@ -1,0 +1,39 @@
+# Local development only. How it works: docs/standards/docker.md
+name: cosmic-workout
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: app
+    init: true
+    ports:
+      # 127.0.0.1 means this computer only.
+      - '127.0.0.1:5678:5678'
+    volumes:
+      # Read-only. docker/entrypoint.mjs copies these into the container's own /app.
+      - ./src:/source/src:ro
+      - ./static:/source/static:ro
+      - ./scripts:/source/scripts:ro
+      - ./docs:/source/docs:ro
+      - ./docker:/source/docker:ro
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+  # Adds or removes a package: docker compose run --rm packages add <name>
+  # It starts only when you call it, and can write only these two files.
+  packages:
+    profiles: [tools]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: base
+    init: true
+    entrypoint: ['sh', '/opt/docker/packages.sh']
+    volumes:
+      - ./package.json:/project/package.json
+      - ./package-lock.json:/project/package-lock.json
+      - ./.npmrc:/project/.npmrc:ro
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']

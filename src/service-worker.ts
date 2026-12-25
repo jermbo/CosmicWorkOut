@@ -12,11 +12,14 @@ const CACHE = `cwout-cache-${version}`;
 // SPA shell entry — `/` only; dev has no `/index.html` file (static build does).
 const SHELL = [resolve('/')];
 
+// Only the browser's install dialog shows these, so they never go in the cache.
+const SCREENSHOTS = `${resolve('/')}screenshots/`;
+
 // `immutable`/`assets` paths are relative to the base path — resolve them to
 // absolute pathnames that match `url.pathname` in the fetch handler.
 const PRECACHE = [
 	...immutable.map((entry) => resolve(entry.path)),
-	...assets.map((entry) => resolve(entry.path)),
+	...assets.map((entry) => resolve(entry.path)).filter((path) => !path.startsWith(SCREENSHOTS)),
 	...SHELL,
 ];
 
@@ -47,6 +50,7 @@ self.addEventListener('fetch', (event) => {
 	if (request.method !== 'GET') return;
 	const url = new URL(request.url);
 	if (url.origin !== location.origin) return;
+	if (url.pathname.startsWith(SCREENSHOTS)) return;
 
 	event.respondWith(
 		(async () => {

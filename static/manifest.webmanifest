@@ -9,6 +9,50 @@
 	"background_color": "#0a0a0a",
 	"theme_color": "#0a0a0a",
 	"categories": ["health", "fitness", "lifestyle"],
+	"screenshots": [
+		{
+			"src": "/screenshots/overview-wide.png",
+			"sizes": "2048x1536",
+			"type": "image/png",
+			"form_factor": "wide",
+			"label": "The Overview: today at a glance, with a card for each tracker"
+		},
+		{
+			"src": "/screenshots/workout-wide.png",
+			"sizes": "2048x1536",
+			"type": "image/png",
+			"form_factor": "wide",
+			"label": "Today's workout: each lift with its weight, sets, and reps"
+		},
+		{
+			"src": "/screenshots/insights-wide.png",
+			"sizes": "2048x1536",
+			"type": "image/png",
+			"form_factor": "wide",
+			"label": "Insights: charts of mood, habits, and training"
+		},
+		{
+			"src": "/screenshots/overview-narrow.png",
+			"sizes": "780x1688",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "The Overview: today at a glance, with a card for each tracker"
+		},
+		{
+			"src": "/screenshots/workout-narrow.png",
+			"sizes": "780x1688",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "Today's workout: each lift with its weight, sets, and reps"
+		},
+		{
+			"src": "/screenshots/insights-narrow.png",
+			"sizes": "780x1688",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "Insights: charts of mood, habits, and training"
+		}
+	],
 	"icons": [
 		{
 			"src": "/icon.svg",
